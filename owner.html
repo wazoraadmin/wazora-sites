@@ -53,7 +53,9 @@ button:disabled{opacity:.55;cursor:wait}
 <div><label>AI model (blank = default)</label><input id="aiModel" placeholder="gemini-2.0-flash / gpt-4o-mini"></div>
 <div><label>AI ID / API key</label><input id="aiKey" type="password" autocomplete="off" placeholder="Paste key here"></div>
 <div><label>Custom base URL (custom only)</label><input id="aiBase" placeholder="https://.../v1"></div>
-</div><p class="muted" id="aiNow"></p></div>
+</div><p class="muted" id="aiNow"></p>
+<button id="saveAiBtn" style="width:100%;padding:16px;font-size:18px;font-weight:700;background:#0b8fbd;color:#fff;border:0;border-radius:12px;cursor:pointer">Save AI</button>
+<p class="muted">Key paste kar ke <b>Save AI</b> dabayein. Save hone ke baad refresh karne par bhi key rahegi.</p></div>
 
 <div class="card"><h2>Overview</h2><div class="grid" id="stats"></div>
 <p class="muted">Counts cover your owner account's sites. Database rules keep every user's data private, so other users' plans cannot be changed from here without a backend admin function.</p></div>
@@ -268,6 +270,7 @@ async function loadSettings(){
  $("ppEmail").value=pp.email||"";$("ppClient").value=pp.clientId||"";
  $("ppPro").value=pp.pro||"6.00";$("ppBiz").value=pp.business||"19.00";
  var ai=settings.ai||{};
+ if(!ai.key){try{var lc=JSON.parse(localStorage.getItem("wzAiCfg")||"null");if(lc&&lc.key)ai=lc}catch(e){}}
  $("aiProvider").value=["gemini","openai","custom"].indexOf(ai.provider)>=0?ai.provider:"gemini";
  $("aiModel").value=ai.model||"";$("aiKey").value=ai.key||"";$("aiBase").value=ai.base||"";
  $("aiNow").textContent=ai.key?"Real AI is ON for your account.":"Real AI is OFF - smart builder is used.";
@@ -290,14 +293,40 @@ async function save(){
   out.paypal={email:email,clientId:client,pro:pro.toFixed(2),business:biz.toFixed(2)};
   out.ai={provider:$("aiProvider").value,model:$("aiModel").value.trim(),key:$("aiKey").value.trim(),base:$("aiBase").value.trim()};
   out.plan=$("planSel").value;
-  await api("/rest/v1/site_settings",{method:"POST",
+  await api("/rest/v1/site_settings?on_conflict=site_id",{method:"POST",
     headers:{Prefer:"resolution=merge-duplicates,return=minimal"},
     body:{site_id:s.id,contact_email:contact,comments_on:commentsOn,custom_css:JSON.stringify(out)}});
-  settings=Object.assign({},out,{_contact:contact,_commentsOn:commentsOn});
+  settings=Object.assign({},out,{_contact:contact,_commentsOn:commentsOn});aiLocalSave();
+  $("aiNow").textContent=out.ai.key?"Saved \u2713 Real AI ON hai. Refresh ke baad bhi key rahegi.":"Real AI is OFF - smart builder is used.";
   $("planNow").textContent="Current plan: "+out.plan.toUpperCase();
   toast("Saved ✓ Payment, AI and plan updated");
  }catch(e){toast("Save failed: "+e.message)}
  finally{$("saveBtn").disabled=false}
+}
+function aiFromForm(){return{provider:$("aiProvider").value,model:$("aiModel").value.trim(),key:$("aiKey").value.trim(),base:$("aiBase").value.trim()}}
+function aiLocalSave(){try{var a=aiFromForm();if(a.key)localStorage.setItem("wzAiCfg",JSON.stringify(a));else localStorage.removeItem("wzAiCfg")}catch(e){}}
+async function saveAi(){
+ if(!isOwner())return toast("Owner only");
+ var a=aiFromForm();
+ if(!a.key){$("aiNow").textContent="Pehle AI ID / key paste karein, phir Save AI dabayein.";return toast("Pehle key paste karein")}
+ aiLocalSave(); // browser mirror first: refresh-safe even if server save fails
+ var btn=$("saveAiBtn");btn.disabled=true;btn.textContent="Saving...";
+ var s=curSite();
+ try{
+  if(s){
+   var out=Object.assign({},settings);var contact=out._contact||"",commentsOn=out._commentsOn!==false;
+   delete out._contact;delete out._commentsOn;out.ai=a;
+   await api("/rest/v1/site_settings?on_conflict=site_id",{method:"POST",
+     headers:{Prefer:"resolution=merge-duplicates,return=minimal"},
+     body:{site_id:s.id,contact_email:contact,comments_on:commentsOn,custom_css:JSON.stringify(out)}});
+   settings=Object.assign({},out,{_contact:contact,_commentsOn:commentsOn});
+  }
+  $("aiNow").textContent="Saved \u2713 Real AI ON hai. Refresh ke baad bhi key rahegi.";
+  toast("Saved \u2713 Real AI ON");
+ }catch(e){
+  $("aiNow").textContent="Saved \u2713 is browser mein (refresh ke baad bhi rahegi). Server save fail: "+e.message;
+  toast("Saved in this browser \u2713");
+ }finally{btn.disabled=false;btn.textContent="Save AI"}
 }
 async function showPanel(){
  $("loginWrap").classList.add("hidden");$("panel").classList.remove("hidden");
@@ -313,6 +342,8 @@ $("logoutBtn").addEventListener("click",function(){logout()});
 $("refreshBtn").addEventListener("click",function(){loadAll().then(function(){toast("Refreshed ✓")}).catch(function(e){toast(e.message)})});
 $("siteSel").addEventListener("change",function(){loadSettings().catch(function(e){toast(e.message)})});
 $("saveBtn").addEventListener("click",save);
+$("saveAiBtn").addEventListener("click",saveAi);
+["aiProvider","aiModel","aiKey","aiBase"].forEach(function(id){$(id).addEventListener("input",aiLocalSave);$(id).addEventListener("change",aiLocalSave)});
 try{session=JSON.parse(localStorage.getItem("wzOwnerSession")||"null")}catch(e){session=null}
 paintAuth();
 if(session&&session.user&&!lock){lockTo(session.user);showPanel()}
