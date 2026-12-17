@@ -73,6 +73,7 @@ body.public header,body.public footer,body.public #builderWrap{display:none!impo
 .wizsteps{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.wizsteps span{padding:7px 12px;border-radius:99px;background:#e8eef4;color:var(--mut);font-weight:700;font-size:13px}.wizsteps span.on{background:var(--red);color:#fff}.wizsteps span.done{background:#dcf5e7;color:var(--ok)}
 .choice{border:2px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;background:#fff;text-align:left;font:inherit}.choice.on{border-color:var(--red);background:#eef7ff}.choice h3{margin:0 0 6px}
 .addr{background:#eef7ff;border:1px solid #bcdcf5;border-radius:10px;padding:12px;word-break:break-all}.oktext{color:var(--ok);font-weight:700}.badtext{color:#b42318;font-weight:700}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}.product{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.product img{width:100%;height:130px;object-fit:cover;border-radius:8px}.product .price{font-size:20px;font-weight:800}.custwrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.custwrap{grid-template-columns:1fr}}.custprev{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.pv-logo{max-height:56px;max-width:180px;object-fit:contain;border-radius:8px;margin-bottom:8px}
 .progress{height:12px;background:#e5e5ec;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#0b6fc0,#12b5d6);transition:width .5s}.tick{font-size:17px;margin:12px 0;color:var(--mut)}.tick.done{color:var(--ok);font-weight:700}
 </style></head><body class="landing">
 <header><img class="logo" id="logoMark" src="data:image/jpeg;base64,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" alt="Wazora logo" title="Wazora"><div><h1>Wazora Sites</h1><small>CONNECT. INNOVATE. GROW. — Build your website, no code needed</small></div>
@@ -159,7 +160,7 @@ pages:[{id:"demo-p1",site:"demo-1",title:"Home",body:"Welcome! This is a demo we
 posts:[{id:"demo-post1",site:"demo-1",title:"Hello World",body:"This is my first post.",date:"2026-12-17",published:true}],
 media:[],menus:[{id:"demo-m1",site:"demo-1",label:"Home",target:"home"},{id:"demo-m2",site:"demo-1",label:"About",target:"about"}],
 comments:[{id:"demo-c1",site:"demo-1",name:"Visitor",text:"Great website!",approved:true}],
-settings:{email:"",commentsOn:true,plugins:{seo:true,contact:false,gallery:false,analytics:false}}};
+settings:{email:"",commentsOn:true,plugins:{seo:true,contact:false,gallery:false,analytics:false,shop:false},customizer:{accent:"",headerStyle:"gradient",font:"system",footerText:"",logoUrl:""},products:[],invites:[]}};
 let db;
 try{db=JSON.parse(localStorage.getItem("wazoraSitesV1"))||structuredClone(seed)}catch(e){db=structuredClone(seed)}
 if(!db.sites||!db.sites.length)db=structuredClone(seed);
@@ -169,7 +170,22 @@ try{const _raw=JSON.stringify(db).replace(/Assalam o Alaikum! Yeh demo website h
  .replace(/Yeh meri pehli post hai\./g,"This is my first post.")
  .replace(/Bohat achi website hai!/g,"Great website!");db=JSON.parse(_raw)}catch(e){}
 if(!db.settings)db.settings={email:"",commentsOn:true};
-if(!db.settings.plugins)db.settings.plugins={seo:true,contact:false,gallery:false,analytics:false};
+if(!db.settings.plugins)db.settings.plugins={seo:true,contact:false,gallery:false,analytics:false,shop:false};
+normalizeSettings(db.settings);
+function normalizeSettings(st){st.plugins=Object.assign({seo:true,contact:false,gallery:false,analytics:false,shop:false},st.plugins||{});
+  st.customizer=Object.assign({accent:st.accent||"",headerStyle:"gradient",font:"system",footerText:st.widget||"",logoUrl:""},st.customizer||{});
+  if(!st.accent)st.accent=st.customizer.accent; if(!st.widget)st.widget=st.customizer.footerText;
+  if(!Array.isArray(st.products))st.products=[]; if(!Array.isArray(st.invites))st.invites=[]; return st}
+function settingsExtra(){const st=normalizeSettings(db.settings);
+  st.accent=st.customizer.accent||st.accent||""; st.widget=st.customizer.footerText||st.widget||"";
+  return {seoTitle:st.seoTitle||"",seoDesc:st.seoDesc||"",accent:st.accent,widget:st.widget,
+    plugins:st.plugins,customizer:st.customizer,products:st.products,invites:st.invites}}
+async function persistSettings(){normalizeSettings(db.settings);
+  if(live()&&site())await rest("site_settings","",{method:"POST",
+    headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
+    body:{site_id:site().id,contact_email:db.settings.email||"",
+      comments_on:!!db.settings.commentsOn,custom_css:JSON.stringify(settingsExtra())}});
+  saveDemo();syncPluginPage()}
 const saveDemo=()=>{if(!live())localStorage.setItem("wazoraSitesV1",JSON.stringify(db))};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slugify=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"site";
@@ -244,11 +260,11 @@ async function loadLive(){
     const rows=await rest("sites","select=*&owner_id=eq."+enc(session.user.id)+"&order=created_at.asc");
     db={sites:rows.map(mapSite),activeSite:rows.length?rows[0].id:null,
         pages:[],posts:[],media:[],menus:[],comments:[],
-        settings:{email:"",commentsOn:true,plugins:{seo:true,contact:false,gallery:false,analytics:false}}};
+        settings:normalizeSettings({email:"",commentsOn:true})};
     if(db.activeSite)await loadSiteData(db.activeSite);
   }catch(e){loadError=e.message;
     db={sites:[],activeSite:null,pages:[],posts:[],media:[],menus:[],comments:[],
-        settings:{email:"",commentsOn:true,plugins:{seo:true,contact:false,gallery:false,analytics:false}}};}}
+        settings:normalizeSettings({email:"",commentsOn:true})};}}
 async function loadSiteData(siteId){
   const q="site_id=eq."+enc(siteId);
   const [pages,posts,menus,comments,settings,media]=await Promise.all([
@@ -268,9 +284,10 @@ async function loadSiteData(siteId){
   db.comments=comments.map(c=>({id:c.id,site:c.site_id,name:c.author_name,text:c.body,approved:c.approved}));
   const st=settings&&settings[0];
   let extra={};try{extra=JSON.parse(st&&st.custom_css||"{}")}catch(e){}
-  db.settings={email:st?st.contact_email||"":"",commentsOn:st?!!st.comments_on:true,
+  db.settings=normalizeSettings({email:st?st.contact_email||"":"",commentsOn:st?!!st.comments_on:true,
     seoTitle:extra.seoTitle||"",seoDesc:extra.seoDesc||"",accent:extra.accent||"",
-    widget:extra.widget||"",plugins:Object.assign({seo:true,contact:false,gallery:false,analytics:false},extra.plugins||{})};}
+    widget:extra.widget||"",plugins:extra.plugins||{},customizer:extra.customizer||{},
+    products:extra.products||[],invites:extra.invites||[]});}
 async function openSite(id){
   db.activeSite=id;
   if(live()){try{await loadSiteData(id)}catch(e){alert("Could not load: "+e.message)}}
@@ -719,12 +736,42 @@ async function addMediaUrl(){const u=safeUrl(val("mediaUrl"));
     }catch(e){return toast("Could not save image: "+e.message)}}
   else db.media.unshift({id:Date.now(),name,url:u});
   saveDemo();syncPluginPage();renderMedia();toast("Saved ✓")}
-function renderThemes(){const s=site();if(!s)return;
-document.getElementById("themesView").innerHTML=`<div class="card"><h2>Themes</h2>
+const FONTS={system:"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif",
+  serif:"Georgia,'Times New Roman',serif",rounded:"'Trebuchet MS',Verdana,sans-serif",
+  mono:"'Courier New',monospace"};
+function cust(){return normalizeSettings(db.settings).customizer}
+function custFromInputs(){return {accent:document.getElementById("custAccent").value,
+  headerStyle:val("custHeader"),font:val("custFont"),
+  footerText:val("custFooter"),logoUrl:val("custLogo")}}
+function updateCustPreview(){const el=document.getElementById("custPreview");if(!el||!site())return;
+  const c=custFromInputs();
+  el.innerHTML=siteHtml(site(),[{title:"Welcome",body:"This is how your site header, colours and footer will look."}],
+    [],db.menus.filter(m=>String(m.site)===String(site().id)),[],false,
+    {plugins:{},customizer:c,products:[],contactSiteId:site().id});}
+async function saveCustomizer(){const c=custFromInputs();
+  if(c.logoUrl&&!safeUrl(c.logoUrl))return alert("Please enter a valid logo image URL");
+  db.settings.customizer=c;
+  try{await persistSettings();toast("Saved ✓");renderThemes()}
+  catch(e){alert("Could not save the customizer: "+e.message)}}
+function renderThemes(){const s=site();if(!s)return;const c=cust();
+document.getElementById("themesView").innerHTML=`<div class="card"><h2>Customizer</h2>
+<p class="mut">Change the look of <b>${esc(s.name)}</b> and see it live. Save to apply it to your preview and public site.</p>
+<div class="custwrap"><div>
+<label>Accent color</label><input id="custAccent" type="color" value="${esc(c.accent||theme().color)}" style="height:44px" oninput="updateCustPreview()">
+<label>Header style</label><select id="custHeader" onchange="updateCustPreview()">
+${[["gradient","Gradient"],["solid","Solid color"],["light","Light"],["centered","Centered"]].map(o=>`<option value="${o[0]}" ${c.headerStyle===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>
+<label>Font</label><select id="custFont" onchange="updateCustPreview()">
+${[["system","Modern (system)"],["serif","Classic serif"],["rounded","Friendly rounded"],["mono","Typewriter mono"]].map(o=>`<option value="${o[0]}" ${c.font===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>
+<label>Logo image URL</label><input id="custLogo" value="${esc(c.logoUrl||"")}" placeholder="https://…/logo.png" oninput="updateCustPreview()">
+<label>Footer text</label><input id="custFooter" value="${esc(c.footerText||"")}" placeholder="e.g. Welcome to our shop" oninput="updateCustPreview()">
+<button class="btn" onclick="saveCustomizer()">Save Customizer</button></div>
+<div><label>Live preview</label><div class="custprev" id="custPreview"></div></div></div></div>
+<div class="card"><h2>Themes</h2>
 <p class="mut">Choose a theme for your site. The Wazora Blue theme matches the Wazora logo.</p><div class="grid">
 ${THEMES.map(t=>{const active=themeOf(s).id===t.id;return `<div class="theme ${active?"on":""}" onclick="setTheme('${t.id}')">
 <div class="prev" style="background:linear-gradient(135deg,${t.dark},${t.color} 60%,#12b5d6)">${esc(t.name)}</div>
-<div style="padding:12px"><b>${esc(t.name)}</b>${active?' <span class="badge ok">Active</span>':""}<p class="mut">${esc(t.desc)}</p></div></div>`}).join("")}</div></div>`}
+<div style="padding:12px"><b>${esc(t.name)}</b>${active?' <span class="badge ok">Active</span>':""}<p class="mut">${esc(t.desc)}</p></div></div>`}).join("")}</div></div>`;
+updateCustPreview();}
 async function setTheme(id){
   if(live()){try{await rest("sites","id=eq."+enc(site().id),
     {method:"PATCH",headers:{"Prefer":"return=minimal"},body:{theme_id:id}})}
@@ -778,9 +825,11 @@ document.getElementById("settingsView").innerHTML=`
 async function saveSettings(){
   const name=val("setTitle"),tagline=val("setTag"),
         email=val("setEmail"),commentsOn=document.getElementById("setComments").checked;
-  const extra={seoTitle:val("setSeoTitle"),seoDesc:val("setSeoDesc"),
-    accent:document.getElementById("setAccent").value,widget:val("setWidget"),
-    plugins:db.settings.plugins||{}};
+  db.settings.seoTitle=val("setSeoTitle");db.settings.seoDesc=val("setSeoDesc");
+  normalizeSettings(db.settings);
+  db.settings.customizer.accent=document.getElementById("setAccent").value;
+  db.settings.customizer.footerText=val("setWidget");
+  const extra=settingsExtra();
   if(live()){try{
       await rest("sites","id=eq."+enc(site().id),{method:"PATCH",
         headers:{"Prefer":"return=minimal"},body:{name,tagline}});
@@ -790,14 +839,14 @@ async function saveSettings(){
           custom_css:JSON.stringify(extra)}});
     }catch(e){return alert("Could not save settings: "+e.message)}}
   site().name=name;site().tagline=tagline;
-  db.settings.email=email;db.settings.commentsOn=commentsOn;Object.assign(db.settings,extra);
-  saveDemo();toast("Saved ✓");}
+  db.settings.email=email;db.settings.commentsOn=commentsOn;
+  saveDemo();syncPluginPage();toast("Saved ✓");}
 const PLUGINS=[
  {id:"seo",name:"SEO Tools",desc:"SEO title and description fields for your site (Settings)."},
  {id:"contact",name:"Contact Form",desc:"Let visitors send you a message from your site."},
  {id:"gallery",name:"Photo Gallery",desc:"Show your media library as a gallery on your site."},
  {id:"analytics",name:"Analytics",desc:"Simple visitor counts for your published site."},
- {id:"shop",name:"Online Shop",desc:"Sell products from your website.",soon:true}];
+ {id:"shop",name:"Online Shop",desc:"Sell products from your website. Add products below; visitors order by message."}];
 function renderPlugins(){const s=site();
   if(!s){document.getElementById("pluginsView").innerHTML='<div class="card mut">Create a site first.</div>';return}
   const on=db.settings.plugins||{};
@@ -807,16 +856,33 @@ function renderPlugins(){const s=site();
   ${pl.soon?'<span class="badge">Coming soon</span>':on[pl.id]?'<span class="badge ok">Active</span>':'<span class="badge">Inactive</span>'}</h3>
   <p class="mut">${pl.desc}</p></div>
   <label class="switch"><input type="checkbox" ${on[pl.id]?"checked":""} ${pl.soon?"disabled":""}
-  onchange="togglePlugin('${pl.id}',this.checked)"><span></span></label></div>`).join("")}`;}
+  onchange="togglePlugin('${pl.id}',this.checked)"><span></span></label></div>`).join("")}
+  ${on.shop?shopManagerHtml():'<div class="card"><h3>Online Shop</h3><p class="mut">Turn on the Online Shop plugin above to add products and sell from your site.</p></div>'}`;}
+function shopManagerHtml(){const products=normalizeSettings(db.settings).products;
+  return `<div class="card"><h3>Shop products</h3>
+  <p class="mut">Products show on your public site. Visitors order by sending you a message, which appears in Comments.</p>
+  ${products.map((pr,i)=>`<div class="itemrow"><div class="grow"><b>${esc(pr.name)}</b> — ${esc(pr.price)}
+  ${pr.desc?`<div class="mut">${esc(pr.desc)}</div>`:""}</div>
+  <button class="btn ghost small" onclick="delProduct(${i})">Remove</button></div>`).join("")||'<p class="mut">No products yet. Add your first product below.</p>'}
+  <label>Product name</label><input id="prodName" maxlength="120">
+  <label>Price</label><input id="prodPrice" maxlength="40" placeholder="e.g. $25 or Rs 2,500">
+  <label>Photo URL</label><input id="prodPhoto" placeholder="https://…/photo.jpg">
+  <label>Description</label><textarea id="prodDesc" maxlength="500" style="min-height:70px"></textarea>
+  <button class="btn" onclick="addProduct()">Add Product</button></div>`}
+async function addProduct(){const name=val("prodName"),price=val("prodPrice"),
+    photo=val("prodPhoto"),desc=val("prodDesc");
+  if(!name||!price)return alert("Please enter a product name and price");
+  if(photo&&!safeUrl(photo))return alert("Please enter a valid photo URL");
+  normalizeSettings(db.settings).products.push({name,price,photo,desc});
+  try{await persistSettings();toast("Saved ✓");renderPlugins()}
+  catch(e){db.settings.products.pop();alert("Could not save the product: "+e.message)}}
+async function delProduct(i){const removed=db.settings.products.splice(i,1)[0];
+  try{await persistSettings();toast("Saved ✓");renderPlugins()}
+  catch(e){db.settings.products.splice(i,0,removed);alert("Could not remove the product: "+e.message)}}
 async function togglePlugin(id,value){
   db.settings.plugins=db.settings.plugins||{};db.settings.plugins[id]=value;
-  if(live()){try{const extra={seoTitle:db.settings.seoTitle||"",seoDesc:db.settings.seoDesc||"",
-      accent:db.settings.accent||"",widget:db.settings.widget||"",plugins:db.settings.plugins};
-    await rest("site_settings","",{method:"POST",
-      headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
-      body:{site_id:site().id,contact_email:db.settings.email||"",
-        comments_on:!!db.settings.commentsOn,custom_css:JSON.stringify(extra)}});
-  }catch(e){db.settings.plugins[id]=!value;alert("Could not save the plugin setting: "+e.message)}}
+  try{await persistSettings()}
+  catch(e){db.settings.plugins[id]=!value;alert("Could not save the plugin setting: "+e.message)}
   saveDemo();syncPluginPage();renderPlugins();toast("Saved ✓");}
 function renderUsers(){
   const email=live()?(session.user&&session.user.email||""):"";
@@ -827,7 +893,31 @@ function renderUsers(){
   <td><span class="badge ok">${live()?"Site Owner":"Demo"}</span></td></tr></table>
   <p class="mut">${live()?"You own this account and all of its sites. Team members with editor and author roles are coming in a later update."
   :"Sign in to see your account profile. Team roles are coming in a later update."}</p></div>
-  <div class="card"><h3>Roles</h3><p class="mut"><b>Owner</b> — full control. <b>Editor</b> and <b>Author</b> roles for team members are planned.</p></div>`;}
+  <div class="card"><h3>Invite a team member</h3>
+  <p class="mut">Add a person by email and choose their role. Invites are saved with your site;
+  sending the invite email is coming in a later update, so tell them yourself for now.</p>
+  <label>Email address</label><input id="invEmail" type="email" maxlength="120" placeholder="name@example.com">
+  <label>Role</label><select id="invRole">
+  <option>Editor</option><option>Author</option><option>Viewer</option></select>
+  <button class="btn" onclick="addInvite()">Save Invite</button>
+  ${normalizeSettings(db.settings).invites.map((inv,i)=>`<div class="itemrow">
+  <div class="grow"><b>${esc(inv.email)}</b> <span class="badge">${esc(inv.role)}</span>
+  <span class="mut">Invite saved — email not sent yet</span></div>
+  <button class="btn ghost small" onclick="delInvite(${i})">Remove</button></div>`).join("")}
+  </div>
+  <div class="card"><h3>Roles</h3><p class="mut"><b>Owner</b> — full control of the site.
+  <b>Editor</b> — can edit pages and posts. <b>Author</b> — can write their own posts.
+  <b>Viewer</b> — can look, but not change anything.</p></div>`;}
+async function addInvite(){const email=val("invEmail").toLowerCase(),role=val("invRole");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return alert("Please enter a valid email address");
+  const invites=normalizeSettings(db.settings).invites;
+  if(invites.some(x=>x.email===email))return alert("That email is already invited");
+  invites.push({email,role});
+  try{await persistSettings();toast("Invite saved ✓");renderUsers()}
+  catch(e){invites.pop();alert("Could not save the invite: "+e.message)}}
+async function delInvite(i){const removed=db.settings.invites.splice(i,1)[0];
+  try{await persistSettings();toast("Saved ✓");renderUsers()}
+  catch(e){db.settings.invites.splice(i,0,removed);alert("Could not remove the invite: "+e.message)}}
 function renderTools(){const s=site();
   document.getElementById("toolsView").innerHTML=`<div class="card"><h2>Tools</h2>
   <h3>Import / Export</h3>
@@ -845,7 +935,7 @@ const checks=[[s.published,"Site is published","Site is a draft — publish it f
 return `<ul class="health">${checks.map(c=>`<li>${c[0]?"✅":"⚠️"} ${c[0]?c[1]:c[2]}</li>`).join("")}</ul>
 <p class="mut">${checks.filter(c=>c[0]).length} of ${checks.length} checks passed.</p>`})():'<p class="mut">Create a site to see its health here.</p>'}</div>`;}
 function exportSite(){const s=site();if(!s)return;
-  const data={app:"wazora-sites",version:8,site:s,
+  const data={app:"wazora-sites",version:9,site:s,
     pages:db.pages.filter(p=>String(p.site)===String(s.id)),
     posts:db.posts.filter(p=>String(p.site)===String(s.id)),
     menus:db.menus.filter(m=>String(m.site)===String(s.id)),settings:db.settings};
@@ -870,15 +960,33 @@ async function importSite(inp){const f=inp.files[0];if(!f)return;
   }catch(e){alert("Import failed: "+e.message)}}
 function siteHtml(s,pages,posts,menus,comments,commentsOn,opts){opts=opts||{};const plugins=opts.plugins||{};
   const t=themeOf(s);
-  const accent=opts.accent||(db.settings&&db.settings.accent)||t.color;
-  const widget=opts.widget!==undefined?opts.widget:((db.settings&&db.settings.widget)||"");
-  return `<div class="pv-head" style="background:linear-gradient(135deg,${t.dark},${accent} 60%,#12b5d6)">
+  const cz=opts.customizer||(db.settings&&db.settings.customizer)||{};
+  const accent=cz.accent||opts.accent||(db.settings&&db.settings.accent)||t.color;
+  const widget=cz.footerText||(opts.widget!==undefined?opts.widget:((db.settings&&db.settings.widget)||""));
+  const font=FONTS[cz.font]||FONTS.system;
+  const headStyle=cz.headerStyle==="solid"?`background:${accent};color:#fff`
+    :cz.headerStyle==="light"?`background:#fff;color:${t.dark};border-bottom:4px solid ${accent}`
+    :cz.headerStyle==="centered"?`background:linear-gradient(135deg,${t.dark},${accent} 60%,#12b5d6);color:#fff;text-align:center`
+    :`background:linear-gradient(135deg,${t.dark},${accent} 60%,#12b5d6);color:#fff`;
+  const products=Array.isArray(opts.products)?opts.products:[];
+  return `<div style="font-family:${font}"><div class="pv-head" style="${headStyle}">
+${cz.logoUrl&&safeUrl(cz.logoUrl)?`<img class="pv-logo" src="${esc(safeUrl(cz.logoUrl))}" alt="">`:""}
 <h1 style="margin:0">${esc(s.name)}</h1><p>${esc(s.tagline||"")}</p>
-<div class="pv-menu">${menus.map(m=>`<span>${esc(m.label)}</span>`).join("")}</div></div>
+<div class="pv-menu" ${cz.headerStyle==="centered"?'style="justify-content:center"':""}>${menus.map(m=>`<span>${esc(m.label)}</span>`).join("")}</div></div>
 <div class="pv-body">${pages.filter(p=>p.slug!=="wz-plugins").map(p=>`<h2>${esc(p.title)}</h2>${renderBody(splitMeta(p.body).body)}`).join("")}
 <hr><h2>Latest Posts</h2>${posts.map(p=>{const sm=splitMeta(p.body);return `<h3>${esc(p.title)}</h3>
 <p class="mut">${esc(p.date||"")}${sm.meta.category?" · "+esc(sm.meta.category):""}${sm.meta.tags?" · Tags: "+esc(sm.meta.tags):""}</p>
 ${sm.meta.featured&&safeUrl(sm.meta.featured)?`<p><img class="featimg" src="${esc(safeUrl(sm.meta.featured))}" alt=""></p>`:""}${renderBody(sm.body)}`}).join("")||'<p class="mut">No posts yet.</p>'}
+${plugins.shop&&products.length?`<hr><h2>Shop</h2>
+<label>Your name</label><input id="ordName" maxlength="80">
+<label>Your email or phone</label><input id="ordContact" maxlength="120">
+<div class="shopgrid">${products.map(pr=>`<div class="product">
+${pr.photo&&safeUrl(pr.photo)?`<img src="${esc(safeUrl(pr.photo))}" alt="">`:""}
+<h3>${esc(pr.name)}</h3><p class="price">${esc(pr.price)}</p>
+${pr.desc?`<p class="mut">${esc(pr.desc)}</p>`:""}
+<button class="btn" onclick="orderProduct('${opts.contactSiteId||""}','${enc(pr.name)}','${enc(pr.price)}')">Order</button>
+</div>`).join("")}</div>
+<p class="mut">Tap Order and the site owner will get your message in Comments to arrange payment and delivery.</p>`:""}
 ${plugins.gallery&&(opts.media||[]).length?`<hr><h2>Gallery</h2><div class="gal">${opts.media.map(u=>`<img src="${esc(u)}" alt="">`).join("")}</div>`:""}
 ${plugins.contact?`<hr><h2>Contact Us</h2><label>Your name</label><input id="ctName" maxlength="80">
 <label>Your email</label><input id="ctEmail" type="email" maxlength="120">
@@ -886,7 +994,7 @@ ${plugins.contact?`<hr><h2>Contact Us</h2><label>Your name</label><input id="ctN
 <button class="btn" onclick="submitContact('${opts.contactSiteId||""}')">Send Message</button>`:""}
 ${commentsOn?`<hr><h3>Comments</h3>${comments.map(c=>`<p><b>${esc(c.name)}:</b> ${esc(c.text)}</p>`).join("")||'<p class="mut">No comments yet.</p>'}`:""}
 ${widget?`<hr><p>${esc(widget)}</p>`:""}
-<p class="mut" style="margin-top:30px">Powered by Wazora Sites</p></div>`;}
+<p class="mut" style="margin-top:30px">Powered by Wazora Sites</p></div></div>`;}
 function renderPreview(){const s=site();if(!s)return;
   document.getElementById("previewNote").textContent=s.published
     ?"Your site is published — public address: ?site="+s.slug
@@ -896,7 +1004,8 @@ function renderPreview(){const s=site();if(!s)return;
     db.posts.filter(p=>String(p.site)===String(s.id)&&p.published),
     db.menus.filter(m=>String(m.site)===String(s.id)),
     db.comments.filter(c=>String(c.site)===String(s.id)&&c.approved),
-    db.settings.commentsOn,{plugins:db.settings.plugins||{},media:db.media.map(m=>m.url).filter(u=>safeUrl(u)),contactSiteId:s.id});}
+    db.settings.commentsOn,{plugins:db.settings.plugins||{},media:db.media.map(m=>m.url).filter(u=>safeUrl(u)),contactSiteId:s.id,
+    customizer:cust(),products:normalizeSettings(db.settings).products});}
 async function togglePublish(){
   const s=site();if(!s)return alert("Create a site first");
   const next=!s.published;
@@ -909,7 +1018,8 @@ async function togglePublish(){
 
 async function syncPluginPage(){
   if(!live()||!site())return;
-  const data={plugins:db.settings.plugins||{},media:db.media.map(m=>m.url).filter(u=>/^https?:\/\//i.test(u))};
+  const data={plugins:db.settings.plugins||{},media:db.media.map(m=>m.url).filter(u=>/^https?:\/\//i.test(u)),
+    customizer:cust(),products:normalizeSettings(db.settings).products};
   const body="<!--wz-plugins:"+JSON.stringify(data)+"-->";
   try{
     const rows=await rest("pages","select=id&site_id=eq."+enc(site().id)+"&slug=eq.wz-plugins");
@@ -929,6 +1039,18 @@ async function submitContact(siteId){
     document.getElementById("ctBody").value="";
     alert("Message sent ✓ The site owner will see it in Comments.");
   }catch(e){alert("Could not send the message: "+e.message)}}
+async function orderProduct(siteId,encName,encPrice){
+  const name=val("ordName"),contact=val("ordContact");
+  if(!name)return alert("Please enter your name above the products first");
+  const product=decodeURIComponent(encName),price=decodeURIComponent(encPrice);
+  const body="[Order] "+product+" ("+price+") — "+name+(contact?" <"+contact+">":"");
+  if(!live()||String(siteId).startsWith("demo-")){
+    saveDemoComment(siteId||(site()&&site().id),name,body);
+    toast("Order sent ✓");return}
+  try{await rest("comments","",{method:"POST",headers:{"Prefer":"return=minimal"},
+      body:{site_id:siteId,author_name:name,body,approved:false}});
+    alert("Order sent ✓ The site owner will contact you to arrange payment and delivery.");
+  }catch(e){alert("Could not send the order: "+e.message)}}
 /* ===== Public site view (?site=slug) ===== */
 function demoDb(){try{return JSON.parse(localStorage.getItem("wazoraSitesV1"))||null}catch(e){return null}}
 function demoPublicSite(slug){
@@ -959,7 +1081,8 @@ function renderDemoPublic(wrap,slug){
   <div id="publicSite">${siteHtml(s,d.pages,d.posts,d.menus,d.comments,
     settings.commentsOn!==false,
     {plugins:settings.plugins||{},media:d.media,contactSiteId:s.id,
-     accent:settings.accent||"",widget:settings.widget||""})}</div>
+     accent:settings.accent||"",widget:settings.widget||"",
+     customizer:settings.customizer||{},products:settings.products||[]})}</div>
   <div class="card" style="margin-top:16px"><h3>Leave a comment</h3>
   <label>Name</label><input id="pubName" maxlength="80">
   <label>Comment</label><textarea id="pubBody" maxlength="2000" style="min-height:80px"></textarea>
@@ -1001,7 +1124,8 @@ async function renderPublic(slug){
         .map(p=>({title:p.title,body:p.body||"",date:(p.created_at||"").slice(0,10)})),
       menus.map(m=>({label:m.label})),
       comments.map(c=>({name:c.author_name,text:c.body})),true,
-      {plugins:plug.plugins||{},media:(plug.media||[]).filter(u=>safeUrl(u)),contactSiteId:s.id})}</div>
+      {plugins:plug.plugins||{},media:(plug.media||[]).filter(u=>safeUrl(u)),contactSiteId:s.id,
+       customizer:plug.customizer||{},products:plug.products||[]})}</div>
     <div class="card" style="margin-top:16px"><h3>Leave a comment</h3>
     <label>Name</label><input id="pubName" maxlength="80">
     <label>Comment</label><textarea id="pubBody" maxlength="2000" style="min-height:80px"></textarea>
