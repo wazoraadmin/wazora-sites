@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Wazora Site Owner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#123;background:linear-gradient(160deg,#eef5fb,#dff2fb 55%,#fdeef6);min-height:100vh}
+header{background:linear-gradient(135deg,#0b4f86,#12b5d6);color:#fff;padding:18px 22px;display:flex;align-items:center;gap:14px;box-shadow:0 8px 24px #0b355633}
+.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#fff,#c9f2ff);color:#0b4f86;font-weight:900;font-size:30px;display:grid;place-items:center;box-shadow:0 6px 16px #0003}
+header h1{margin:0;font-size:22px;line-height:1.15}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1080px;margin:0 auto;padding:22px 16px 48px}
+.card{background:#fff;border-radius:20px;padding:20px;margin:0 0 20px;box-shadow:0 8px 24px #0b355614}
+.card h2{margin:0 0 14px;font-size:18px;color:#0b4f86}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px}
+.stat{background:linear-gradient(150deg,#f2f9ff,#e7f6fd);border-radius:16px;padding:16px;text-align:center}
+.stat b{display:block;font-size:30px;color:#0b4f86}.stat span{font-size:13px;color:#456}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,select{width:100%;padding:12px 14px;border:1.5px solid #bcd8ea;border-radius:12px;font-size:15px;background:#fbfdff}
+input:focus,select:focus{outline:2px solid #12b5d6;border-color:#12b5d6}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+button{background:linear-gradient(135deg,#0b4f86,#12b5d6);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-size:15px;font-weight:700;cursor:pointer;margin-top:18px;box-shadow:0 6px 16px #12b5d655}
+button.ghost{background:#fff;color:#0b4f86;border:1.5px solid #0b4f86;box-shadow:none}
+button:disabled{opacity:.55;cursor:wait}
+.msg{border-radius:14px;padding:13px 16px;margin:0 0 14px;background:#eef7ff;border-left:5px solid #12b5d6;overflow-wrap:anywhere}
+.msg b{color:#0b4f86}.muted{color:#567;font-size:13px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b3556;color:#fff;padding:12px 22px;border-radius:999px;box-shadow:0 10px 26px #0004;display:none;max-width:92vw;text-align:center;z-index:9}
+#loginWrap{max-width:440px;margin:36px auto}
+.hidden{display:none!important}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top button{margin-top:0}.err{color:#b00020;font-weight:600}
+</style></head><body>
+<header><div class="logo">W</div><div><h1>Wazora Site Owner</h1><p>Owner admin panel — private, only for the site owner</p></div></header>
+<main>
+<section id="loginWrap" class="card">
+<h2 id="authTitle">Owner sign in</h2>
+<p class="muted" id="authNote">Use your Wazora Sites owner account. Other accounts cannot open this panel.</p>
+<label>Email</label><input id="email" type="email" autocomplete="username" placeholder="you@example.com">
+<label>Password</label><input id="pass" type="password" autocomplete="current-password" placeholder="Your password">
+<button id="loginBtn">Sign in</button>
+<button id="signupBtn" class="ghost hidden">Create owner account (first time)</button>
+<p class="muted hidden" id="signupNote">First time only: create the owner account here, then this panel locks to that account and afterwards only sign-in is shown. Do this yourself before sharing this address.</p>
+<p id="loginErr" class="err"></p>
+</section>
+
+<section id="panel" class="hidden">
+<div class="card top"><div><h2 style="margin:0">Welcome, Owner</h2><p class="muted" id="who" style="margin:4px 0 0"></p></div>
+<div><button class="ghost" id="refreshBtn">Refresh</button> <button class="ghost" id="logoutBtn">Sign out</button></div></div>
+
+<div class="card"><h2>Overview</h2><div class="grid" id="stats"></div>
+<p class="muted">Counts cover your owner account's sites. Database rules keep every user's data private, so other users' plans cannot be changed from here without a backend admin function.</p></div>
+
+<div class="card"><h2>Site</h2>
+<label>Choose site</label><select id="siteSel"></select>
+<p class="muted" id="siteInfo"></p></div>
+
+<div class="card"><h2>Payment details (private)</h2>
+<p class="muted">These details are only shown in this owner panel, never to normal users.</p>
+<div class="row">
+<div><label>PayPal email / PayPal.me name</label><input id="ppEmail" placeholder="name@example.com"></div>
+<div><label>PayPal Client ID (public)</label><input id="ppClient" placeholder="Client ID"></div>
+<div><label>Pro price $/month</label><input id="ppPro" type="number" min="0" step="0.01"></div>
+<div><label>Business price $/month</label><input id="ppBiz" type="number" min="0" step="0.01"></div>
+</div></div>
+
+<div class="card"><h2>Real AI (private)</h2>
+<p class="muted">Owner only. Paste the AI key here. No key = smart builder. The key is never shown to normal users or put in a site. Save it on the same site you use in the main site Admin, or paste it there too.</p>
+<div class="row">
+<div><label>AI provider</label><select id="aiProvider"><option value="gemini">Gemini</option><option value="openai">OpenAI</option><option value="custom">Custom (OpenAI-compatible)</option></select></div>
+<div><label>AI model (blank = default)</label><input id="aiModel" placeholder="gemini-2.0-flash / gpt-4o-mini"></div>
+<div><label>AI API key</label><input id="aiKey" type="password" autocomplete="off" placeholder="Paste key here"></div>
+<div><label>Custom base URL (custom only)</label><input id="aiBase" placeholder="https://.../v1"></div>
+</div><p class="muted" id="aiNow"></p></div>
+
+<div class="card"><h2>Subscription</h2>
+<label>Plan for this site</label>
+<select id="planSel"><option value="free">Free</option><option value="pro">Pro</option><option value="business">Business</option></select>
+<p class="muted" id="planNow"></p>
+<button id="saveBtn">Save payment + AI + plan</button></div>
+
+<div class="card"><h2>Owner account</h2>
+<p class="muted">Change your sign-in email or password here, inside the panel. Your current password is asked again for safety.</p>
+<label>Current password</label><input id="curPass" type="password" autocomplete="current-password" placeholder="Current password">
+<div class="row">
+<div><label>New email</label><input id="newEmail" type="email" autocomplete="email" placeholder="new@example.com">
+<button id="emailBtn">Change email</button></div>
+<div><label>New password</label><input id="newPass" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+<label>Repeat new password</label><input id="newPass2" type="password" autocomplete="new-password" placeholder="Repeat new password">
+<button id="passBtn">Change password</button></div>
+</div>
+<p class="muted" id="acctNote"></p></div>
+
+<div class="card"><h2>Domains &amp; hosting</h2>
+<p class="muted">Users can search domains in Settings and buy at Porkbun/Namecheap in a new tab (they pay the registrar directly; no registrar account inside Wazora yet). Saved domains are <b>not active</b> until the user adds DNS (CNAME www → wazora-sites.vercel.app) and you activate the domain in Vercel. Domain requests appear in the main site under Messages → Domains. Hosting is included in Free/Pro/Business plans and currently runs on Vercel + Supabase free tier.</p></div>
+
+<div class="card"><h2>Upgrade / payment messages</h2><div id="upgrades"></div></div>
+</section>
+</main>
+<div id="toast"></div>
+<script>
+"use strict";
+var SB="https://wwqoqvbgckytryfgdvzv.supabase.co";
+var KEY="sb_publishable_P9EOHdzszf9cWFCOPPP71Q_HI_SqJpD";
+var lock=null;try{lock=JSON.parse(localStorage.getItem("wzOwnerLock")||"null")}catch(e){lock=null}
+var session=null,sites=[],settings={},comments=[];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},3200)}
+function saveSession(s){session=s;try{s?localStorage.setItem("wzOwnerSession",JSON.stringify(s)):localStorage.removeItem("wzOwnerSession")}catch(e){}}
+function saveLock(){try{lock?localStorage.setItem("wzOwnerLock",JSON.stringify(lock)):localStorage.removeItem("wzOwnerLock")}catch(e){}}
+function lockTo(user,email){
+ var em=String((user&&user.email)||email||"").toLowerCase();
+ lock={email:em,id:(user&&user.id)||(lock&&lock.id)||null,pendingEmail:(lock&&lock.pendingEmail)||null};
+ saveLock();paintAuth();
+}
+function isOwner(){
+ if(!session||!session.user||!lock)return false;
+ if(lock.id&&session.user.id)return String(session.user.id)===String(lock.id);
+ var em=String(session.user.email||"").toLowerCase();
+ return em===lock.email||(!!lock.pendingEmail&&em===lock.pendingEmail);
+}
+function paintAuth(){
+ var first=!lock;
+ $("signupBtn").classList.toggle("hidden",!first);
+ $("signupNote").classList.toggle("hidden",!first);
+ $("authTitle").textContent=first?"Owner account — first time":"Owner sign in";
+ $("authNote").textContent=first
+  ?"No owner account is set on this panel yet. Create it below, or sign in with your existing owner account — the first account used becomes the locked owner."
+  :"This panel is locked to the owner account. Only sign-in is available; other accounts cannot open it.";
+ if(lock&&lock.email&&!$("email").value)$("email").value=lock.email;
+}
+async function api(path,opts){
+ opts=opts||{};var h={apikey:KEY,"Content-Type":"application/json"};
+ if(session&&session.access_token)h.Authorization="Bearer "+session.access_token;
+ Object.assign(h,opts.headers||{});
+ var r=await fetch(SB+path,{method:opts.method||"GET",headers:h,body:opts.body?JSON.stringify(opts.body):undefined});
+ if(r.status===401&&session&&session.refresh_token&&!opts._retry){
+   var rr=await fetch(SB+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:session.refresh_token})});
+   if(rr.ok){saveSession(await rr.json());opts._retry=true;return api(path,opts)}
+ }
+ var t=await r.text(),d=null;try{d=t?JSON.parse(t):null}catch(e){d=t}
+ if(!r.ok)throw new Error((d&&(d.msg||d.message||d.error_description))||("HTTP "+r.status));
+ return d;
+}
+async function login(){
+ $("loginErr").textContent="";$("loginBtn").disabled=true;
+ var em=$("email").value.trim().toLowerCase();
+ try{
+  if(lock&&em!==lock.email&&em!==lock.pendingEmail)throw new Error("this panel is locked to the owner account");
+  var d=await api("/auth/v1/token?grant_type=password",{method:"POST",body:{email:em,password:$("pass").value}});
+  saveSession(d);
+  if(!lock)lockTo(d.user,em);           // first owner login locks the panel
+  else if(!lock.id&&isOwner())lockTo(d.user,em);
+  if(!isOwner()){await logout(true);$("loginErr").textContent="This panel is only for the site owner account.";return}
+  if(lock.pendingEmail&&String(d.user.email||"").toLowerCase()===lock.pendingEmail){lock.email=lock.pendingEmail;lock.pendingEmail=null;saveLock()}
+  await showPanel();
+ }catch(e){$("loginErr").textContent="Sign in failed: "+e.message}
+ finally{$("loginBtn").disabled=false}
+}
+async function signup(){
+ $("loginErr").textContent="";
+ if(lock){$("loginErr").textContent="Owner account already set — sign in only.";paintAuth();return}
+ var em=$("email").value.trim().toLowerCase(),pw=$("pass").value;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$("loginErr").textContent="Enter a correct email.";return}
+ if(!pw||pw.length<6){$("loginErr").textContent="Password must be at least 6 characters.";return}
+ $("signupBtn").disabled=true;$("loginBtn").disabled=true;
+ try{
+  var d=await api("/auth/v1/signup",{method:"POST",body:{email:em,password:pw}});
+  var user=d&&(d.user||(d.id?d:null));
+  if(user&&user.identities&&user.identities.length===0){
+    $("loginErr").textContent="This email is already registered. Sign in with its password instead.";return;
+  }
+  lockTo(user,em);                       // first signup locks the panel to this account
+  if(d&&d.access_token){                 // no email verification needed: session returned
+    saveSession(d);toast("Owner account created ✓");
+    await showPanel();
+  }else{
+    // Supabase project setting "Confirm email" is ON, so no session was returned.
+    // That cannot be bypassed from the browser; it is a project Auth setting.
+    $("loginErr").textContent="Account created and panel locked to "+em+", but Supabase email confirmation is ON in the project settings, so no session was returned. Either click the confirmation email, or turn OFF Authentication → Providers → Email → Confirm email in Supabase, then sign in here. After that, sign-in only.";
+  }
+ }catch(e){$("loginErr").textContent="Sign up failed: "+e.message}
+ finally{$("signupBtn").disabled=false;$("loginBtn").disabled=false;paintAuth()}
+}
+async function reauth(){
+ var pw=$("curPass").value;
+ if(!pw)throw new Error("enter your current password first");
+ var d=await api("/auth/v1/token?grant_type=password",{method:"POST",body:{email:session.user.email,password:pw}});
+ if(!d||!d.user||String(d.user.id)!==String(session.user.id))throw new Error("current password check failed");
+ saveSession(d);
+}
+async function changeEmail(){
+ if(!isOwner())return toast("Owner only");
+ var em=$("newEmail").value.trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return toast("Enter a correct new email");
+ $("emailBtn").disabled=true;
+ try{
+  await reauth();
+  var u=await api("/auth/v1/user",{method:"PUT",body:{email:em}});
+  if(u&&String(u.email||"").toLowerCase()===em){
+    session.user=u;saveSession(session);lock.email=em;lock.pendingEmail=null;saveLock();
+    $("who").textContent=em;$("newEmail").value="";$("curPass").value="";
+    $("acctNote").textContent="Email changed to "+em+". Use it next time you sign in.";
+    toast("Email changed ✓");
+  }else{
+    lock.pendingEmail=em;saveLock();
+    $("acctNote").textContent="Supabase sent a confirmation to "+em+" (email-change confirmation is ON in the project settings). Click it, then sign in with the new email. The panel stays locked to your account either way.";
+    toast("Confirmation email sent");
+  }
+ }catch(e){toast("Email change failed: "+e.message)}
+ finally{$("emailBtn").disabled=false}
+}
+async function changePassword(){
+ if(!isOwner())return toast("Owner only");
+ var pw=$("newPass").value;
+ if(!pw||pw.length<6)return toast("New password must be at least 6 characters");
+ if(pw!==$("newPass2").value)return toast("New passwords do not match");
+ $("passBtn").disabled=true;
+ try{
+  await reauth();
+  var u=await api("/auth/v1/user",{method:"PUT",body:{password:pw}});
+  if(u&&u.id)session.user=u;saveSession(session);
+  $("newPass").value="";$("newPass2").value="";$("curPass").value="";
+  $("acctNote").textContent="Password changed. Use the new password next time you sign in.";
+  toast("Password changed ✓");
+ }catch(e){toast("Password change failed: "+e.message)}
+ finally{$("passBtn").disabled=false}
+}
+async function logout(silent){
+ try{await api("/auth/v1/logout",{method:"POST"})}catch(e){}
+ saveSession(null);$("panel").classList.add("hidden");$("loginWrap").classList.remove("hidden");
+ if(!silent)toast("Signed out");
+}
+function curSite(){var id=$("siteSel").value;return sites.filter(function(s){return String(s.id)===String(id)})[0]||null}
+async function count(table,ids){
+ if(!ids.length)return 0;
+ var d=await api("/rest/v1/"+table+"?select=id&site_id=in.("+ids.join(",")+")");
+ return d.length;
+}
+async function loadAll(){
+ if(!isOwner())return logout(true);
+ sites=await api("/rest/v1/sites?select=*&owner_id=eq."+encodeURIComponent(session.user.id)+"&order=created_at.asc");
+ var ids=sites.map(function(s){return s.id});
+ var sel=$("siteSel"),prev=sel.value;
+ sel.innerHTML=sites.map(function(s){return '<option value="'+esc(s.id)+'">'+esc(s.name||s.slug||s.id)+"</option>"}).join("")||'<option value="">No sites yet</option>';
+ if(prev&&ids.map(String).indexOf(String(prev))>=0)sel.value=prev;
+ comments=ids.length?await api("/rest/v1/comments?select=*&site_id=in.("+ids.join(",")+")&order=created_at.desc"):[]; 
+ var pages=await count("pages",ids),posts=await count("posts",ids),media=await count("media",ids);
+ var orders=comments.filter(function(c){return String(c.body||"").indexOf("[Order]")===0}).length;
+ var ups=comments.filter(function(c){return String(c.body||"").indexOf("[Upgrade]")===0});
+ var stats=[["Sites",sites.length],["Pages",pages],["Posts",posts],["Media",media],["Messages",comments.length],["Orders",orders],["Upgrades",ups.length]];
+ $("stats").innerHTML=stats.map(function(x){return '<div class="stat"><b>'+x[1]+"</b><span>"+x[0]+"</span></div>"}).join("");
+ $("upgrades").innerHTML=ups.length?ups.map(function(c){
+   return '<div class="msg"><b>'+esc(c.author_name||"User")+"</b> <span class=muted>"+esc(String(c.created_at||"").slice(0,10))+"</span><br>"+esc(c.body)+"</div>";
+ }).join(""):'<p class="muted">No upgrade messages yet.</p>';
+ await loadSettings();
+}
+async function loadSettings(){
+ var s=curSite();settings={};
+ $("siteInfo").textContent=s?("Address: ?site="+(s.slug||"")+" · "+(s.published?"Live":"Not published")):"";
+ if(s){
+  var rows=await api("/rest/v1/site_settings?select=*&site_id=eq."+encodeURIComponent(s.id));
+  var row=rows&&rows[0];
+  try{settings=JSON.parse((row&&row.custom_css)||"{}")}catch(e){settings={}}
+  settings._contact=(row&&row.contact_email)||"";settings._commentsOn=!row||!!row.comments_on;
+ }
+ var pp=settings.paypal||{};
+ $("ppEmail").value=pp.email||"";$("ppClient").value=pp.clientId||"";
+ $("ppPro").value=pp.pro||"6.00";$("ppBiz").value=pp.business||"19.00";
+ var ai=settings.ai||{};
+ $("aiProvider").value=["gemini","openai","custom"].indexOf(ai.provider)>=0?ai.provider:"gemini";
+ $("aiModel").value=ai.model||"";$("aiKey").value=ai.key||"";$("aiBase").value=ai.base||"";
+ $("aiNow").textContent=ai.key?"Real AI is ON for your account.":"Real AI is OFF - smart builder is used.";
+ $("planSel").value=["free","pro","business"].indexOf(settings.plan)>=0?settings.plan:"free";
+ $("planNow").textContent="Current plan: "+$("planSel").value.toUpperCase();
+}
+async function save(){
+ if(!isOwner())return toast("Owner only");
+ var s=curSite();if(!s)return toast("No site selected");
+ var email=$("ppEmail").value.trim(),client=$("ppClient").value.trim();
+ var pro=parseFloat($("ppPro").value),biz=parseFloat($("ppBiz").value);
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&!/^@?[A-Za-z0-9]{1,30}$/.test(email))return toast("Check PayPal email");
+ if(client&&!/^[A-Za-z0-9_-]{10,120}$/.test(client))return toast("Check Client ID");
+ if(!(pro>0)||!(biz>0))return toast("Prices must be above 0");
+ $("saveBtn").disabled=true;
+ try{
+  var out=Object.assign({},settings);
+  var contact=out._contact||"",commentsOn=out._commentsOn!==false;
+  delete out._contact;delete out._commentsOn;
+  out.paypal={email:email,clientId:client,pro:pro.toFixed(2),business:biz.toFixed(2)};
+  out.ai={provider:$("aiProvider").value,model:$("aiModel").value.trim(),key:$("aiKey").value.trim(),base:$("aiBase").value.trim()};
+  out.plan=$("planSel").value;
+  await api("/rest/v1/site_settings",{method:"POST",
+    headers:{Prefer:"resolution=merge-duplicates,return=minimal"},
+    body:{site_id:s.id,contact_email:contact,comments_on:commentsOn,custom_css:JSON.stringify(out)}});
+  settings=Object.assign({},out,{_contact:contact,_commentsOn:commentsOn});
+  $("planNow").textContent="Current plan: "+out.plan.toUpperCase();
+  toast("Saved ✓ Payment, AI and plan updated");
+ }catch(e){toast("Save failed: "+e.message)}
+ finally{$("saveBtn").disabled=false}
+}
+async function showPanel(){
+ $("loginWrap").classList.add("hidden");$("panel").classList.remove("hidden");
+ $("who").textContent=session.user.email;
+ try{await loadAll()}catch(e){toast("Load failed: "+e.message)}
+}
+$("loginBtn").addEventListener("click",login);
+$("signupBtn").addEventListener("click",signup);
+$("emailBtn").addEventListener("click",changeEmail);
+$("passBtn").addEventListener("click",changePassword);
+$("pass").addEventListener("keydown",function(e){if(e.key==="Enter")login()});
+$("logoutBtn").addEventListener("click",function(){logout()});
+$("refreshBtn").addEventListener("click",function(){loadAll().then(function(){toast("Refreshed ✓")}).catch(function(e){toast(e.message)})});
+$("siteSel").addEventListener("change",function(){loadSettings().catch(function(e){toast(e.message)})});
+$("saveBtn").addEventListener("click",save);
+try{session=JSON.parse(localStorage.getItem("wzOwnerSession")||"null")}catch(e){session=null}
+paintAuth();
+if(session&&session.user&&!lock){lockTo(session.user);showPanel()}
+else if(isOwner())showPanel();
+else if(session)logout(true);
+</script></body></html>

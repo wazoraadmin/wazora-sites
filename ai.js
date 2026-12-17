@@ -148,3 +148,146 @@ window.wzCodePreview=function(){
   window.open(url,'_blank','noopener');
 };
 })();
+
+/* Real AI integration v78. Owner-only API key (Gemini / OpenAI-compatible).
+   Key lives in owner site settings (settings.ai, stripped for non-admin,
+   demo, backup and public sync) and is mirrored only in the owner's own
+   browser. It is never rendered for normal users or included in a site.
+   If no key, or the API fails, the local smart builder is used.
+   NOTE: for AI for ALL users the key must move to a backend proxy
+   (e.g. Supabase Edge Function secret); a browser key can only serve
+   the owner who saved it. */
+(function(){
+function cfg(){
+  try{ if(typeof adm!=='function'||!adm()) return null; }catch(e){ return null; }
+  var c=null;
+  try{ c=(O()&&O().ai)||null; }catch(e){}
+  if(!c||!c.key){ try{ c=JSON.parse(localStorage.getItem('wzAiCfg')||'null'); }catch(e){} }
+  if(!c||!c.key) return null;
+  return {provider:(c.provider||'gemini').toLowerCase(),model:c.model||'',key:String(c.key).trim(),base:(c.base||'').replace(/\/+$/,'')};
+}
+window.wzAiOn=function(){ return !!cfg(); };
+function clip(s,n){ return String(s==null?'':s).slice(0,n); }
+function slug(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'my-site'; }
+function ask(prompt){
+  return 'You are a website builder. Reply with ONLY valid JSON, no markdown, in this shape: '
+  +'{"name":"Business name","label":"Category","hero":"short headline","city":"","accent":"#0b6fc0","theme":"wazora-blue",'
+  +'"pages":[{"title":"Home","body":"..."},{"title":"About","body":"..."},{"title":"Services","body":"..."},{"title":"Contact","body":"..."}],'
+  +'"posts":[{"title":"...","body":"..."},{"title":"...","body":"..."}],'
+  +'"seoTitle":"...","seoDesc":"..."}\n'
+  +'Page bodies are plain text. Start sections with a line "[heading] Title". '
+  +'Use bullet lines starting with "• ". You may include one "[pricing Name|Price|Features ; Name|Price|Features]" line, '
+  +'"[faq] Question|Answer" lines, "[testimonial] Text | Name" lines and a final "[contact] Name|City" line on Home/Contact. '
+  +'Write real, specific content for this request, in the same language as the request if it is not English. '
+  +'Themes allowed: wazora-blue, ocean, forest, sunset, coral, rose, teal, sky, indigo, gold, crimson. '
+  +'Request: '+prompt;
+}
+async function callAI(c,prompt){
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort()},45000):null;
+  try{
+    var r,j,txt='';
+    if(c.provider==='gemini'){
+      var model=c.model||'gemini-2.0-flash';
+      r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
+        method:'POST',signal:ctl?ctl.signal:undefined,
+        headers:{'Content-Type':'application/json','x-goog-api-key':c.key},
+        body:JSON.stringify({contents:[{parts:[{text:ask(prompt)}]}],
+          generationConfig:{responseMimeType:'application/json',temperature:0.7}})});
+      j=await r.json().catch(function(){return{}});
+      if(!r.ok) throw new Error((j.error&&j.error.message)||('Gemini HTTP '+r.status));
+      txt=(((j.candidates||[])[0]||{}).content||{}).parts;
+      txt=txt?txt.map(function(p){return p.text||''}).join(''):'';
+    }else{
+      var base=c.base||'https://api.openai.com/v1';
+      r=await fetch(base+'/chat/completions',{
+        method:'POST',signal:ctl?ctl.signal:undefined,
+        headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key},
+        body:JSON.stringify({model:c.model||'gpt-4o-mini',temperature:0.7,
+          response_format:{type:'json_object'},
+          messages:[{role:'system',content:'Reply with only valid JSON.'},{role:'user',content:ask(prompt)}]})});
+      j=await r.json().catch(function(){return{}});
+      if(!r.ok) throw new Error((j.error&&j.error.message)||('AI HTTP '+r.status));
+      txt=(((j.choices||[])[0]||{}).message||{}).content||'';
+    }
+    var m=String(txt).match(/\{[\s\S]*\}/);
+    if(!m) throw new Error('AI returned no JSON');
+    return JSON.parse(m[0]);
+  }finally{ if(timer)clearTimeout(timer); }
+}
+function merge(local,ai,prompt){
+  if(!ai||typeof ai!=='object') throw new Error('AI returned empty result');
+  var p=Object.assign({},local);
+  p.prompt=prompt; p.realAI=true;
+  if(ai.name) p.name=clip(ai.name,48);
+  p.slug=slug(p.name);
+  if(ai.label) p.label=clip(ai.label,40);
+  if(ai.hero) p.hero=clip(ai.hero,160);
+  if(ai.city) p.city=clip(ai.city,40);
+  if(/^#[0-9a-f]{6}$/i.test(ai.accent||'')) p.accent=ai.accent;
+  if(/^[a-z-]+$/.test(ai.theme||'')) p.theme=ai.theme;
+  function pages(list,max){
+    if(!Array.isArray(list)) return null;
+    var out=list.slice(0,max).filter(function(x){return x&&x.title&&x.body})
+      .map(function(x){return{title:clip(x.title,80),slug:slug(x.title),body:clip(x.body,6000)}});
+    return out.length?out:null;
+  }
+  var pg=pages(ai.pages,6); if(pg&&pg.length>=2){ p.pages=pg; p.menus=pg.map(function(x){return{label:x.title,target:x.slug}}); }
+  var po=pages(ai.posts,4); if(po) p.posts=po;
+  if(ai.seoTitle) p.seoTitle=clip(ai.seoTitle,120);
+  if(ai.seoDesc) p.seoDesc=clip(ai.seoDesc,300);
+  return p;
+}
+window.wzAiReal=async function(prompt){
+  var c=cfg(); if(!c) return null;
+  return merge(wzGen(prompt),await callAI(c,prompt),prompt);
+};
+var localPreview=window.wzAiPreview;
+window.wzAiPreview=async function(u){
+  u=u||'wzAi1';
+  var el=document.getElementById(u+'Prompt');
+  var prompt=el?el.value:'';
+  if(!prompt.trim()||!cfg()) return localPreview(u);
+  var out=document.getElementById(u+'Out');
+  if(out) out.innerHTML='<div class="cd" style="margin:16px 0;background:#fff"><h3 style="margin-top:0">✨ Real AI is building your website…</h3><p class="m">This can take a few seconds.</p></div>';
+  try{
+    var plan=await window.wzAiReal(prompt);
+    window._wzPlan=plan;
+    var signed=false; try{signed=lv()}catch(e){}
+    out.innerHTML='<div class="cd" style="margin:16px 0;background:#fff">'
+      +'<h3 style="margin-top:0">Your website is ready to create</h3>'
+      +'<p><span class="ba ok">Real AI</span> <span class="ba ok">'+q(plan.label)+'</span> <span class="ba">Theme: '+q(plan.theme)+'</span> <span class="ba">Colour: <b style="color:'+plan.accent+'">●</b> '+plan.accent+'</span></p>'
+      +'<p class="m">'+q(plan.hero)+'</p>'
+      +'<label>Website name</label><input id="'+u+'Name" value="'+q(plan.name)+'">'
+      +'<label>Site address</label><input id="'+u+'Slug" value="'+q(plan.slug)+'" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9-]/g,\'-\')">'
+      +'<p class="m">Pages: '+plan.pages.map(function(x){return q(x.title)}).join(', ')+' · Posts: '+plan.posts.length+'. Edit everything after creating.</p>'
+      +'<p class="row"><button class="btn" id="'+u+'Go" onclick="wzAiCreate(\''+u+'\')">Create &amp; edit website</button></p>'
+      +(signed?'<p class="m">It will be saved to your account.</p>':'<p class="m">Demo draft first - sign in after to save it online.</p>')
+      +'</div>';
+    out.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }catch(e){
+    try{ve('Real AI failed, using smart builder')}catch(_){}
+    if(out) out.innerHTML='<p class="m">Real AI could not answer ('+q(e.message||e)+'). Using the smart builder instead…</p>';
+    return localPreview(u);
+  }
+};
+/* Keep AI-written pages when creating: local create regenerates bodies
+   from the name, which would lose real-AI content. */
+var localCreate=window.wzAiCreate;
+window.wzAiCreate=async function(u){
+  var plan=window._wzPlan;
+  if(!plan||!plan.realAI) return localCreate(u);
+  var keepPages=plan.pages,keepPosts=plan.posts,keepMenus=plan.menus;
+  var gen=window.wzGen;
+  window.wzGen=function(){
+    var p=gen(plan.prompt);
+    p.name=plan.name;p.slug=plan.slug;p.label=plan.label;p.theme=plan.theme;
+    p.accent=plan.accent;p.hero=plan.hero;p.city=plan.city;p.plug=plan.plug;
+    p.pages=keepPages;p.posts=keepPosts;p.menus=keepMenus;
+    p.seoTitle=plan.seoTitle;p.seoDesc=plan.seoDesc;p.realAI=true;
+    return p;
+  };
+  try{ return await localCreate(u); }
+  finally{ window.wzGen=gen; }
+};
+})();
