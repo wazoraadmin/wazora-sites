@@ -104,11 +104,14 @@ if(!st.accent)st.accent=st.customizer.accent; if(!st.widget)st.widget=st.customi
 if(!Array.isArray(st.products))st.products=[];if(!Array.isArray(st.coupons))st.coupons=[]; if(!Array.isArray(st.invites))st.invites=[];
 st.social=Object.assign({facebook:"",instagram:"",youtube:"",whatsapp:""},st.social||{});
 if(!st.revisions||typeof st.revisions!=="object")st.revisions={};
-if(!["en","ur","ar"].includes(st.language))st.language="en"; return st}
+if(!["en","ur","ar"].includes(st.language))st.language="en";
+if(!["free","pro","business"].includes(st.plan))st.plan="free";
+st.payment=Object.assign({instructions:"",whatsapp:""},st.payment||{});
+if(!st.orderStatus||typeof st.orderStatus!=="object")st.orderStatus={}; return st}
 function settingsExtra(){const st=normalizeSettings(db.settings);
 st.accent=st.customizer.accent||st.accent||""; st.widget=st.customizer.footerText||st.widget||"";
 return {seoTitle:st.seoTitle||"",seoDesc:st.seoDesc||"",accent:st.accent,widget:st.widget,
-plugins:st.plugins,customizer:st.customizer,products:st.products,coupons:st.coupons,invites:st.invites,domain:st.domain||"",social:st.social,revisions:st.revisions,language:st.language}}
+plugins:st.plugins,customizer:st.customizer,products:st.products,coupons:st.coupons,invites:st.invites,domain:st.domain||"",social:st.social,revisions:st.revisions,language:st.language,plan:st.plan,payment:st.payment,orderStatus:st.orderStatus}}
 async function persistSettings(){normalizeSettings(db.settings);
 if(live()&&site())await rest("site_settings","",{method:"POST",
 headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
@@ -216,7 +219,7 @@ let extra={};try{extra=JSON.parse(st&&st.custom_css||"{}")}catch(e){}
 db.settings=normalizeSettings({email:st?st.contact_email||"":"",commentsOn:st?!!st.comments_on:true,
 seoTitle:extra.seoTitle||"",seoDesc:extra.seoDesc||"",accent:extra.accent||"",
 widget:extra.widget||"",plugins:extra.plugins||{},customizer:extra.customizer||{},
-products:extra.products||[],coupons:extra.coupons||[],invites:extra.invites||[],domain:extra.domain||"",language:extra.language||"en",social:extra.social||{},revisions:extra.revisions||{}});}
+products:extra.products||[],coupons:extra.coupons||[],invites:extra.invites||[],domain:extra.domain||"",language:extra.language||"en",social:extra.social||{},revisions:extra.revisions||{},plan:extra.plan||"free",payment:extra.payment||{},orderStatus:extra.orderStatus||{}});}
 async function openSite(id){
 db.activeSite=id;
 if(live()){try{await loadSiteData(id)}catch(e){alert("Could not load: "+e.message)}}
@@ -340,7 +343,7 @@ document.getElementById("homeView").innerHTML=`
 <button class="btn ghost" onclick="enterDemo()">Try the Demo</button></div>
 <div class="stats"><div><b>10</b><span>ready-made themes</span></div><div><b>5</b><span>built-in plugins</span></div><div><b>1 click</b><span>to publish your site</span></div><div><b>$0</b><span>to get started</span></div></div></div>
 <div class="card showcase"><h2>Made for every kind of website</h2><p class="mut">Start from a simple idea and shape it your way — here are a few directions Wazora Sites is built for.</p>
-<div class="grid">${[["Local business","Opening hours, services and a contact form so customers can reach you fast.","#0b3556,#0b6fc0"],["Personal blog","Write posts, sort them with categories and tags, and welcome comments.","#123524,#0a7a42"],["Online shop front","Show your products with photos and prices, ready for selling features.","#370617,#e85d04"],["Creative portfolio","A clean gallery of your work with pages that tell your story.","#240046,#7b2cbf"]].map(x=>`<div><div class="mock" style="background:linear-gradient(135deg,${x[2]})"><b>${x[0]}</b><i></i><i></i><i></i></div><h3>${x[0]}</h3><p class="mut">${x[1]}</p></div>`).join("")}</div></div>
+<div class="grid">${[["Local business","Hours, services and a contact form so customers can reach you fast.","#0b3556,#0b6fc0"],["Personal blog","Write posts, sort them with categories and tags, and welcome comments.","#123524,#0a7a42"],["Online shop front","Show your products with photos and prices, ready for selling features.","#370617,#e85d04"],["Creative portfolio","A clean gallery of your work with pages that tell your story.","#240046,#7b2cbf"]].map(x=>`<div><div class="mock" style="background:linear-gradient(135deg,${x[2]})"><b>${x[0]}</b><i></i><i></i><i></i></div><h3>${x[0]}</h3><p class="mut">${x[1]}</p></div>`).join("")}</div></div>
 <div class="grid" id="featuresSection">${feat.map(f=>`<div class="card feat"><h3>${f[0]}</h3><p class="mut">${f[1]}</p></div>`).join("")}</div>
 <div class="card" id="themesSection"><h2>Appearance — Themes</h2><p class="mut">A preview of the included themes. You can change your theme any time after signing in.</p>
 <div class="grid">${THEMES.map(t=>`<div class="theme"><div class="prev" style="background:linear-gradient(135deg,${t.dark},${t.color} 60%,#12b5d6)">${esc(t.name)}</div>
@@ -390,7 +393,7 @@ ${[["Total sites",db.sites.length,"sitesView"],["User invites",(db.settings.invi
 ["Newsletter subscribers",db.comments.filter(c=>commentKind(c)==="newsletter").length,"newsletter"]]
 .map(x=>`<div class="card stat" onclick="${["orders","contact","newsletter"].includes(x[2])?`setCommentFilter('${x[2]}')`:`show('${x[2]}')`}" style="cursor:pointer"><h2>${x[1]}</h2><p class="mut">${x[0]}</p></div>`).join("")}</div>
 <p class="mut">Orders, contact messages and subscribers are counted from this site's messages. Tap a card to view them.</p></div>
-${(db.settings.plugins||{}).analytics?`<div class="card"><h3>Analytics</h3>${[["Sites",db.sites.length],["Pages",mine(db.pages).length],["Posts",mine(db.posts).length],["Comments",mine(db.comments).length]].map(r=>{const max=Math.max(1,db.sites.length,mine(db.pages).length,mine(db.posts).length,mine(db.comments).length);return `<div class="bar-row"><span style="width:90px">${r[0]}</span><div class="bar" style="width:${Math.round(r[1]/max*55)}%"></div><b>${r[1]}</b></div>`}).join("")}<p class="mut">Content counts for this site. Visitor tracking is coming in a later update.</p></div>`:`<div class="card"><h3>Analytics</h3><p class="mut">Turn on the Analytics plugin to see content counts and charts here.</p><button class="btn ghost small" onclick="show('pluginsView')">Open Plugins</button></div>`}
+${(db.settings.plugins||{}).analytics?`<div class="card"><h3>Analytics</h3>${[["Sites",db.sites.length],["Pages",mine(db.pages).length],["Posts",mine(db.posts).length],["Comments",mine(db.comments).length]].map(r=>{const max=Math.max(1,db.sites.length,mine(db.pages).length,mine(db.posts).length,mine(db.comments).length);return `<div class="bar-row"><span style="width:90px">${r[0]}</span><div class="bar" style="width:${Math.round(r[1]/max*55)}%"></div><b>${r[1]}</b></div>`}).join("")}<p class="mut">Visitor tracking is coming later.</p></div>`:`<div class="card"><h3>Analytics</h3><p class="mut">Turn on Analytics to see counts and charts.</p><button class="btn ghost small" onclick="show('pluginsView')">Open Plugins</button></div>`}
 <div class="card"><h3>Recent activity</h3>
 ${activity.map(a=>`<p><span class="badge">${a.t}</span> ${esc(a.title)} <span class="mut">${esc(a.when)}</span></p>`).join("")||'<p class="mut">Nothing yet. Write your first post.</p>'}</div>
 <div class="card"><h3>Quick actions</h3><div class="row">
@@ -795,7 +798,12 @@ if(live()){try{await rest("menus","id=eq."+enc(id),{method:"DELETE"})}
 catch(e){return alert("Remove failed: "+e.message)}}
 db.menus=db.menus.filter(x=>String(x.id)!==String(id));saveDemo();renderMenus();}
 let commentFilter="all";
-const commentKind=c=>{const t=String(c.text||"");return t.startsWith("[Order]")?"orders":t.startsWith("[Contact]")?"contact":t.startsWith("[Newsletter]")?"newsletter":"comments"};
+const commentKind=c=>{const t=String(c.text||"");return t.startsWith("[Order]")?"orders":t.startsWith("[Contact]")?"contact":t.startsWith("[Newsletter]")?"newsletter":t.startsWith("[Upgrade]")?"upgrade":"comments"};
+const orderStatusOf=c=>normalizeSettings(db.settings).orderStatus[c.id]==="done"?"done":"new";
+async function toggleOrderStatus(id){const st=normalizeSettings(db.settings);
+st.orderStatus[id]=st.orderStatus[id]==="done"?"new":"done";
+try{await persistSettings()}catch(e){alert("Could not save order status: "+e.message)}
+saveDemo();renderComments();}
 function setCommentFilter(f){commentFilter=f;show("commentsView")}
 function renderComments(){const s=site();if(!s)return;
 const all=db.comments.filter(c=>String(c.site)===String(s.id));
@@ -805,7 +813,7 @@ document.getElementById("commentsView").innerHTML=`
 <div class="card"><h2>Comments &amp; Messages</h2>
 <div class="row">${tabs.map(t=>`<button class="btn ${commentFilter===t[0]?"":"ghost"} small" onclick="setCommentFilter('${t[0]}')">${t[1]} (${t[0]==="all"?all.length:all.filter(c=>commentKind(c)===t[0]).length})</button>`).join("")}</div>
 ${list.map(c=>`
-<p><span class="badge">${commentKind(c)}</span> <b>${esc(c.name)}</b> — ${esc(c.text)} <span class="badge ${c.approved?"ok":""}">${c.approved?"Approved":"Pending"}</span>
+<p><span class="badge">${commentKind(c)}</span>${commentKind(c)==="orders"?` <span class="badge ${orderStatusOf(c)==="done"?"ok":""}">[${orderStatusOf(c)==="done"?"Done":"New"}]</span>`:""} <b>${esc(c.name)}</b> — ${esc(c.text)} <span class="badge ${c.approved?"ok":""}">${c.approved?"Approved":"Pending"}</span>${commentKind(c)==="orders"?` <button class="btn ghost small" onclick="toggleOrderStatus('${c.id}')">Mark ${orderStatusOf(c)==="done"?"New":"Done"}</button>`:""}
 <button class="btn ghost small" onclick="toggleComment('${c.id}')">${c.approved?"Hide":"Approve"}</button>
 <button class="btn ghost small" onclick="delComment('${c.id}')">Delete</button></p>`).join("")||'<p class="mut">Nothing here yet.</p>'}</div>`}
 async function toggleComment(id){
@@ -826,22 +834,32 @@ document.getElementById("settingsView").innerHTML=`
 <label><input type="checkbox" id="setComments" style="width:auto" ${db.settings.commentsOn?"checked":""}> Comments on</label>
 <h3>Site language</h3><label>Public site language</label>
 <select id="setLang">${[["en","English"],["ur","Urdu (اردو)"],["ar","Arabic (العربية)"]].map(o=>`<option value="${o[0]}" ${db.settings.language===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>
-<p class="mut">Translates public labels (Search, Latest Posts, Comments, Contact, Shop, Subscribe). Urdu and Arabic display right-to-left.</p>
+<p class="mut">Urdu and Arabic display right-to-left.</p>
 <h3>SEO</h3><label>SEO title</label><input id="setSeoTitle" value="${esc(db.settings.seoTitle||"")}">
 <label>SEO description</label><input id="setSeoDesc" value="${esc(db.settings.seoDesc||"")}">
 <h3>Customizer</h3><label>Accent color</label><input id="setAccent" type="color" value="${esc(db.settings.accent||"#0b6fc0")}" style="height:44px">
 <label>Footer widget text</label><input id="setWidget" value="${esc(db.settings.widget||"")}" placeholder="e.g. Welcome to our shop">
 <p><button class="btn" onclick="saveSettings()">Save Settings</button></p></div>
 <div class="card"><h3>Custom domain</h3>
-<p class="mut">Use your own domain (for example www.yourbusiness.com) instead of the free address.</p>
+<p class="mut">Use your own domain instead of the free address.</p>
 <label>Domain name</label><input id="setDomain" value="${esc(db.settings.domain||"")}" placeholder="www.yourbusiness.com">
 ${db.settings.domain?'<p><span class="badge">Saved — not active yet</span></p>':""}
 <p class="mut">At your domain provider, add this DNS record:</p>
 <table><tr><th>Type</th><th>Name</th><th>Value</th></tr>
 <tr><td>CNAME</td><td>www</td><td>wazora-sites.vercel.app</td></tr></table>
-<p class="mut">After saving here and adding the DNS record, activation is manual for now — contact Wazora support and we will switch your domain on. Your free address keeps working meanwhile.</p>
+<p class="mut">After saving and adding DNS, activation is manual — contact Wazora support. Your free address keeps working.</p>
 <button class="btn" onclick="saveSettings()">Save Domain</button></div>
-<div class="card"><h3>Photos &amp; storage</h3><p class="mut">Photos are compressed in your browser before upload (maximum 1280px wide, JPEG quality 0.75, target under 300 KB) to save server space. Only the small compressed copy is stored on the server — your original full-size photo stays on your own phone/computer, so keep your originals safe there. In demo mode, compressed copies are kept only in this browser.</p></div>
+<div class="card"><h3>Plans</h3><p class="mut">Current plan: <b>${esc((db.settings.plan||"free").toUpperCase())}</b></p>
+<div class="shopgrid">
+<div class="product"><h3>Free</h3><p class="price">$0</p><p class="mut">1 website · 10 themes · Shop, blog &amp; plugins</p><span class="badge ok">Current plan</span></div>
+<div class="product"><h3>Pro</h3><p class="mut">Coming soon</p><p class="mut">Custom domain · More storage · No badge · Priority support</p><button class="btn" onclick="upgradeInterest('Pro')">Interested in Pro</button></div>
+<div class="product"><h3>Business</h3><p class="mut">Coming soon</p><p class="mut">All of Pro · Team roles · Online payments · More websites</p><button class="btn" onclick="upgradeInterest('Business')">Interested in Business</button></div>
+</div><p class="mut">Paid plans are not open yet — no payment is taken.</p></div>
+<div class="card"><h3>Payment settings</h3><p class="mut">Shown to customers at checkout.</p>
+<label>Payment instructions (bank, cash on delivery…)</label><textarea id="setPayInfo" maxlength="1000" style="min-height:80px" placeholder="e.g. Bank transfer / Cash on delivery">${esc(db.settings.payment.instructions||"")}</textarea>
+<label>WhatsApp number</label><input id="setPayWa" maxlength="30" value="${esc(db.settings.payment.whatsapp||"")}" placeholder="+92 300 1234567">
+<p><button class="btn" onclick="saveSettings()">Save Payment Settings</button></p></div>
+<div class="card"><h3>Photos &amp; storage</h3><p class="mut">Photos are compressed before upload (max 1280px, target under 300 KB) to save server space. Only the small copy is stored on the server — originals stay on your phone/computer. Demo copies stay in this browser.</p></div>
 `}
 async function saveSettings(){
 const name=val("setTitle"),tagline=val("setTag"),
@@ -852,6 +870,7 @@ const dom=val("setDomain").toLowerCase().replace(/^https?:\/\//,"").replace(/\/$
 if(dom&&!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(dom))return alert("Please enter a valid domain, e.g. www.yourbusiness.com");
 db.settings.domain=dom;
 normalizeSettings(db.settings);
+db.settings.payment={instructions:val("setPayInfo"),whatsapp:val("setPayWa")};
 db.settings.customizer.accent=document.getElementById("setAccent").value;
 db.settings.customizer.footerText=val("setWidget");
 const extra=settingsExtra();
@@ -866,6 +885,13 @@ custom_css:JSON.stringify(extra)}});
 site().name=name;site().tagline=tagline;
 db.settings.email=email;db.settings.commentsOn=commentsOn;
 saveDemo();syncPluginPage();toast("Saved ✓");renderSettings();}
+async function upgradeInterest(plan){const s=site();if(!s)return;
+const who=live()?(session.user&&session.user.email||"Owner"):"Demo owner";
+const body="[Upgrade] Interested in the "+plan+" plan for site "+s.name+" ("+s.slug+") — "+who;
+if(live()){try{await rest("comments","",{method:"POST",headers:{"Prefer":"return=minimal"},
+body:{site_id:s.id,author_name:who,body,approved:false}})}catch(e){return alert("Could not save your interest: "+e.message)}}
+else db.comments.push({id:"demo-"+Date.now(),site:s.id,name:who,text:body,approved:false});
+saveDemo();toast("Thanks! Your interest in "+plan+" is noted ✓")}
 const PLUGINS=[
 {id:"seo",name:"SEO Tools",desc:"SEO title and description fields for your site (Settings)."},
 {id:"contact",name:"Contact Form",desc:"Let visitors send you a message from your site."},
@@ -950,7 +976,7 @@ document.getElementById("usersView").innerHTML=`<div class="card"><h2>Users</h2>
 :"You are exploring in demo mode. Invite team members below to try roles, or sign in to manage a real site."}</p></div>
 <div class="card"><h3>Invite a team member</h3>
 <p class="mut">Add a person by email and choose their role. Invites are saved with your site;
-sending the invite email is coming in a later update, so tell them yourself for now.</p>
+invite emails come later — tell them yourself for now.</p>
 <label>Email address</label><input id="invEmail" type="email" maxlength="120" placeholder="name@example.com">
 <label>Role</label><select id="invRole">
 <option>Editor</option><option>Author</option><option>Viewer</option></select>
@@ -1008,7 +1034,7 @@ function downloadSitemap(){const a=document.createElement("a");
 a.href=URL.createObjectURL(new Blob([sitemapXml()],{type:"application/xml"}));
 a.download="sitemap.xml";a.click();URL.revokeObjectURL(a.href)}
 function exportSite(){const s=site();if(!s)return;
-const data={app:"wazora-sites",version:15,site:s,
+const data={app:"wazora-sites",version:16,site:s,
 pages:db.pages.filter(p=>String(p.site)===String(s.id)),
 posts:db.posts.filter(p=>String(p.site)===String(s.id)),
 menus:db.menus.filter(m=>String(m.site)===String(s.id)),
@@ -1073,7 +1099,7 @@ const headStyle=cz.headerStyle==="solid"?`background:${accent};color:#fff`
 :cz.headerStyle==="light"?`background:#fff;color:${t.dark};border-bottom:4px solid ${accent}`
 :cz.headerStyle==="centered"?`background:linear-gradient(135deg,${t.dark},${accent} 60%,#12b5d6);color:#fff;text-align:center`
 :`background:linear-gradient(135deg,${t.dark},${accent} 60%,#12b5d6);color:#fff`;
-const products=Array.isArray(opts.products)?opts.products:[];window._wzCart=window._wzCart||[];window._wzProducts=products;window._wzCoupons=opts.coupons||[];window._wzSite=opts.contactSiteId||"";
+const products=Array.isArray(opts.products)?opts.products:[];window._wzCart=window._wzCart||[];window._wzProducts=products;window._wzCoupons=opts.coupons||[];window._wzSite=opts.contactSiteId||"";window._wzPayment=opts.payment||{};
 return `<div dir="${rtl?"rtl":"ltr"}" lang="${lang}" style="font-family:${font}"><div class="pv-head" style="${headStyle}">
 ${cz.logoUrl&&safeUrl(cz.logoUrl)?`<img class="pv-logo" src="${esc(safeUrl(cz.logoUrl))}" alt="">`:""}
 <h1 style="margin:0">${esc(s.name)}</h1><p>${esc(s.tagline||"")}</p>
@@ -1095,7 +1121,7 @@ ${pr.desc?`<p class="mut">${esc(pr.desc)}</p>`:""}
 <p class="mut">${out?"Out of stock":pr.stock==null||pr.stock===""?"In stock":"Only "+esc(pr.stock)+" left"}</p>
 <button class="btn" ${out?"disabled":""} onclick="addToCart(${pi})">${out?"Out of stock":"Add to Cart"}</button>
 </div>`}).join("")}</div>
-<p class="mut">The owner will contact you for payment and delivery. Stock updates when the order is confirmed.</p>
+<p class="mut">Owner will contact you for payment/delivery.</p>
 `:""}
 ${plugins.gallery&&(opts.media||[]).length?`<hr><h2>${L.gallery}</h2><div class="gal">${opts.media.map(u=>`<img src="${esc(u)}" alt="">`).join("")}</div>`:""}
 ${plugins.contact?`<hr><h2>${L.contact}</h2><label>${L.name}</label><input id="ctName" maxlength="80">
@@ -1119,7 +1145,7 @@ db.posts.filter(p=>String(p.site)===String(s.id)&&p.published),
 db.menus.filter(m=>String(m.site)===String(s.id)),
 db.comments.filter(c=>String(c.site)===String(s.id)&&c.approved),
 db.settings.commentsOn,{plugins:db.settings.plugins||{},media:db.media.map(m=>m.url).filter(u=>safeUrl(u)),contactSiteId:s.id,
-customizer:cust(),products:normalizeSettings(db.settings).products,coupons:db.settings.coupons||[],social:db.settings.social,language:db.settings.language});}
+customizer:cust(),products:normalizeSettings(db.settings).products,coupons:db.settings.coupons||[],social:db.settings.social,language:db.settings.language,payment:db.settings.payment});}
 async function togglePublish(){
 const s=site();if(!s)return alert("Create a site first");
 const next=!s.published;
@@ -1132,7 +1158,7 @@ show("previewView");}
 async function syncPluginPage(){
 if(!live()||!site())return;
 const data={plugins:db.settings.plugins||{},media:db.media.map(m=>m.url).filter(u=>/^https?:\/\//i.test(u)),
-customizer:cust(),products:normalizeSettings(db.settings).products,coupons:db.settings.coupons||[],social:db.settings.social||{},language:db.settings.language||"en",seo:{title:db.settings.seoTitle||"",desc:db.settings.seoDesc||""}};
+customizer:cust(),products:normalizeSettings(db.settings).products,coupons:db.settings.coupons||[],social:db.settings.social||{},language:db.settings.language||"en",payment:db.settings.payment||{},seo:{title:db.settings.seoTitle||"",desc:db.settings.seoDesc||""}};
 const body="<!--wz-plugins:"+JSON.stringify(data)+"-->";
 try{
 const rows=await rest("pages","select=id&site_id=eq."+enc(site().id)+"&slug=eq.wz-plugins");
@@ -1181,6 +1207,7 @@ b.innerHTML="<h3>Your Cart</h3>"+(cart.length?cart.map((c,i)=>
 <button class="btn ghost" onclick="applyCoupon()">Apply Coupon</button>
 <p>Subtotal: <b>${esc(fmtPrice(t.sub))}</b>${t.disc?`<br>Discount (${esc(window._wzCoupon.code)}): <b>−${esc(fmtPrice(t.disc))}</b>`:""}
 <br>Total: <b>${esc(fmtPrice(t.total))}</b></p>
+${(window._wzPayment&&(window._wzPayment.instructions||window._wzPayment.whatsapp))?`<div class="card"><h4>How to pay</h4>${window._wzPayment.instructions?`<p>${esc(window._wzPayment.instructions)}</p>`:""}${window._wzPayment.whatsapp?`<p><a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/${esc(String(window._wzPayment.whatsapp).replace(/[^0-9]/g,""))}">Pay / confirm on WhatsApp: ${esc(window._wzPayment.whatsapp)}</a></p>`:""}</div>`:""}
 <label>Your name</label><input id="ordName" maxlength="80">
 <label>Your email or phone</label><input id="ordContact" maxlength="120">
 <button class="btn" onclick="checkoutCart()">Place Order</button>`
@@ -1202,7 +1229,7 @@ if(!live()||String(siteId).startsWith("demo-")){
 saveDemoComment(siteId||(site()&&site().id),name,body);done();toast("Order sent ✓");return}
 try{await rest("comments","",{method:"POST",headers:{"Prefer":"return=minimal"},
 body:{site_id:siteId,author_name:name,body,approved:false}});
-done();alert("Order sent ✓ The site owner will contact you to arrange payment and delivery.")}
+done();alert("Order sent ✓ The owner will contact you.")}
 catch(e){alert("Could not send the order: "+e.message)}}
 function applySeo(s,seo,img){seo=seo||{};const title=seo.title||(s.name+" — Wazora Sites"),desc=seo.desc||s.tagline||"";
 document.title=title;const set=(a,v)=>{if(!v)return;let m=document.querySelector('meta['+a+']');
@@ -1239,12 +1266,12 @@ wrap.innerHTML=`<div class="banner"><b>Demo site</b> — this website is stored 
 settings.commentsOn!==false,
 {plugins:settings.plugins||{},media:d.media,contactSiteId:s.id,
 accent:settings.accent||"",widget:settings.widget||"",
-customizer:settings.customizer||{},products:settings.products||[],coupons:settings.coupons||[],social:settings.social||{},language:settings.language||"en"})}</div>
+customizer:settings.customizer||{},products:settings.products||[],coupons:settings.coupons||[],social:settings.social||{},language:settings.language||"en",payment:settings.payment||{}})}</div>
 <div class="card" style="margin-top:16px"><h3>Leave a comment</h3>
 <label>Name</label><input id="pubName" maxlength="80">
 <label>Comment</label><textarea id="pubBody" maxlength="2000" style="min-height:80px"></textarea>
 <button class="btn" onclick="submitDemoComment('${s.id}')">Send Comment</button>
-<p class="mut">Your comment will appear after the site owner approves it.</p></div>`;
+<p class="mut">Appears after owner approval.</p></div>`;
 return true;}
 function submitDemoComment(siteId){
 const name=val("pubName"),body=val("pubBody");
@@ -1282,12 +1309,12 @@ posts.filter(p=>{const d=splitMeta(p.body||"").meta.publishDate;return !d||d<=ne
 menus.map(m=>({label:m.label})),
 comments.map(c=>({name:c.author_name,text:c.body})),true,
 {plugins:plug.plugins||{},media:(plug.media||[]).filter(u=>safeUrl(u)),contactSiteId:s.id,
-customizer:plug.customizer||{},products:plug.products||[],coupons:plug.coupons||[],social:plug.social||{},language:plug.language||"en"})}</div>
+customizer:plug.customizer||{},products:plug.products||[],coupons:plug.coupons||[],social:plug.social||{},language:plug.language||"en",payment:plug.payment||{}})}</div>
 <div class="card" style="margin-top:16px"><h3>Leave a comment</h3>
 <label>Name</label><input id="pubName" maxlength="80">
 <label>Comment</label><textarea id="pubBody" maxlength="2000" style="min-height:80px"></textarea>
 <button class="btn" onclick="submitComment('${s.id}')">Send Comment</button>
-<p class="mut">Your comment will appear after the site owner approves it.</p></div>`;
+<p class="mut">Appears after owner approval.</p></div>`;
 }catch(e){
 if(renderDemoPublic(wrap,slug))return;
 wrap.innerHTML='<div class="card"><h2>Site not found</h2><p class="mut">This site could not be loaded. It may not be published, or the address is wrong.</p></div>';}}
