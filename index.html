@@ -1,82 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wazora Sites — Website Builder</title>
-<style>
-:root{--red:#0b6fc0;--red2:#0b3556;--bg:#f6f6f8;--card:#fff;--ink:#191922;--mut:#6b6b78;--line:#e5e5ec;--ok:#0a7a42;--warn:#fff4e0}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(90deg,#0b3556,#0b6fc0 60%,#12b5d6);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5;flex-wrap:wrap}
-.logo{width:52px;height:42px;border-radius:10px;object-fit:cover;background:#fff}
-header h1{font-size:19px;margin:0}header small{color:#b9b9c6}
-.wrap{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 70px)}
-nav{background:#0b3556;color:#ddd;padding:16px 10px}nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#ddd;padding:11px 12px;border-radius:8px;cursor:pointer;font-size:15px}
-nav button:hover{background:rgba(255,255,255,.14);color:#fff}nav button.on{background:var(--red);color:#fff}
-main{padding:22px;max-width:1100px;width:100%;margin:auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.btn{background:var(--red);color:#fff;border:0;padding:10px 16px;border-radius:9px;cursor:pointer;font-weight:700}
-.btn.ghost{background:#eee;color:#222}.btn.small{padding:6px 10px;font-size:13px}.btn:disabled{opacity:.55}
-input,textarea,select{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;margin:6px 0 12px;font:inherit}
-textarea{min-height:130px}label{font-weight:700;font-size:14px}.mut{color:var(--mut)} .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.badge{background:#dceefb;color:var(--red2);padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700}
-.badge.ok{background:#dcf5e7;color:var(--ok)}
-.banner{background:var(--warn);border:1px solid #f0d9a8;border-radius:12px;padding:12px 16px;margin-bottom:16px}
-.err{background:#ffe3e6;border:1px solid #f3b3ba;border-radius:12px;padding:12px 16px;margin-bottom:16px}
-.theme{border:3px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:#fff}.theme.on{border-color:var(--red)}
-.theme .prev{height:110px;padding:14px;color:#fff;font-weight:800}
-img.thumb{width:100%;height:140px;object-fit:cover;border-radius:10px}
-#preview,#publicSite{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.pv-head{padding:28px;color:#fff}.pv-body{padding:24px;line-height:1.65}.pv-menu{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
-table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
-#publicWrap{max-width:900px;margin:24px auto;padding:0 14px}
-.hero{background:linear-gradient(135deg,#0b3556,#0b6fc0 60%,#12b5d6);color:#fff;border-radius:18px;padding:44px 30px;margin-bottom:18px}
-.hero h2{font-size:34px;margin:0 0 10px;line-height:1.15}.hero p{color:#d7ecfa;font-size:17px;max-width:640px}
-.hero .btn{background:#fff;color:#0b3556}.hero .btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5)}
-.stat h2{font-size:32px;margin:0}.feat h3{margin-top:0}
-.price{border:2px solid var(--line)}.price.pro{border-color:var(--red)}
-details.card summary{cursor:pointer;font-weight:700;font-size:16px}
-.switch{position:relative;display:inline-block;width:50px;height:28px;flex:none}
-.switch input{opacity:0;width:0;height:0;margin:0}
-.switch span{position:absolute;inset:0;background:#c9c9d4;border-radius:99px;transition:.2s;cursor:pointer}
-.switch span:before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
-.switch input:checked+span{background:var(--ok)}.switch input:checked+span:before{transform:translateX(22px)}
-.switch input:disabled+span{opacity:.45;cursor:not-allowed}
-.plugin{display:flex;gap:14px;align-items:flex-start}.plugin .grow{flex:1}
-nav .navhead{color:#7fb6d9;font-size:11px;font-weight:800;letter-spacing:.12em;padding:14px 12px 4px;text-transform:uppercase}
-body.landing .wrap{grid-template-columns:1fr}body.landing nav{display:none}
-body.public header,body.public footer,body.public #builderWrap{display:none!important}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0b3556;color:#fff;padding:12px 22px;border-radius:99px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:50}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.itemrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 4px;border-bottom:1px solid var(--line)}
-.itemrow .grow{flex:1;min-width:140px}.itemrow.on{background:#eef7ff;border-radius:10px;padding-left:10px;padding-right:10px}
-@media(max-width:760px){
-header{padding:10px 12px;gap:8px}.logo{width:42px;height:34px}header h1{font-size:16px}header small{display:block}
-.topnav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.topnav button{white-space:nowrap;padding:7px 8px}
-#adminBar{margin-left:0!important}
-.wrap{grid-template-columns:1fr;min-height:0}
-nav{display:flex;flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px;gap:4px}
-nav .navhead{display:none}
-nav button{width:auto;flex:none;white-space:nowrap;padding:8px 12px}
-main{padding:14px}
-.hero{padding:28px 18px}.hero h2{font-size:26px}
-.grid{grid-template-columns:1fr}
-.card{padding:14px}
-table{display:block;overflow-x:auto}
-.pv-head{padding:20px}.pv-body{padding:16px}
-}
-.blockbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.gal img{width:100%;height:110px;object-fit:cover;border-radius:8px}.featimg{width:100%;max-height:280px;object-fit:cover;border-radius:10px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar{height:16px;background:linear-gradient(90deg,#0b3556,#12b5d6);border-radius:4px;min-width:2px}.health li{margin:6px 0}blockquote{border-left:4px solid #12b5d6;margin:12px 0;padding:4px 14px;color:#444;font-style:italic}
-.topnav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.topnav button{background:none;border:0;color:#eaf6ff;padding:8px 10px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600}.topnav button:hover{background:rgba(255,255,255,.18)}.topnav .cta{background:#fff;color:#0b3556}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0 4px}.stats div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:14px}.stats b{font-size:24px;display:block}.stats span{color:#d7ecfa;font-size:13px}
-.showcase .mock{height:120px;border-radius:12px;padding:16px;color:#fff;margin-bottom:12px}.showcase .mock i{display:block;height:10px;border-radius:99px;background:rgba(255,255,255,.75);margin:10px 0}.showcase .mock i:nth-child(2){width:65%}.showcase .mock i:nth-child(3){width:45%}
-.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:#222;border:1px solid #ccc;padding:11px 16px;border-radius:9px;cursor:pointer;font-weight:700;font:inherit}.gbtn:hover{background:#f4f8fc}.gmark{font-weight:900;color:#0b6fc0;border:2px solid #0b6fc0;border-radius:50%;width:24px;height:24px;line-height:20px}
-.or{display:flex;align-items:center;gap:12px;color:var(--mut);margin:16px 0}.or:before,.or:after{content:"";flex:1;border-top:1px solid var(--line)}
-.wizsteps{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.wizsteps span{padding:7px 12px;border-radius:99px;background:#e8eef4;color:var(--mut);font-weight:700;font-size:13px}.wizsteps span.on{background:var(--red);color:#fff}.wizsteps span.done{background:#dcf5e7;color:var(--ok)}
-.choice{border:2px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;background:#fff;text-align:left;font:inherit}.choice.on{border-color:var(--red);background:#eef7ff}.choice h3{margin:0 0 6px}
-.addr{background:#eef7ff;border:1px solid #bcdcf5;border-radius:10px;padding:12px;word-break:break-all}.oktext{color:var(--ok);font-weight:700}.badtext{color:#b42318;font-weight:700}
-.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}.product{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.product img{width:100%;height:130px;object-fit:cover;border-radius:8px}.product .price{font-size:20px;font-weight:800}.custwrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.custwrap{grid-template-columns:1fr}}.custprev{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.pv-logo{max-height:56px;max-width:180px;object-fit:contain;border-radius:8px;margin-bottom:8px}
-.progress{height:12px;background:#e5e5ec;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#0b6fc0,#12b5d6);transition:width .5s}.tick{font-size:17px;margin:12px 0;color:var(--mut)}.tick.done{color:var(--ok);font-weight:700}
-#maint{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(135deg,#0b3556,#0b6fc0 60%,#12b5d6);color:#fff}body:not(.maint) #maint{display:none}body.maint>*:not(#maint){display:none!important}.maint-card{max-width:520px}.maint-card img{width:120px;height:96px;object-fit:cover;border-radius:18px;background:#fff;margin-bottom:18px}.maint-card h1{font-size:40px;margin:0 0 12px}.maint-card p{color:#d7ecfa;font-size:17px;line-height:1.6}.maint-timer{font-size:22px!important;font-weight:800;color:#fff!important;font-variant-numeric:tabular-nums}.maint-card .mut{color:#b9d9ee}</style></head><body class="landing"><script>(function(){var q=new URLSearchParams(location.search);if(!q.get('site')&&q.get('preview')!=='1'&&(location.hash||'').indexOf('access_token')<0){document.body.classList.add('maint');document.title='Under Development \u2014 Wazora Sites'}})()</script>
-<header><img class="logo" id="logoMark" src="data:image/jpeg;base64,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" alt="Wazora logo" title="Wazora"><div><h1>Wazora Sites</h1><small>CONNECT. INNOVATE. GROW. — Build your website, no code needed</small></div>
+<style>:root{--red:#0b6fc0;--red2:#0b3556;--bg:#f6f6f8;--card:#fff;--ink:#191922;--mut:#6b6b78;--line:#e5e5ec;--ok:#0a7a42;--warn:#fff4e0}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}header{background:linear-gradient(90deg,#0b3556,#0b6fc0 60%,#12b5d6);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5;flex-wrap:wrap}.logo{width:52px;height:42px;border-radius:10px;object-fit:cover;background:#fff}header h1{font-size:19px;margin:0}header small{color:#b9b9c6}.wrap{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 70px)}nav{background:#0b3556;color:#ddd;padding:16px 10px}nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#ddd;padding:11px 12px;border-radius:8px;cursor:pointer;font-size:15px}nav button:hover{background:rgba(255,255,255,.14);color:#fff}nav button.on{background:var(--red);color:#fff}main{padding:22px;max-width:1100px;width:100%;margin:auto}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.btn{background:var(--red);color:#fff;border:0;padding:10px 16px;border-radius:9px;cursor:pointer;font-weight:700}.btn.ghost{background:#eee;color:#222}.btn.small{padding:6px 10px;font-size:13px}.btn:disabled{opacity:.55}input,textarea,select{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;margin:6px 0 12px;font:inherit}textarea{min-height:130px}label{font-weight:700;font-size:14px}.mut{color:var(--mut)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.badge{background:#dceefb;color:var(--red2);padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700}.badge.ok{background:#dcf5e7;color:var(--ok)}.banner{background:var(--warn);border:1px solid #f0d9a8;border-radius:12px;padding:12px 16px;margin-bottom:16px}.err{background:#ffe3e6;border:1px solid #f3b3ba;border-radius:12px;padding:12px 16px;margin-bottom:16px}.theme{border:3px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:#fff}.theme.on{border-color:var(--red)}.theme .prev{height:110px;padding:14px;color:#fff;font-weight:800}img.thumb{width:100%;height:140px;object-fit:cover;border-radius:10px}#preview,#publicSite{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.pv-head{padding:28px;color:#fff}.pv-body{padding:24px;line-height:1.65}.pv-menu{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}#publicWrap{max-width:900px;margin:24px auto;padding:0 14px}.hero{background:linear-gradient(135deg,#0b3556,#0b6fc0 60%,#12b5d6);color:#fff;border-radius:18px;padding:44px 30px;margin-bottom:18px}.hero h2{font-size:34px;margin:0 0 10px;line-height:1.15}.hero p{color:#d7ecfa;font-size:17px;max-width:640px}.hero .btn{background:#fff;color:#0b3556}.hero .btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5)}.stat h2{font-size:32px;margin:0}.feat h3{margin-top:0}.price{border:2px solid var(--line)}.price.pro{border-color:var(--red)}details.card summary{cursor:pointer;font-weight:700;font-size:16px}.switch{position:relative;display:inline-block;width:50px;height:28px;flex:none}.switch input{opacity:0;width:0;height:0;margin:0}.switch span{position:absolute;inset:0;background:#c9c9d4;border-radius:99px;transition:.2s;cursor:pointer}.switch span:before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.switch input:checked+span{background:var(--ok)}.switch input:checked+span:before{transform:translateX(22px)}.switch input:disabled+span{opacity:.45;cursor:not-allowed}.plugin{display:flex;gap:14px;align-items:flex-start}.plugin .grow{flex:1}nav .navhead{color:#7fb6d9;font-size:11px;font-weight:800;letter-spacing:.12em;padding:14px 12px 4px;text-transform:uppercase}body.landing .wrap{grid-template-columns:1fr}body.landing nav{display:none}body.public header,body.public footer,body.public #builderWrap{display:none!important}#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0b3556;color:#fff;padding:12px 22px;border-radius:99px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:50}#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.itemrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 4px;border-bottom:1px solid var(--line)}.itemrow .grow{flex:1;min-width:140px}.itemrow.on{background:#eef7ff;border-radius:10px;padding-left:10px;padding-right:10px}@media(max-width:760px){header{padding:10px 12px;gap:8px}.logo{width:42px;height:34px}header h1{font-size:16px}header small{display:block}.topnav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.topnav button{white-space:nowrap;padding:7px 8px}#adminBar{margin-left:0!important}.wrap{grid-template-columns:1fr;min-height:0}nav{display:flex;flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px;gap:4px}nav .navhead{display:none}nav button{width:auto;flex:none;white-space:nowrap;padding:8px 12px}main{padding:14px}.hero{padding:28px 18px}.hero h2{font-size:26px}.grid{grid-template-columns:1fr}.card{padding:14px}table{display:block;overflow-x:auto}.pv-head{padding:20px}.pv-body{padding:16px}}.blockbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.gal img{width:100%;height:110px;object-fit:cover;border-radius:8px}.featimg{width:100%;max-height:280px;object-fit:cover;border-radius:10px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar{height:16px;background:linear-gradient(90deg,#0b3556,#12b5d6);border-radius:4px;min-width:2px}.health li{margin:6px 0}blockquote{border-left:4px solid #12b5d6;margin:12px 0;padding:4px 14px;color:#444;font-style:italic}.topnav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.topnav button{background:none;border:0;color:#eaf6ff;padding:8px 10px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600}.topnav button:hover{background:rgba(255,255,255,.18)}.topnav .cta{background:#fff;color:#0b3556}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0 4px}.stats div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:14px}.stats b{font-size:24px;display:block}.stats span{color:#d7ecfa;font-size:13px}.showcase .mock{height:120px;border-radius:12px;padding:16px;color:#fff;margin-bottom:12px}.showcase .mock i{display:block;height:10px;border-radius:99px;background:rgba(255,255,255,.75);margin:10px 0}.showcase .mock i:nth-child(2){width:65%}.showcase .mock i:nth-child(3){width:45%}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:#222;border:1px solid #ccc;padding:11px 16px;border-radius:9px;cursor:pointer;font-weight:700;font:inherit}.gbtn:hover{background:#f4f8fc}.gmark{font-weight:900;color:#0b6fc0;border:2px solid #0b6fc0;border-radius:50%;width:24px;height:24px;line-height:20px}.or{display:flex;align-items:center;gap:12px;color:var(--mut);margin:16px 0}.or:before,.or:after{content:"";flex:1;border-top:1px solid var(--line)}.wizsteps{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.wizsteps span{padding:7px 12px;border-radius:99px;background:#e8eef4;color:var(--mut);font-weight:700;font-size:13px}.wizsteps span.on{background:var(--red);color:#fff}.wizsteps span.done{background:#dcf5e7;color:var(--ok)}.choice{border:2px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;background:#fff;text-align:left;font:inherit}.choice.on{border-color:var(--red);background:#eef7ff}.choice h3{margin:0 0 6px}.addr{background:#eef7ff;border:1px solid #bcdcf5;border-radius:10px;padding:12px;word-break:break-all}.oktext{color:var(--ok);font-weight:700}.badtext{color:#b42318;font-weight:700}.cartbox{border:2px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#f8fbff}.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}.product{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.product img{width:100%;height:130px;object-fit:cover;border-radius:8px}.product .price{font-size:20px;font-weight:800}.custwrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.custwrap{grid-template-columns:1fr}}.custprev{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.pv-logo{max-height:56px;max-width:180px;object-fit:contain;border-radius:8px;margin-bottom:8px}.progress{height:12px;background:#e5e5ec;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#0b6fc0,#12b5d6);transition:width .5s}.tick{font-size:17px;margin:12px 0;color:var(--mut)}.tick.done{color:var(--ok);font-weight:700}#maint{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(135deg,#0b3556,#0b6fc0 60%,#12b5d6);color:#fff}body:not(.maint) #maint{display:none}body.maint>*:not(#maint){display:none!important}.maint-card{max-width:520px}.maint-card img{width:120px;height:96px;object-fit:cover;border-radius:18px;background:#fff;margin-bottom:18px}.maint-card h1{font-size:40px;margin:0 0 12px}.maint-card p{color:#d7ecfa;font-size:17px;line-height:1.6}.maint-timer{font-size:22px!important;font-weight:800;color:#fff!important;font-variant-numeric:tabular-nums}.maint-card .mut{color:#b9d9ee}</style></head><body class="landing"><script>(function(){var q=new URLSearchParams(location.search);if(!q.get('site')&&q.get('preview')!=='1'&&(location.hash||'').indexOf('access_token')<0){document.body.classList.add('maint');document.title='Under Development \u2014 Wazora Sites'}})()</script>
+<header><img class="logo" id="logoMark" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwLCgsODQwOEh4UEhEREiUbHBYeLCcuLisnKyoxN0Y7MTRCNCorPVM+QkhKTk9OLztWXFVMW0ZNTkv/2wBDAQ0ODhIQEiQUFCRLMisyS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0v/wAARCABKAG4DASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAAAQADBAUHBgL/xAAzEAABAwMCBAQEBQUBAAAAAAABAAIDBAURITEGEhNBFCJRUkJhccEVI5GhsQckMmKB4f/EABoBAAIDAQEAAAAAAAAAAAAAAAEFAAMEBgL/xAAkEQABAwQDAAEFAAAAAAAAAAABAAIDBBESMRMhQQUyYYGx0f/aAAwDAQACEQMRAD8A1BHCQRwiggiklhRRJLCKSCKGEkUsKKIYSRTFW+aOLmgjD3ehKI7K8vcGtLinTpvoodRc6aDI5+dw7N1VNUVM85Ile7Ht2ChVDxDGXd+wWxlNf6iufn+XdqJv5P8AFdUd3fV3JsAY1rOUk9yrYrk+GCX3XJ36biutVdSwRvxCYfGyvlhykNzdQb1QPuNulgilfDNjmie1xGHDbOOyzOO81cUroKqWeORji13nOhC1tcD/AFFsYjcLtTs0cQ2oA7Hs77forqKVrXYO9VlXDm3IeKLFcqmHlmZUSEtIcMvJBXf2uviuVFHUwnRw8w9p7hY9b6ojmgcfK4eX5FdJwhfBbbh0J3YpqggHOzXdj9lqq6cObk0dhYaOR0MmDj0VpCbqaiOlhdLKcNH7pxclfrmKmq6Ubvyojj6nuUpYzI2TOpnEMeXvimT3WWoyWu6bPQH+Sq2S6SF4jp3Pke44Byd1VV1WSGwMdpu/H8L1YrnBSXunZO0Oa7ILj8BOxWrjsL2SEPkmkGTtrvqCB1PTNbI8vkOryT3TlTM2nhdI/YfunFz13rhPP0mHyRn9Ss8bDI6ydVU7aWG43oJiWXqvdI86k5KpaqYzSk/CNAE/XVHl6bDvupvDtrbWufNUNzC3yge4/wDiagthZm5ctFG+pkxGyhwqM3Jx9Ij/ACF1qqrdZvw+vfNG/micwgA7g5CtSl1RI2STJq6eghfDDg/dyim6mniq6aSnnYHxStLXNPcFOBFZluWI362y2S6zUkmcMOY3+5p2KjCfnYS7cbrT+PrD+LWo1EDM1dKC5oG7292/cLI2B8jgxmrnnACeQT8kdzsJZNCGu+y0eycXuqeHDDIXeMiPSL/VuNHZ9caKrmqelGXnVx2+qr6ZraaBkDNm6uPqe5TE9QZJN/K3QKpsTQTZYJnumd3oKQJXcrnAc78E49Sq2lqXc73VALZs+YEYXcUfC7zw+2qLT4xxEoafZ7frjVQnMjeQZIo3kbFzQV6jxkvj4q5iacAPbtW1k4kfUWIxvDhPGemHkaOb659eyiSTcjS479kyCSMnAa3/AIAo8svUdkf4jZWRQtYTZYJ531BBdoJ+jgkrapkLNXSHU+g7ld9S07KWnZDEMNYMKo4YtvhqbxMrcSzDTPwtV4l1XNyPxGgui+NpeGPN2z+kCgvS8rImaIRQCKCKKy7i3h1lmu762BuKeqJLANmO+IfcLUQoV5tsd1t8tLJpzDLXe13Yq6GTjdfxUzx8jCBtY/PKWxYG50VxwTZjdrkJJW5pafDn52cezVT1dHUitFCYz4nq9Pk/22Wt8PWmOy2uKlZgvA5pH+5x3K31MuDLDZS+lgydc+KyxouI4kopLbWdWDSnnJIGMhru4+67hQ7nQsuFFJA/TmGWn2nsVhp5eJ9zr1a6unE8Rb74s5fLJLjqOJ+StuHbb+IVoLx+RFhz/n6BVnhZm1Zpiw9YO5OX5rQrTQMt1EyFuC7d7vVyaVc4jjs3ZSOhpeWW7h01TAMBBFBJF06SBRQKIQKQRQCKCKSKCIUUVc+yUj70y6ln9w2PkHpn3fXGiskkkSSdoAAaSQRSQRUI2unNyFfy/nBnL8vr9caKYikiSTteWtDdBAoIpIL0vKCJSRQX/9k=" alt="Wazora logo" title="Wazora"><div><h1>Wazora Sites</h1><small>CONNECT. INNOVATE. GROW. — Build your website, no code needed</small></div>
 <div class="topnav" id="topNav">
 <button onclick="goSection('featuresSection')">Features</button><button onclick="goSection('themesSection')">Themes</button><button onclick="goSection('pricingSection')">Pricing</button><button onclick="goSection('faqSection')">FAQ</button><button onclick="goSection('authCard')">Log In</button><button class="cta" onclick="goSection('authCard')">Get Started</button></div>
 <div style="margin-left:auto" class="row" id="adminBar"><span id="authState"></span>
@@ -175,14 +101,14 @@ normalizeSettings(db.settings);
 function normalizeSettings(st){st.plugins=Object.assign({seo:true,contact:false,gallery:false,analytics:false,shop:false,social:false,newsletter:true},st.plugins||{});
 st.customizer=Object.assign({accent:st.accent||"",headerStyle:"gradient",font:"system",footerText:st.widget||"",logoUrl:""},st.customizer||{});
 if(!st.accent)st.accent=st.customizer.accent; if(!st.widget)st.widget=st.customizer.footerText;
-if(!Array.isArray(st.products))st.products=[]; if(!Array.isArray(st.invites))st.invites=[];
+if(!Array.isArray(st.products))st.products=[];if(!Array.isArray(st.coupons))st.coupons=[]; if(!Array.isArray(st.invites))st.invites=[];
 st.social=Object.assign({facebook:"",instagram:"",youtube:"",whatsapp:""},st.social||{});
 if(!st.revisions||typeof st.revisions!=="object")st.revisions={};
 if(!["en","ur","ar"].includes(st.language))st.language="en"; return st}
 function settingsExtra(){const st=normalizeSettings(db.settings);
 st.accent=st.customizer.accent||st.accent||""; st.widget=st.customizer.footerText||st.widget||"";
 return {seoTitle:st.seoTitle||"",seoDesc:st.seoDesc||"",accent:st.accent,widget:st.widget,
-plugins:st.plugins,customizer:st.customizer,products:st.products,invites:st.invites,domain:st.domain||"",social:st.social,revisions:st.revisions,language:st.language}}
+plugins:st.plugins,customizer:st.customizer,products:st.products,coupons:st.coupons,invites:st.invites,domain:st.domain||"",social:st.social,revisions:st.revisions,language:st.language}}
 async function persistSettings(){normalizeSettings(db.settings);
 if(live()&&site())await rest("site_settings","",{method:"POST",
 headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
@@ -290,7 +216,7 @@ let extra={};try{extra=JSON.parse(st&&st.custom_css||"{}")}catch(e){}
 db.settings=normalizeSettings({email:st?st.contact_email||"":"",commentsOn:st?!!st.comments_on:true,
 seoTitle:extra.seoTitle||"",seoDesc:extra.seoDesc||"",accent:extra.accent||"",
 widget:extra.widget||"",plugins:extra.plugins||{},customizer:extra.customizer||{},
-products:extra.products||[],invites:extra.invites||[],domain:extra.domain||"",language:extra.language||"en",social:extra.social||{},revisions:extra.revisions||{}});}
+products:extra.products||[],coupons:extra.coupons||[],invites:extra.invites||[],domain:extra.domain||"",language:extra.language||"en",social:extra.social||{},revisions:extra.revisions||{}});}
 async function openSite(id){
 db.activeSite=id;
 if(live()){try{await loadSiteData(id)}catch(e){alert("Could not load: "+e.message)}}
@@ -328,7 +254,7 @@ document.getElementById("modeBanner").innerHTML=live()
 Sign up or sign in from the Home page to build a real website saved to your account.</div>`);}
 function authCard(){
 if(live())return "";
-return `<div class="card" id="authCard" style="text-align:center"><img src="data:image/jpeg;base64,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" alt="WAZORA — Connect. Innovate. Grow." style="max-width:320px;width:100%;border-radius:12px"><h2>Log in or create your account</h2>
+return `<div class="card" id="authCard" style="text-align:center"><img src="${document.getElementById("logoMark").src}" alt="WAZORA — Connect. Innovate. Grow." style="max-width:320px;width:100%;border-radius:12px"><h2>Log in or create your account</h2>
 <button class="gbtn" type="button" onclick="googleLogin()"><span class="gmark">G</span> Continue with Google</button>
 <div class="or">or continue with email</div>
 <label>Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
@@ -964,23 +890,34 @@ function shopManagerHtml(){const products=normalizeSettings(db.settings).product
 return `<div class="card"><h3>Shop products</h3>
 <p class="mut">Products show on your public site. Visitors order by sending you a message, which appears in Comments.</p>
 ${products.map((pr,i)=>`<div class="itemrow"><div class="grow"><b>${esc(pr.name)}</b> — ${esc(fmtPrice(pr.price))}
-${pr.desc?`<div class="mut">${esc(pr.desc)}</div>`:""}</div>
+${pr.desc?`<div class="mut">${esc(pr.desc)}</div>`:""}<div class="mut">Stock: ${pr.stock==null||pr.stock===''?'Unlimited':esc(pr.stock)}</div></div>
 <button class="btn ghost small" onclick="delProduct(${i})">Remove</button></div>`).join("")||'<p class="mut">No products yet. Add your first product below.</p>'}
 <label>Product name</label><input id="prodName" maxlength="120">
 <label>Price</label><input id="prodPrice" maxlength="40" placeholder="e.g. $25 or Rs 2,500">
 <label>Photo URL</label><input id="prodPhoto" placeholder="https://…/photo.jpg">
-<label>Description</label><textarea id="prodDesc" maxlength="500" style="min-height:70px"></textarea>
-<button class="btn" onclick="addProduct()">Add Product</button></div>`}
+<label>Stock quantity (blank = unlimited)</label><input id="prodStock" type="number" min="0"><label>Description</label><textarea id="prodDesc" maxlength="500" style="min-height:70px"></textarea>
+<button class="btn" onclick="addProduct()">Add Product</button>
+<h3>Coupons</h3><p class="mut">Visitors enter this code in the cart for a discount.</p>
+${(db.settings.coupons||[]).map((c,i)=>`<div class="itemrow"><div class="grow"><b>${esc(c.code)}</b> — ${esc(c.percent)}% off</div><button class="btn ghost small" onclick="delCoupon(${i})">Remove</button></div>`).join("")||'<p class="mut">No coupons yet.</p>'}
+<label>Coupon code</label><input id="cpnCode" maxlength="30" placeholder="e.g. WELCOME10">
+<label>Discount percent</label><input id="cpnPct" type="number" min="1" max="90">
+<button class="btn" onclick="addCoupon()">Add Coupon</button></div>`}
 async function addProduct(){const name=val("prodName"),price=val("prodPrice"),
-photo=val("prodPhoto"),desc=val("prodDesc");
+photo=val("prodPhoto"),desc=val("prodDesc"),stock=val("prodStock");
 if(!name||!price)return alert("Please enter a product name and price");
 if(photo&&!safeUrl(photo))return alert("Please enter a valid photo URL");
-normalizeSettings(db.settings).products.push({name,price,photo,desc});
+normalizeSettings(db.settings).products.push({name,price,photo,desc,stock:stock===""?null:Math.max(0,parseInt(stock)||0)});
 try{await persistSettings();toast("Saved ✓");renderPlugins()}
 catch(e){db.settings.products.pop();alert("Could not save the product: "+e.message)}}
 async function delProduct(i){const removed=db.settings.products.splice(i,1)[0];
 try{await persistSettings();toast("Saved ✓");renderPlugins()}
 catch(e){db.settings.products.splice(i,0,removed);alert("Could not remove the product: "+e.message)}}
+async function addCoupon(){const code=val("cpnCode").toUpperCase(),percent=Math.min(90,Math.max(1,parseInt(val("cpnPct"))||0));
+if(!code||!percent)return alert("Enter a coupon code and percent");
+if((db.settings.coupons||[]).some(c=>c.code===code))return alert("That code already exists");
+db.settings.coupons.push({code,percent});try{await persistSettings();toast("Saved ✓");renderPlugins()}catch(e){db.settings.coupons.pop();alert(e.message)}}
+async function delCoupon(i){const r=db.settings.coupons.splice(i,1)[0];
+try{await persistSettings();toast("Saved ✓");renderPlugins()}catch(e){db.settings.coupons.splice(i,0,r);alert(e.message)}}
 function socialManagerHtml(){const so=normalizeSettings(db.settings).social;
 const f=(id,label,ph)=>`<label>${label}</label><input id="${id}" value="${esc(so[id.slice(3)]||"")}" placeholder="${ph}">`;
 return `<div class="card"><h3>Social links</h3><p class="mut">These links appear in your public site footer.</p>
@@ -1071,7 +1008,7 @@ function downloadSitemap(){const a=document.createElement("a");
 a.href=URL.createObjectURL(new Blob([sitemapXml()],{type:"application/xml"}));
 a.download="sitemap.xml";a.click();URL.revokeObjectURL(a.href)}
 function exportSite(){const s=site();if(!s)return;
-const data={app:"wazora-sites",version:14,site:s,
+const data={app:"wazora-sites",version:15,site:s,
 pages:db.pages.filter(p=>String(p.site)===String(s.id)),
 posts:db.posts.filter(p=>String(p.site)===String(s.id)),
 menus:db.menus.filter(m=>String(m.site)===String(s.id)),
@@ -1136,7 +1073,7 @@ const headStyle=cz.headerStyle==="solid"?`background:${accent};color:#fff`
 :cz.headerStyle==="light"?`background:#fff;color:${t.dark};border-bottom:4px solid ${accent}`
 :cz.headerStyle==="centered"?`background:linear-gradient(135deg,${t.dark},${accent} 60%,#12b5d6);color:#fff;text-align:center`
 :`background:linear-gradient(135deg,${t.dark},${accent} 60%,#12b5d6);color:#fff`;
-const products=Array.isArray(opts.products)?opts.products:[];
+const products=Array.isArray(opts.products)?opts.products:[];window._wzCart=window._wzCart||[];window._wzProducts=products;window._wzCoupons=opts.coupons||[];window._wzSite=opts.contactSiteId||"";
 return `<div dir="${rtl?"rtl":"ltr"}" lang="${lang}" style="font-family:${font}"><div class="pv-head" style="${headStyle}">
 ${cz.logoUrl&&safeUrl(cz.logoUrl)?`<img class="pv-logo" src="${esc(safeUrl(cz.logoUrl))}" alt="">`:""}
 <h1 style="margin:0">${esc(s.name)}</h1><p>${esc(s.tagline||"")}</p>
@@ -1149,15 +1086,17 @@ ${pages.filter(p=>p.slug!=="wz-plugins").map(p=>`<div data-srch="${esc((p.title+
 <p class="mut">${esc(p.date||"")}${sm.meta.category?" · "+esc(sm.meta.category):""}${sm.meta.tags?" · Tags: "+esc(sm.meta.tags):""}</p>
 ${sm.meta.featured&&safeUrl(sm.meta.featured)?`<p><img class="featimg" src="${esc(safeUrl(sm.meta.featured))}" alt=""></p>`:""}${renderBody(sm.body)}</div>`}).join("")||`<p class="mut">${L.noposts}</p>`}
 ${plugins.shop&&products.length?`<hr><h2>${L.shop}</h2>
-<label>${L.name}</label><input id="ordName" maxlength="80">
-<label>${L.emailphone}</label><input id="ordContact" maxlength="120">
-<div class="shopgrid">${products.map(pr=>`<div class="product">
+<button class="btn ghost" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+<div id="cartBox" class="cartbox" hidden></div>
+<div class="shopgrid">${products.map((pr,pi)=>{const out=pr.stock!=null&&pr.stock!==""&&+pr.stock<=0;return `<div class="product">
 ${pr.photo&&safeUrl(pr.photo)?`<img src="${esc(safeUrl(pr.photo))}" alt="">`:""}
 <h3>${esc(pr.name)}</h3><p class="price">${esc(fmtPrice(pr.price))}</p>
 ${pr.desc?`<p class="mut">${esc(pr.desc)}</p>`:""}
-<button class="btn" onclick="orderProduct('${opts.contactSiteId||""}','${enc(pr.name)}','${enc(fmtPrice(pr.price))}')">${L.order}</button>
-</div>`).join("")}</div>
-<p class="mut">Tap Order and the site owner will get your message in Comments to arrange payment and delivery.</p>`:""}
+<p class="mut">${out?"Out of stock":pr.stock==null||pr.stock===""?"In stock":"Only "+esc(pr.stock)+" left"}</p>
+<button class="btn" ${out?"disabled":""} onclick="addToCart(${pi})">${out?"Out of stock":"Add to Cart"}</button>
+</div>`}).join("")}</div>
+<p class="mut">The owner will contact you for payment and delivery. Stock updates when the order is confirmed.</p>
+`:""}
 ${plugins.gallery&&(opts.media||[]).length?`<hr><h2>${L.gallery}</h2><div class="gal">${opts.media.map(u=>`<img src="${esc(u)}" alt="">`).join("")}</div>`:""}
 ${plugins.contact?`<hr><h2>${L.contact}</h2><label>${L.name}</label><input id="ctName" maxlength="80">
 <label>${L.email}</label><input id="ctEmail" type="email" maxlength="120">
@@ -1180,7 +1119,7 @@ db.posts.filter(p=>String(p.site)===String(s.id)&&p.published),
 db.menus.filter(m=>String(m.site)===String(s.id)),
 db.comments.filter(c=>String(c.site)===String(s.id)&&c.approved),
 db.settings.commentsOn,{plugins:db.settings.plugins||{},media:db.media.map(m=>m.url).filter(u=>safeUrl(u)),contactSiteId:s.id,
-customizer:cust(),products:normalizeSettings(db.settings).products,social:db.settings.social,language:db.settings.language});}
+customizer:cust(),products:normalizeSettings(db.settings).products,coupons:db.settings.coupons||[],social:db.settings.social,language:db.settings.language});}
 async function togglePublish(){
 const s=site();if(!s)return alert("Create a site first");
 const next=!s.published;
@@ -1193,7 +1132,7 @@ show("previewView");}
 async function syncPluginPage(){
 if(!live()||!site())return;
 const data={plugins:db.settings.plugins||{},media:db.media.map(m=>m.url).filter(u=>/^https?:\/\//i.test(u)),
-customizer:cust(),products:normalizeSettings(db.settings).products,social:db.settings.social||{},language:db.settings.language||"en",seo:{title:db.settings.seoTitle||"",desc:db.settings.seoDesc||""}};
+customizer:cust(),products:normalizeSettings(db.settings).products,coupons:db.settings.coupons||[],social:db.settings.social||{},language:db.settings.language||"en",seo:{title:db.settings.seoTitle||"",desc:db.settings.seoDesc||""}};
 const body="<!--wz-plugins:"+JSON.stringify(data)+"-->";
 try{
 const rows=await rest("pages","select=id&site_id=eq."+enc(site().id)+"&slug=eq.wz-plugins");
@@ -1213,18 +1152,58 @@ body:{site_id:siteId,author_name:name,body,approved:false}});
 document.getElementById("ctBody").value="";
 alert("Message sent ✓ The site owner will see it in Comments.");
 }catch(e){alert("Could not send the message: "+e.message)}}
-async function orderProduct(siteId,encName,encPrice){
+const priceNum=v=>parseFloat(String(v??"").replace(/[^0-9.\-]/g,""))||0;
+function cartTotals(){const sub=(window._wzCart||[]).reduce((a,c)=>a+priceNum(c.price)*c.qty,0);
+const disc=window._wzCoupon?sub*window._wzCoupon.percent/100:0;return{sub,disc,total:sub-disc}}
+function toggleCart(){const b=document.getElementById("cartBox");b.hidden=!b.hidden;renderCart()}
+function addToCart(i){const pr=(window._wzProducts||[])[i];if(!pr)return;
+const ex=window._wzCart.find(c=>c.name===pr.name);
+const max=pr.stock==null||pr.stock===""?99:+pr.stock;
+if(ex){if(ex.qty>=max)return alert("Only "+max+" in stock");ex.qty++}
+else window._wzCart.push({name:pr.name,price:pr.price,qty:1});
+document.getElementById("cartBox").hidden=false;renderCart();toast("Added to cart ✓")}
+function cartQty(i,d){const c=window._wzCart[i];if(!c)return;c.qty+=d;
+const pr=(window._wzProducts||[]).find(x=>x.name===c.name);
+if(pr&&pr.stock!=null&&pr.stock!==""&&c.qty>+pr.stock)c.qty=+pr.stock;
+if(c.qty<1)window._wzCart.splice(i,1);renderCart()}
+function applyCoupon(){const code=val("cartCoupon").toUpperCase();
+const c=(window._wzCoupons||[]).find(x=>x.code===code);
+window._wzCoupon=c||null;renderCart();
+alert(c?"Coupon applied: "+c.percent+"% off":"Coupon not found")}
+function renderCart(){const b=document.getElementById("cartBox");if(!b)return;
+const cart=window._wzCart||[],t=cartTotals();
+const cc=document.getElementById("cartCount");if(cc)cc.textContent=cart.reduce((a,c)=>a+c.qty,0);
+b.innerHTML="<h3>Your Cart</h3>"+(cart.length?cart.map((c,i)=>
+`<div class="itemrow"><div class="grow"><b>${esc(c.name)}</b> — ${esc(fmtPrice(priceNum(c.price)*c.qty))}</div>
+<button class="btn ghost small" onclick="cartQty(${i},-1)">−</button><b>${c.qty}</b>
+<button class="btn ghost small" onclick="cartQty(${i},1)">+</button></div>`).join("")+
+`<label>Coupon code</label><input id="cartCoupon" placeholder="Enter code" value="${window._wzCoupon?esc(window._wzCoupon.code):""}">
+<button class="btn ghost" onclick="applyCoupon()">Apply Coupon</button>
+<p>Subtotal: <b>${esc(fmtPrice(t.sub))}</b>${t.disc?`<br>Discount (${esc(window._wzCoupon.code)}): <b>−${esc(fmtPrice(t.disc))}</b>`:""}
+<br>Total: <b>${esc(fmtPrice(t.total))}</b></p>
+<label>Your name</label><input id="ordName" maxlength="80">
+<label>Your email or phone</label><input id="ordContact" maxlength="120">
+<button class="btn" onclick="checkoutCart()">Place Order</button>`
+:'<p class="mut">Your cart is empty.</p>')}
+async function checkoutCart(){const cart=window._wzCart||[];
+if(!cart.length)return alert("Your cart is empty");
 const name=val("ordName"),contact=val("ordContact");
-if(!name)return alert("Please enter your name above the products first");
-const product=decodeURIComponent(encName),price=decodeURIComponent(encPrice);
-const body="[Order] "+product+" ("+price+") — "+name+(contact?" <"+contact+">":"");
+if(!name)return alert("Please enter your name");
+const t=cartTotals(),siteId=window._wzSite||"";
+const items=cart.map(c=>c.name+" x"+c.qty+" ("+fmtPrice(priceNum(c.price)*c.qty)+")").join(", ");
+const body="[Order] "+items+" — Total "+fmtPrice(t.total)+
+(window._wzCoupon?" (coupon "+window._wzCoupon.code+" −"+fmtPrice(t.disc)+")":"")+
+" — "+name+(contact?" <"+contact+">":"")+" [stock to decrement: "+cart.map(c=>c.name+" x"+c.qty).join(", ")+"]";
+const done=()=>{if(!live()||String(siteId).startsWith("demo-")){
+(db.settings.products||[]).forEach(pr=>{const c=cart.find(x=>x.name===pr.name);
+if(c&&pr.stock!=null&&pr.stock!=="")pr.stock=Math.max(0,+pr.stock-c.qty)});saveDemo()}
+window._wzCart=[];window._wzCoupon=null;renderCart()};
 if(!live()||String(siteId).startsWith("demo-")){
-saveDemoComment(siteId||(site()&&site().id),name,body);
-toast("Order sent ✓");return}
+saveDemoComment(siteId||(site()&&site().id),name,body);done();toast("Order sent ✓");return}
 try{await rest("comments","",{method:"POST",headers:{"Prefer":"return=minimal"},
 body:{site_id:siteId,author_name:name,body,approved:false}});
-alert("Order sent ✓ The site owner will contact you to arrange payment and delivery.");
-}catch(e){alert("Could not send the order: "+e.message)}}
+done();alert("Order sent ✓ The site owner will contact you to arrange payment and delivery.")}
+catch(e){alert("Could not send the order: "+e.message)}}
 function applySeo(s,seo,img){seo=seo||{};const title=seo.title||(s.name+" — Wazora Sites"),desc=seo.desc||s.tagline||"";
 document.title=title;const set=(a,v)=>{if(!v)return;let m=document.querySelector('meta['+a+']');
 if(!m){m=document.createElement("meta");const[k,val]=a.split("=");m.setAttribute(k,val.replace(/"/g,""));document.head.appendChild(m)}m.content=v};
@@ -1260,7 +1239,7 @@ wrap.innerHTML=`<div class="banner"><b>Demo site</b> — this website is stored 
 settings.commentsOn!==false,
 {plugins:settings.plugins||{},media:d.media,contactSiteId:s.id,
 accent:settings.accent||"",widget:settings.widget||"",
-customizer:settings.customizer||{},products:settings.products||[],social:settings.social||{},language:settings.language||"en"})}</div>
+customizer:settings.customizer||{},products:settings.products||[],coupons:settings.coupons||[],social:settings.social||{},language:settings.language||"en"})}</div>
 <div class="card" style="margin-top:16px"><h3>Leave a comment</h3>
 <label>Name</label><input id="pubName" maxlength="80">
 <label>Comment</label><textarea id="pubBody" maxlength="2000" style="min-height:80px"></textarea>
@@ -1303,7 +1282,7 @@ posts.filter(p=>{const d=splitMeta(p.body||"").meta.publishDate;return !d||d<=ne
 menus.map(m=>({label:m.label})),
 comments.map(c=>({name:c.author_name,text:c.body})),true,
 {plugins:plug.plugins||{},media:(plug.media||[]).filter(u=>safeUrl(u)),contactSiteId:s.id,
-customizer:plug.customizer||{},products:plug.products||[],social:plug.social||{},language:plug.language||"en"})}</div>
+customizer:plug.customizer||{},products:plug.products||[],coupons:plug.coupons||[],social:plug.social||{},language:plug.language||"en"})}</div>
 <div class="card" style="margin-top:16px"><h3>Leave a comment</h3>
 <label>Name</label><input id="pubName" maxlength="80">
 <label>Comment</label><textarea id="pubBody" maxlength="2000" style="min-height:80px"></textarea>
