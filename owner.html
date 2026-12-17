@@ -38,12 +38,22 @@ button:disabled{opacity:.55;cursor:wait}
 <button id="loginBtn">Sign in</button>
 <button id="signupBtn" class="ghost hidden">Create owner account (first time)</button>
 <p class="muted hidden" id="signupNote">First time only: create the owner account here, then this panel locks to that account and afterwards only sign-in is shown. Do this yourself before sharing this address.</p>
+<p class="muted" id="loginAiHint">Sign in ke baad <b>Real AI</b> wala card sab se upar ayega — AI ID / key wahan paste karein. (After sign-in, the Real AI card appears at the top.)</p>
 <p id="loginErr" class="err"></p>
 </section>
 
 <section id="panel" class="hidden">
 <div class="card top"><div><h2 style="margin:0">Welcome, Owner</h2><p class="muted" id="who" style="margin:4px 0 0"></p></div>
 <div><button class="ghost" id="refreshBtn">Refresh</button> <button class="ghost" id="logoutBtn">Sign out</button></div></div>
+
+<div class="card" id="realAiCard" style="border:2px solid #12b5d6"><h2>Real AI — AI ID / key yahan paste karein</h2>
+<p class="muted">Owner only. Paste the AI key here. No key = smart builder. The key is never shown to normal users or put in a site. Save it on the same site you use in the main site Admin, or paste it there too.</p>
+<div class="row">
+<div><label>AI provider</label><select id="aiProvider"><option value="gemini">Gemini</option><option value="openai">OpenAI</option><option value="custom">Custom (OpenAI-compatible)</option></select></div>
+<div><label>AI model (blank = default)</label><input id="aiModel" placeholder="gemini-2.0-flash / gpt-4o-mini"></div>
+<div><label>AI ID / API key</label><input id="aiKey" type="password" autocomplete="off" placeholder="Paste key here"></div>
+<div><label>Custom base URL (custom only)</label><input id="aiBase" placeholder="https://.../v1"></div>
+</div><p class="muted" id="aiNow"></p></div>
 
 <div class="card"><h2>Overview</h2><div class="grid" id="stats"></div>
 <p class="muted">Counts cover your owner account's sites. Database rules keep every user's data private, so other users' plans cannot be changed from here without a backend admin function.</p></div>
@@ -61,14 +71,6 @@ button:disabled{opacity:.55;cursor:wait}
 <div><label>Business price $/month</label><input id="ppBiz" type="number" min="0" step="0.01"></div>
 </div></div>
 
-<div class="card"><h2>Real AI (private)</h2>
-<p class="muted">Owner only. Paste the AI key here. No key = smart builder. The key is never shown to normal users or put in a site. Save it on the same site you use in the main site Admin, or paste it there too.</p>
-<div class="row">
-<div><label>AI provider</label><select id="aiProvider"><option value="gemini">Gemini</option><option value="openai">OpenAI</option><option value="custom">Custom (OpenAI-compatible)</option></select></div>
-<div><label>AI model (blank = default)</label><input id="aiModel" placeholder="gemini-2.0-flash / gpt-4o-mini"></div>
-<div><label>AI API key</label><input id="aiKey" type="password" autocomplete="off" placeholder="Paste key here"></div>
-<div><label>Custom base URL (custom only)</label><input id="aiBase" placeholder="https://.../v1"></div>
-</div><p class="muted" id="aiNow"></p></div>
 
 <div class="card"><h2>Subscription</h2>
 <label>Plan for this site</label>
