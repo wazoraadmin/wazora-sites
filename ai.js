@@ -194,7 +194,7 @@ window.wzCodePreview=function(){
 })();
 
 /* Real AI integration v78. Owner-only API key (Gemini / OpenAI-compatible).
-   Key lives in owner site settings (settings.ai, stripped for non-admin,
+   Key is entered only in the separate owner panel and lives in owner site settings (settings.ai, stripped from backup/local/public sync,
    demo, backup and public sync) and is mirrored only in the owner's own
    browser. It is never rendered for normal users or included in a site.
    If no key, or the API fails, the local smart builder is used.
@@ -203,7 +203,6 @@ window.wzCodePreview=function(){
    the owner who saved it. */
 (function(){
 function cfg(){
-  try{ if(typeof adm!=='function'||!adm()) return null; }catch(e){ return null; }
   var c=null;
   try{ c=(O()&&O().ai)||null; }catch(e){}
   if(!c||!c.key){ try{ c=JSON.parse(localStorage.getItem('wzAiCfg')||'null'); }catch(e){} }
@@ -393,64 +392,6 @@ window.wzTplUse=function(u,i){
  document.getElementById(u+'Out').scrollIntoView({behavior:'smooth',block:'nearest'});
 };
 if(window.wzAI&&!window._wzTplHook){window._wzTplHook=1;var old=wzAI;window.wzAI=function(){return old()+wzTemplates()}}
-})();
-
-/* v90: clear Save AI button in Admin + refresh-safe persistence.
-   Root cause of "paste kiya, refresh par khatam": the only Save button
-   sat far below the AI fields (after Plan / in owner Subscription card),
-   so the key was never saved. Now: big Save AI button inside the AI
-   section, local mirror (wzAiCfg) written on paste/type and on Save,
-   server settings save on Save, and fields refill from the mirror. */
-(function(){
-  function el(id){return document.getElementById(id)}
-  function fromForm(){
-    return {provider:(el('ap6')&&el('ap6').value)||'gemini',
-            model:((el('ap7')&&el('ap7').value)||'').trim(),
-            key:((el('ap8')&&el('ap8').value)||'').trim(),
-            base:((el('ap9')&&el('ap9').value)||'').trim()};
-  }
-  function mirror(a){
-    try{ if(a&&a.key) localStorage.setItem('wzAiCfg',JSON.stringify(a));
-         else localStorage.removeItem('wzAiCfg'); }catch(e){}
-  }
-  function status(t){var n=el('apAiNow');if(n)n.textContent=t;}
-  window.wzSaveAi=async function(){
-    var a=fromForm();
-    if(!a.key){status('Pehle AI ID / key paste karein, phir Save AI dabayein.');
-      try{ve('Pehle key paste karein')}catch(e){} return;}
-    mirror(a); /* refresh-safe immediately, even if server save fails */
-    try{ if(typeof O==='function'&&O()) O().ai=a; }catch(e){}
-    status('Saving...');
-    try{
-      if(typeof de==='function') await de(); /* server site_settings save */
-      status('Saved \u2713 Real AI ON hai. Refresh ke baad bhi key rahegi.');
-      try{ve('Saved \u2713 Real AI ON')}catch(e){}
-    }catch(e){
-      status('Saved \u2713 is browser mein (refresh ke baad bhi rahegi). Server save fail: '+(e&&e.message||e));
-      try{ve('Saved in this browser \u2713')}catch(_){}
-    }
-  };
-  /* When Admin opens: refill empty AI fields from the local mirror and
-     auto-mirror on paste/type so a refresh can never lose the key. */
-  setInterval(function(){
-    var k=el('ap8'); if(!k||k.dataset.wzAiWired) return;
-    k.dataset.wzAiWired='1';
-    if(!k.value){
-      try{var c=JSON.parse(localStorage.getItem('wzAiCfg')||'null');
-        if(c&&c.key){
-          if(el('ap6')&&c.provider)el('ap6').value=c.provider;
-          if(el('ap7'))el('ap7').value=c.model||'';
-          k.value=c.key;
-          if(el('ap9'))el('ap9').value=c.base||'';
-          status('Real AI is ON for your account (saved key loaded).');
-        }}catch(e){}
-    }
-    ['ap6','ap7','ap8','ap9'].forEach(function(id){
-      var f=el(id); if(!f)return;
-      f.addEventListener('input',function(){mirror(fromForm())});
-      f.addEventListener('change',function(){mirror(fromForm())});
-    });
-  },800);
 })();
 
 /* v93: template select -> customize own way. Reads the editable
