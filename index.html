@@ -330,4 +330,42 @@ try{
 render();setTimeout(render,600);setTimeout(render,2000);
 }catch(e){}})();
 </script>
+<style>
+/* v88 Quick actions: explicit light colours so text stays readable in dark mode too */
+.wzQuick{background:linear-gradient(135deg,#eef7ff,#f3efff)!important;color:#102a43!important;border:2px solid #9db8e8!important;overflow-wrap:anywhere}
+.wzQuick h3{color:#0b3556!important;margin-top:0}
+.wzQuick .wzQm{color:#33566e!important}
+.wzQuick .wzQgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:12px}
+.wzQuick .wzQbtn{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff!important;color:#0b3556!important;border:1px solid #c7d9ee;border-radius:.8em;padding:12px 10px;min-height:52px;font:inherit;font-weight:800;cursor:pointer;text-align:center}
+.wzQuick .wzQbtn:hover,.wzQuick .wzQbtn:focus-visible{background:#dceefb!important;outline:3px solid #0b6fc0;outline-offset:2px}
+</style>
+<script>
+/* v88 Quick actions (original Wazora code): one-tap shortcuts at the top
+   of the signed-in dashboard to Posts, Pages, Media, Design, Preview and
+   Settings, using the app's own view switcher. Guarded everywhere so it
+   can never crash the app; logged-out users never see it (login card
+   only, v81 rule). No private data is shown or sent anywhere. */
+(function(){try{
+window.wzQuickGo=function(v){try{if(typeof Me==='function')Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('dV');
+ if(!d||d.hidden||document.getElementById('wzQuick'))return;
+ var items=[['pV','\u{1F4DD}','Posts'],['aV','\u{1F4C4}','Pages'],['mV','\u{1F5BC}\uFE0F','Media'],['tV','\u{1F3A8}','Design'],['rV','\u{1F441}\uFE0F','Preview'],['eV','\u2699\uFE0F','Settings']];
+ var card=document.createElement('div');
+ card.id='wzQuick';card.className='c wzQuick';
+ card.innerHTML='<h3>\u26A1 Quick actions</h3>'
+  +'<p class="wzQm">Jump straight to the part of your website you want to work on.</p>'
+  +'<div class="wzQgrid">'
+  +items.map(function(it){return '<button type="button" class="wzQbtn" data-view="'+it[0]+'" onclick="wzQuickGo(\''+it[0]+'\')"><span aria-hidden="true">'+it[1]+'</span> '+it[2]+'</button>'}).join('')
+  +'</div>';
+ if(d.firstElementChild)d.insertBefore(card,d.firstElementChild);else d.appendChild(card);
+}catch(e){}}
+try{
+ var dv=document.getElementById('dV');
+ if(dv&&window.MutationObserver)new MutationObserver(function(){render()}).observe(dv,{childList:true});
+}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
 </body></html>
