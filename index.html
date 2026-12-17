@@ -9,7 +9,7 @@ header{background:linear-gradient(90deg,#0b3556,#0b6fc0 60%,#12b5d6);color:#fff;
 header h1{font-size:19px;margin:0}header small{color:#b9b9c6}
 .wrap{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 70px)}
 nav{background:#0b3556;color:#ddd;padding:16px 10px}nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#ddd;padding:11px 12px;border-radius:8px;cursor:pointer;font-size:15px}
-nav button.on,nav button:hover{background:var(--red);color:#fff}
+nav button:hover{background:rgba(255,255,255,.14);color:#fff}nav button.on{background:var(--red);color:#fff}
 main{padding:22px;max-width:1100px;width:100%;margin:auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
@@ -188,15 +188,20 @@ async function persistSettings(){normalizeSettings(db.settings);
   saveDemo();syncPluginPage()}
 const saveDemo=()=>{if(!live())localStorage.setItem("wazoraSitesV1",JSON.stringify(db))};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtPrice=v=>{const n=parseFloat(String(v??"").replace(/[^0-9.\-]/g,""));
+  return isNaN(n)?("$"+String(v??"").replace(/^\$\s*/,"")):
+  n.toLocaleString("en-US",{style:"currency",currency:"USD"})};
 const slugify=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"site";
 const site=()=>db.sites.find(s=>String(s.id)===String(db.activeSite))||db.sites[0];
 const themeOf=s=>THEMES.find(t=>t.id===((s&&s.theme)==="wazora-red"?"wazora-blue":s&&s.theme))||THEMES[0];
 const theme=()=>themeOf(site());
 let loadError="";
 let toastTimer=null;
+function clearToast(){clearTimeout(toastTimer);toastTimer=null;
+  const t=document.getElementById("toast");if(t){t.classList.remove("show");t.textContent=""}}
 function toast(msg){const t=document.getElementById("toast");if(!t)return;
   t.textContent=msg;t.classList.add("show");
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
+  clearTimeout(toastTimer);toastTimer=setTimeout(clearToast,2500)}
 
 /* ===== Auth ===== */
 function togglePass(){const i=document.getElementById("authPass");if(i)i.type=i.type==="password"?"text":"password"}
@@ -300,12 +305,17 @@ document.getElementById("nav").innerHTML=NAV_GROUPS.map(g=>(g[0]?`<div class="na
   g[1].map(i=>`<button data-v="${VIEWS[i][0]}" onclick="show('${VIEWS[i][0]}')">${VIEWS[i][1]}</button>`).join("")).join("");
 let currentView="homeView";
 const LANDING_VIEWS=["homeView","wizardView","termsView","privacyView"];
-function show(id){currentView=id;VIEWS.forEach(v=>document.getElementById(v[0]).hidden=v[0]!==id);
-document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===id));
+function show(id){currentView=id;clearToast();
+VIEWS.forEach(v=>document.getElementById(v[0]).hidden=v[0]!==id);
+document.querySelectorAll("#nav button").forEach(b=>{const on=b.dataset.v===id;
+  b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
 document.body.classList.toggle("landing",LANDING_VIEWS.includes(id));
 window.scrollTo(0,0);
 renderChrome();
-({homeView:renderHome,dashboardView:renderDash,sitesView:renderSites,postsView:()=>renderEditorKind("posts"),pagesView:()=>renderEditorKind("pages"),mediaView:renderMedia,themesView:renderThemes,menusView:renderMenus,commentsView:renderComments,pluginsView:renderPlugins,usersView:renderUsers,toolsView:renderTools,settingsView:renderSettings,previewView:renderPreview,termsView:renderTerms,privacyView:renderPrivacy,wizardView:renderWizard}[id]||(()=>{}))();}
+({homeView:renderHome,dashboardView:renderDash,sitesView:renderSites,postsView:()=>renderEditorKind("posts"),pagesView:()=>renderEditorKind("pages"),mediaView:renderMedia,themesView:renderThemes,menusView:renderMenus,commentsView:renderComments,pluginsView:renderPlugins,usersView:renderUsers,toolsView:renderTools,settingsView:renderSettings,previewView:renderPreview,termsView:renderTerms,privacyView:renderPrivacy,wizardView:renderWizard}[id]||(()=>{}))();
+window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));}
+function enterDemo(){show("dashboardView");window.scrollTo(0,0);
+  requestAnimationFrame(()=>window.scrollTo(0,0))}
 function renderChrome(){const tn=document.getElementById("topNav");if(tn)tn.style.display=currentView==="homeView"?"flex":"none";
   const ab=document.getElementById("adminBar");
   if(ab)ab.style.display=LANDING_VIEWS.includes(currentView)?"none":"flex";
@@ -406,7 +416,7 @@ function renderHome(){
   <div class="hero"><h2>Build your website with Wazora Sites</h2>
   <p>Create a professional website for your business, shop or blog in minutes. Write pages and posts, choose a theme, and publish with one click.</p>
   <div class="row"><button class="btn" onclick="goSection('authCard')">Get Started Free</button>
-  <button class="btn ghost" onclick="show('dashboardView')">Try the Demo</button></div>
+  <button class="btn ghost" onclick="enterDemo()">Try the Demo</button></div>
 <div class="stats"><div><b>7</b><span>ready-made themes</span></div><div><b>5</b><span>built-in plugins</span></div><div><b>1 click</b><span>to publish your site</span></div><div><b>$0</b><span>to get started</span></div></div></div>
 <div class="card showcase"><h2>Made for every kind of website</h2><p class="mut">Start from a simple idea and shape it your way — here are a few directions Wazora Sites is built for.</p>
 <div class="grid">${[["Local business","Opening hours, services and a contact form so customers can reach you fast.","#0b3556,#0b6fc0"],["Personal blog","Write posts, sort them with categories and tags, and welcome comments.","#123524,#0a7a42"],["Online shop front","Show your products with photos and prices, ready for selling features.","#370617,#e85d04"],["Creative portfolio","A clean gallery of your work with pages that tell your story.","#240046,#7b2cbf"]].map(x=>`<div><div class="mock" style="background:linear-gradient(135deg,${x[2]})"><b>${x[0]}</b><i></i><i></i><i></i></div><h3>${x[0]}</h3><p class="mut">${x[1]}</p></div>`).join("")}</div></div>
@@ -660,12 +670,44 @@ async function delItem(k,id){
     catch(e){return alert("Delete failed: "+e.message)}}
   db[k]=db[k].filter(i=>String(i.id)!==String(id));
   setTrash(trashIds().filter(x=>x!==String(id)));saveDemo();renderEditor();}
-const MEDIA_BUCKET="site-media",MEDIA_MAX=5*1024*1024;
+const MEDIA_BUCKET="site-media",MEDIA_MAX=25*1024*1024,MEDIA_TARGET=300*1024,MEDIA_DIM=1280;
+function fmtBytes(n){if(n==null||isNaN(n))return "";if(n<1024)return n+" B";
+  if(n<1024*1024)return Math.round(n/1024)+" KB";return (n/1048576).toFixed(1)+" MB"}
+function compressPlan(w,hgt){const s=Math.min(1,MEDIA_DIM/Math.max(w,hgt,1));
+  return {w:Math.max(1,Math.round(w*s)),h:Math.max(1,Math.round(hgt*s))}}
+/* Shrink photos in the browser BEFORE upload so server storage stays tiny.
+   Original file stays on the user's phone/computer; only a small copy is sent. */
+async function compressImage(file){
+  if((file.type==="image/gif"||file.type==="image/svg+xml")&&file.size<=MEDIA_TARGET)
+    return {blob:file,name:file.name,type:file.type,origSize:file.size,newSize:file.size,compressed:false};
+  let bmp=null,url=null;
+  try{
+    if(window.createImageBitmap)bmp=await window.createImageBitmap(file);
+    else{url=URL.createObjectURL(file);
+      bmp=await new Promise((res,rej)=>{const i=new Image();
+        i.onload=()=>res(i);i.onerror=rej;i.src=url})}
+    let plan=compressPlan(bmp.width,bmp.height),q=0.75,blob=null;
+    for(let attempt=0;attempt<6;attempt++){
+      const c=document.createElement("canvas");c.width=plan.w;c.height=plan.h;
+      const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,plan.w,plan.h);
+      ctx.drawImage(bmp,0,0,plan.w,plan.h);
+      blob=await new Promise(res=>c.toBlob(res,"image/jpeg",q));
+      if(!blob)break;
+      if(blob.size<=MEDIA_TARGET)break;
+      if(q>0.5)q-=0.12;else plan={w:Math.max(320,Math.round(plan.w*0.8)),h:Math.max(240,Math.round(plan.h*0.8))};
+    }
+    if(bmp.close)bmp.close();if(url)URL.revokeObjectURL(url);
+    if(!blob||blob.size>=file.size&&file.size<=MEDIA_TARGET)
+      return {blob:file,name:file.name,type:file.type,origSize:file.size,newSize:file.size,compressed:false};
+    const name=file.name.replace(/\.[^.]+$/,"")+".jpg";
+    return {blob,name,type:"image/jpeg",origSize:file.size,newSize:blob.size,compressed:true};
+  }catch(e){if(url)URL.revokeObjectURL(url);
+    return {blob:file,name:file.name,type:file.type,origSize:file.size,newSize:file.size,compressed:false}}}
 function mediaPublicUrl(path){return SB_URL+"/storage/v1/object/public/"+MEDIA_BUCKET+"/"+String(path||"").split("/").map(enc).join("/")}
 function mediaFileError(f){
   if(!f)return "No file selected";
   if(!/^image\//.test(f.type||""))return "\u201C"+f.name+"\u201D is not an image file";
-  if(f.size>MEDIA_MAX)return "\u201C"+f.name+"\u201D is larger than 5 MB";
+  if(f.size>MEDIA_MAX)return "\u201C"+f.name+"\u201D is larger than 25 MB";
   return ""}
 function mediaStatus(msg,pct){const el=document.getElementById("mediaStatus");
   if(el)el.innerHTML=esc(msg)+(pct==null?"":` <progress value="${pct}" max="100" style="width:160px;vertical-align:middle"></progress> ${pct}%`)}
@@ -682,13 +724,13 @@ async function storageUpload(file,path,retry){
 function renderMedia(){const s=site();
 document.getElementById("mediaView").innerHTML=`
 <div class="card"><h2>Media Library</h2><p class="mut">${live()
-  ?"Photos you upload are saved to your cloud storage and can be used in posts, pages, featured images and the Gallery plugin. Maximum 5 MB per image."
-  :"Demo mode: photos are previewed in this browser only and are not uploaded. Sign in to save photos to cloud storage."}</p>
+  ?"Photos are automatically compressed in your browser (max 1280px, about 300 KB) before upload, so server space stays small. Your original photo stays on your phone/computer. Compressed copies can be used in posts, pages, featured images and the Gallery plugin."
+  :"Demo mode: photos are compressed and kept in this browser only (local copy) and are not uploaded. Sign in to save photos to cloud storage."}</p>
 <input type="file" accept="image/*" multiple onchange="uploadMedia(this)">
 <p id="mediaStatus" class="mut" role="status"></p>
 <label>Or add image by URL (shown in Gallery plugin)</label><div class="row"><input id="mediaUrl" placeholder="https://..." style="flex:1"><button class="btn" onclick="addMediaUrl()">Add Image</button></div></div>
 <div class="grid">${db.media.map(m=>`<div class="card"><img class="thumb" src="${esc(m.url)}" alt=""><p>${esc(m.name)}</p>
-<button class="btn ghost small" onclick="copyMediaUrl('${m.id}')">Insert into post/page — Copy URL</button></div>`).join("")||'<div class="card mut">No photos yet.</div>'}</div>`}
+${m.sizeInfo?`<p class="mut">${esc(m.sizeInfo)}</p>`:""}<button class="btn ghost small" onclick="copyMediaUrl('${m.id}')">Insert into post/page — Copy URL</button></div>`).join("")||'<div class="card mut">No photos yet.</div>'}</div>`}
 async function copyMediaUrl(id){const m=db.media.find(x=>String(x.id)===String(id));if(!m)return;
   try{await navigator.clipboard.writeText(m.url);toast("Image URL copied ✓ Paste it into a post or page.")}
   catch(e){prompt("Copy this image URL:",m.url)}}
@@ -697,30 +739,37 @@ async function uploadMedia(inp){
   if(!live()){ /* demo: browser preview only */
     for(const f of files){const err=mediaFileError(f);
       if(err){toast("Upload failed: "+err);mediaStatus(err);continue}
+      mediaStatus("Compressing "+f.name+" in your browser…");
+      const c=await compressImage(f);
       const url=await new Promise(res=>{const r=new FileReader();
-        r.onload=()=>res(r.result);r.onerror=()=>res(null);r.readAsDataURL(f)});
-      if(url)db.media.unshift({id:"demo-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),name:f.name,url});}
+        r.onload=()=>res(r.result);r.onerror=()=>res(null);r.readAsDataURL(c.blob)});
+      if(url)db.media.unshift({id:"demo-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),name:c.name,url,
+        sizeInfo:"Local copy only · "+fmtBytes(c.origSize)+" → "+fmtBytes(c.newSize)});}
     saveDemo();renderMedia();
-    mediaStatus("Demo preview only — sign in to upload photos to cloud storage.");
+    mediaStatus("Demo: compressed local copy in this browser only — sign in to upload to cloud storage. Original stays on your device.");
     toast("Demo preview added (not uploaded)");return}
   const s=site();if(!s){toast("Upload failed: create a site first");return}
   let done=0;
   for(const f of files){
     const err=mediaFileError(f);
     if(err){toast("Upload failed: "+err);mediaStatus(err);continue}
-    const safe=f.name.replace(/[^A-Za-z0-9._-]+/g,"-");
+    mediaStatus("Compressing "+f.name+" in your browser ("+fmtBytes(f.size)+")…",
+      Math.round(done/files.length*100));
+    const c=await compressImage(f);
+    const safe=c.name.replace(/[^A-Za-z0-9._-]+/g,"-");
     const path=session.user.id+"/"+Date.now()+"-"+safe;
-    mediaStatus("Uploading "+f.name+" ("+(done+1)+" of "+files.length+")…",
+    mediaStatus("Uploading "+c.name+" ("+fmtBytes(c.origSize)+" → "+fmtBytes(c.newSize)+", "+(done+1)+" of "+files.length+")…",
       Math.round(done/files.length*100));
     try{
-      await storageUpload(f,path);
+      await storageUpload(c.blob,path);
       const url=mediaPublicUrl(path);
       const rows=await rest("media","",{method:"POST",headers:{"Prefer":"return=representation"},
-        body:{site_id:s.id,owner_id:session.user.id,file_name:f.name,storage_path:path,
-              mime_type:f.type,size_bytes:f.size}});
-      db.media.unshift({id:rows&&rows[0]?rows[0].id:Date.now(),site:s.id,name:f.name,url,path});
+        body:{site_id:s.id,owner_id:session.user.id,file_name:c.name,storage_path:path,
+              mime_type:c.type,size_bytes:c.newSize}});
+      db.media.unshift({id:rows&&rows[0]?rows[0].id:Date.now(),site:s.id,name:c.name,url,path,
+        sizeInfo:"Original "+fmtBytes(c.origSize)+" on your device · uploaded "+fmtBytes(c.newSize)});
       done++;
-      mediaStatus("Uploaded "+f.name+" ✓",Math.round(done/files.length*100));
+      mediaStatus("Uploaded "+c.name+" ✓ "+fmtBytes(c.origSize)+" → "+fmtBytes(c.newSize),Math.round(done/files.length*100));
     }catch(e){toast("Upload failed: "+e.message);
       mediaStatus("Upload failed for "+f.name+": "+e.message)}}
   renderMedia();
@@ -745,8 +794,14 @@ function custFromInputs(){return {accent:document.getElementById("custAccent").v
   footerText:val("custFooter"),logoUrl:val("custLogo")}}
 function updateCustPreview(){const el=document.getElementById("custPreview");if(!el||!site())return;
   const c=custFromInputs();
-  el.innerHTML=siteHtml(site(),[{title:"Welcome",body:"This is how your site header, colours and footer will look."}],
-    [],db.menus.filter(m=>String(m.site)===String(site().id)),[],false,
+  const sid=String(site().id),today=new Date().toISOString().slice(0,10);
+  const pages=db.pages.filter(pg=>String(pg.site)===sid&&pg.published&&pg.slug!=="wz-plugins");
+  const posts=db.posts.filter(po=>String(po.site)===sid&&po.published&&
+    (!splitMeta(po.body).meta.publishDate||splitMeta(po.body).meta.publishDate<=today))
+    .slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+  el.innerHTML=siteHtml(site(),
+    pages.length?pages:[{title:"Welcome",body:"This is how your site header, colours and footer will look."}],
+    posts,db.menus.filter(m=>String(m.site)===sid),[],false,
     {plugins:{},customizer:c,products:[],contactSiteId:site().id});}
 async function saveCustomizer(){const c=custFromInputs();
   if(c.logoUrl&&!safeUrl(c.logoUrl))return alert("Please enter a valid logo image URL");
@@ -821,6 +876,7 @@ document.getElementById("settingsView").innerHTML=`
 <h3>Customizer</h3><label>Accent color</label><input id="setAccent" type="color" value="${esc(db.settings.accent||"#0b6fc0")}" style="height:44px">
 <label>Footer widget text</label><input id="setWidget" value="${esc(db.settings.widget||"")}" placeholder="e.g. Welcome to our shop">
 <p><button class="btn" onclick="saveSettings()">Save Settings</button></p></div>
+<div class="card"><h3>Photos &amp; storage</h3><p class="mut">Photos are compressed in your browser before upload (maximum 1280px wide, JPEG quality 0.75, target under 300 KB) to save server space. Only the small compressed copy is stored on the server — your original full-size photo stays on your own phone/computer, so keep your originals safe there. In demo mode, compressed copies are kept only in this browser.</p></div>
 `}
 async function saveSettings(){
   const name=val("setTitle"),tagline=val("setTag"),
@@ -861,7 +917,7 @@ function renderPlugins(){const s=site();
 function shopManagerHtml(){const products=normalizeSettings(db.settings).products;
   return `<div class="card"><h3>Shop products</h3>
   <p class="mut">Products show on your public site. Visitors order by sending you a message, which appears in Comments.</p>
-  ${products.map((pr,i)=>`<div class="itemrow"><div class="grow"><b>${esc(pr.name)}</b> — ${esc(pr.price)}
+  ${products.map((pr,i)=>`<div class="itemrow"><div class="grow"><b>${esc(pr.name)}</b> — ${esc(fmtPrice(pr.price))}
   ${pr.desc?`<div class="mut">${esc(pr.desc)}</div>`:""}</div>
   <button class="btn ghost small" onclick="delProduct(${i})">Remove</button></div>`).join("")||'<p class="mut">No products yet. Add your first product below.</p>'}
   <label>Product name</label><input id="prodName" maxlength="120">
@@ -891,8 +947,8 @@ function renderUsers(){
   <table><tr><th>Name</th><th>Email</th><th>Role</th></tr>
   <tr><td><b>${esc(name)}</b></td><td>${esc(email||"—")}</td>
   <td><span class="badge ok">${live()?"Site Owner":"Demo"}</span></td></tr></table>
-  <p class="mut">${live()?"You own this account and all of its sites. Team members with editor and author roles are coming in a later update."
-  :"Sign in to see your account profile. Team roles are coming in a later update."}</p></div>
+  <p class="mut">${live()?"You own this account and all of its sites. Invite team members below and choose their role."
+  :"You are exploring in demo mode. Invite team members below to try roles, or sign in to manage a real site."}</p></div>
   <div class="card"><h3>Invite a team member</h3>
   <p class="mut">Add a person by email and choose their role. Invites are saved with your site;
   sending the invite email is coming in a later update, so tell them yourself for now.</p>
@@ -935,7 +991,7 @@ const checks=[[s.published,"Site is published","Site is a draft — publish it f
 return `<ul class="health">${checks.map(c=>`<li>${c[0]?"✅":"⚠️"} ${c[0]?c[1]:c[2]}</li>`).join("")}</ul>
 <p class="mut">${checks.filter(c=>c[0]).length} of ${checks.length} checks passed.</p>`})():'<p class="mut">Create a site to see its health here.</p>'}</div>`;}
 function exportSite(){const s=site();if(!s)return;
-  const data={app:"wazora-sites",version:9,site:s,
+  const data={app:"wazora-sites",version:11,site:s,
     pages:db.pages.filter(p=>String(p.site)===String(s.id)),
     posts:db.posts.filter(p=>String(p.site)===String(s.id)),
     menus:db.menus.filter(m=>String(m.site)===String(s.id)),settings:db.settings};
@@ -982,9 +1038,9 @@ ${plugins.shop&&products.length?`<hr><h2>Shop</h2>
 <label>Your email or phone</label><input id="ordContact" maxlength="120">
 <div class="shopgrid">${products.map(pr=>`<div class="product">
 ${pr.photo&&safeUrl(pr.photo)?`<img src="${esc(safeUrl(pr.photo))}" alt="">`:""}
-<h3>${esc(pr.name)}</h3><p class="price">${esc(pr.price)}</p>
+<h3>${esc(pr.name)}</h3><p class="price">${esc(fmtPrice(pr.price))}</p>
 ${pr.desc?`<p class="mut">${esc(pr.desc)}</p>`:""}
-<button class="btn" onclick="orderProduct('${opts.contactSiteId||""}','${enc(pr.name)}','${enc(pr.price)}')">Order</button>
+<button class="btn" onclick="orderProduct('${opts.contactSiteId||""}','${enc(pr.name)}','${enc(fmtPrice(pr.price))}')">Order</button>
 </div>`).join("")}</div>
 <p class="mut">Tap Order and the site owner will get your message in Comments to arrange payment and delivery.</p>`:""}
 ${plugins.gallery&&(opts.media||[]).length?`<hr><h2>Gallery</h2><div class="gal">${opts.media.map(u=>`<img src="${esc(u)}" alt="">`).join("")}</div>`:""}
@@ -1145,6 +1201,8 @@ async function submitComment(siteId){
 
 /* ===== Boot ===== */
 (async function boot(){
+  if("scrollRestoration" in history)history.scrollRestoration="manual";
+  window.scrollTo(0,0);
   const hash=new URLSearchParams(location.hash.replace(/^#/,""));
   if(hash.get("access_token")){
     rememberMe=true;
