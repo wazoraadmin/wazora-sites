@@ -41,3 +41,110 @@ window.wzDomBox=function(){
  +'</div>';
 };
 })();
+
+/* Wazora Site Code v76 - user can view/copy/download own site code.
+   Standalone HTML from public content only: site title/tagline, theme
+   colours, menu, pages, published posts, SEO title/description, footer.
+   No private data: no PayPal email/client id, no contact email, no
+   settings/payment/invite/spam data is read or included. All user text
+   is escaped; only https image/button links are kept. */
+(function(){
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function slug(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'my-site'}
+function https(u){u=String(u||'').trim();return /^https:\/\//i.test(u)?u:''}
+function hex(c,d){return /^#[0-9a-f]{6}$/i.test(String(c||''))?c:d}
+function bodyHtml(raw){
+  var txt=raw||'';
+  try{txt=Fe(txt).body}catch(e){}
+  return String(txt).split(/\n\s*\n/).map(function(p){
+    p=p.trim();if(!p)return'';
+    var m;
+    if(m=p.match(/^\[heading\]\s*([\s\S]+)$/))return '<h2>'+esc(m[1].trim())+'</h2>';
+    if(m=p.match(/^\[image\s+([^|\]]+)(?:\|([^\]]*))?\]$/)){var u=https(m[1]);return u?'<p><img src="'+esc(u)+'" alt="'+esc((m[2]||'').trim())+'" style="max-width:100%;border-radius:12px"></p>':''}
+    if(m=p.match(/^\[button\s+([^|\]]+)\|([^\]]+)\]$/)){var b=https(m[2]);return b?'<p><a class="btn" href="'+esc(b)+'" target="_blank" rel="noopener">'+esc(m[1].trim())+'</a></p>':'<p>'+esc(m[1].trim())+'</p>'}
+    if(m=p.match(/^\[(?:quote|testimonial)\]\s*([\s\S]+)$/))return '<blockquote>'+esc(m[1].replace(/\|/g,' - ').trim())+'</blockquote>';
+    if(m=p.match(/^\[faq\]\s*([^|]+)\|([\s\S]+)$/))return '<details><summary>'+esc(m[1].trim())+'</summary><p>'+esc(m[2].trim()).replace(/\n/g,'<br>')+'</p></details>';
+    if(m=p.match(/^\[contact\]\s*([\s\S]+)$/))return m[1].split('|').map(function(x){return '<p>'+esc(x.trim())+'</p>'}).join('');
+    /* pricing/menu/team/etc blocks: keep readable text, drop block tags */
+    p=p.replace(/\[(\w+)(?:\s[^\]]*)?\]/g,'').replace(/\]/g,'').trim();
+    if(!p)return'';
+    return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>';
+  }).join('\n');
+}
+window.wzSiteCode=function(){
+  var site=null;try{site=he()}catch(e){}
+  if(!site)return'';
+  var st={};try{st=O()||{}}catch(e){}
+  var th={};try{th=be()||{}}catch(e){}
+  var accent=hex((st.cu&&st.cu.at)||st.at||th.color,'#0b6fc0');
+  var dark=hex(th.ar||th.dark,'#0b3556');
+  var pages=[],posts=[],menu=[];
+  try{pages=N(E.pa,site.id).filter(function(p){return p.ab!=='wz-plugins'})}catch(e){}
+  try{posts=N(E.po,site.id).filter(function(p){return p.pb})}catch(e){}
+  try{menu=N(E.menus||E[CR],site.id)}catch(e){}
+  var title=st.bh||site.nm||'My Website';
+  var desc=st[BI]||site.tg||'';
+  var logo=https(st.cu&&st.cu.bl);
+  var nav=menu.length?menu.map(function(m){return '<a href="#'+esc(slug(m.br||m.al))+'">'+esc(m.al||m.br||'')+'</a>'}).join('')
+    :pages.map(function(p){return '<a href="#'+esc(slug(p.ab||p.ti))+'">'+esc(p.ti||'')+'</a>'}).join('');
+  var secs=pages.map(function(p){
+    return '<section id="'+esc(slug(p.ab||p.ti))+'">\n<h2>'+esc(p.ti||'')+'</h2>\n'+bodyHtml(p.bd||p.body||'')+'\n</section>';
+  }).join('\n');
+  var postHtml=posts.length?'<section id="posts">\n<h2>Latest posts</h2>\n'+posts.map(function(p){
+    return '<article id="post-'+esc(slug(p.ab||p.ti))+'">\n<h3>'+esc(p.ti||'')+'</h3>'+(p.da?'<p class="muted">'+esc(p.da)+'</p>':'')+'\n'+bodyHtml(p.bd||p.body||'')+'\n</article>';
+  }).join('\n')+'\n</section>':'';
+  return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+  +'<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+  +'<title>'+esc(title)+'</title>\n'
+  +(desc?'<meta name="description" content="'+esc(desc)+'">\n':'')
+  +'<style>\n*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;color:#14202e;background:#f6f9fc;line-height:1.6}'
+  +'header{background:linear-gradient(135deg,'+dark+','+accent+' 60%,#12b5d6);color:#fff;padding:44px 20px;text-align:center}'
+  +'header h1{margin:0;font-size:38px}header p{opacity:.92}header img{max-height:90px;border-radius:14px;background:#fff;padding:6px}'
+  +'nav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px}nav a{color:#fff;font-weight:700;text-decoration:none}'
+  +'main{max-width:900px;margin:auto;padding:24px 18px}section,article{background:#fff;border:1px solid #dbe6f0;border-radius:16px;padding:24px;margin:0 0 20px}'
+  +'h2{color:'+dark+'}a{color:'+accent+'}.btn{display:inline-block;background:'+accent+';color:#fff;padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:700}'
+  +'blockquote{border-left:4px solid '+accent+';margin:14px 0;padding:6px 14px;background:#eef7ff}.muted{color:#5d6d7e}'
+  +'footer{text-align:center;padding:24px;color:#5d6d7e}\n</style>\n</head>\n<body>\n'
+  +'<header>\n'+(logo?'<img src="'+esc(logo)+'" alt="">\n':'')
+  +'<h1>'+esc(site.nm||title)+'</h1>\n'+(site.tg?'<p>'+esc(site.tg)+'</p>\n':'')
+  +'<nav>'+nav+'</nav>\n</header>\n<main>\n'+secs+'\n'+postHtml+'\n</main>\n'
+  +'<footer>'+esc(st.bg||site.nm||'')+'<br>Powered by Wazora Sites</footer>\n</body>\n</html>\n';
+};
+window.wzCodeBtn=function(){return '<button class="btn g" title="View / download site code" onclick="wzCode()">Code</button>'};
+window.wzCode=function(){
+  var code=window.wzSiteCode();
+  if(!code){alert('Create a site first');return}
+  window._wzCode=code;
+  var old=document.getElementById('wzCodeBox');if(old)old.remove();
+  var d=document.createElement('div');d.id='wzCodeBox';
+  d.style.cssText='position:fixed;inset:0;background:rgba(10,30,50,.55);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML='<div style="background:#fff;color:#14202e;border-radius:18px;padding:22px;width:min(760px,100%);max-height:90vh;overflow:auto">'
+  +'<h2 style="margin-top:0">Your site code</h2>'
+  +'<p class="m">This is your website HTML code. Copy it, download it, or preview it in a new tab. No private payment data is included.</p>'
+  +'<textarea id="wzCodeText" readonly style="width:100%;min-height:260px;font-family:monospace;font-size:12px"></textarea>'
+  +'<p class="row" style="display:flex;gap:10px;flex-wrap:wrap">'
+  +'<button class="btn" onclick="wzCodeCopy()">Copy code</button>'
+  +'<button class="btn g" onclick="wzCodeDownload()">Download .html</button>'
+  +'<button class="btn g" onclick="wzCodePreview()">Preview in new tab ↗</button>'
+  +'<button class="btn g" onclick="document.getElementById(\'wzCodeBox\').remove()">Close</button></p></div>';
+  document.body.appendChild(d);
+  document.getElementById('wzCodeText').value=code;
+};
+window.wzCodeCopy=function(){
+  var t=document.getElementById('wzCodeText');
+  if(t){t.select();try{document.execCommand('copy')}catch(e){}}
+  if(navigator.clipboard&&window._wzCode)navigator.clipboard.writeText(window._wzCode).catch(function(){});
+  try{ve('Site code copied ✓')}catch(e){}
+};
+window.wzCodeDownload=function(){
+  var site=null;try{site=he()}catch(e){}
+  var name=slug(site&&(site.ab||site.nm))+'-website.html';
+  try{dl(name,window._wzCode||window.wzSiteCode(),'text/html')}catch(e){
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([window._wzCode||''],{type:'text/html'}));a.download=name;a.click();
+  }
+};
+window.wzCodePreview=function(){
+  var url=URL.createObjectURL(new Blob([window._wzCode||window.wzSiteCode()],{type:'text/html'}));
+  window.open(url,'_blank','noopener');
+};
+})();
