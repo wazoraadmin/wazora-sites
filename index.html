@@ -17,7 +17,7 @@ main{padding:22px;max-width:1100px;width:100%;margin:auto}
 .btn.ghost{background:#eee;color:#222}.btn.small{padding:6px 10px;font-size:13px}.btn:disabled{opacity:.55}
 input,textarea,select{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;margin:6px 0 12px;font:inherit}
 textarea{min-height:130px}label{font-weight:700;font-size:14px}.mut{color:var(--mut)} .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
- .badge{background:#dceefb;color:var(--red2);padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.badge{background:#dceefb;color:var(--red2);padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700}
 .badge.ok{background:#dcf5e7;color:var(--ok)}
 .banner{background:var(--warn);border:1px solid #f0d9a8;border-radius:12px;padding:12px 16px;margin-bottom:16px}
 .err{background:#ffe3e6;border:1px solid #f3b3ba;border-radius:12px;padding:12px 16px;margin-bottom:16px}
@@ -49,20 +49,20 @@ body.public header,body.public footer,body.public #builderWrap{display:none!impo
 .itemrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 4px;border-bottom:1px solid var(--line)}
 .itemrow .grow{flex:1;min-width:140px}.itemrow.on{background:#eef7ff;border-radius:10px;padding-left:10px;padding-right:10px}
 @media(max-width:760px){
- header{padding:10px 12px;gap:8px}.logo{width:42px;height:34px}header h1{font-size:16px}header small{display:block}
- .topnav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
- .topnav button{white-space:nowrap;padding:7px 8px}
- #adminBar{margin-left:0!important}
- .wrap{grid-template-columns:1fr;min-height:0}
- nav{display:flex;flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px;gap:4px}
- nav .navhead{display:none}
- nav button{width:auto;flex:none;white-space:nowrap;padding:8px 12px}
- main{padding:14px}
- .hero{padding:28px 18px}.hero h2{font-size:26px}
- .grid{grid-template-columns:1fr}
- .card{padding:14px}
- table{display:block;overflow-x:auto}
- .pv-head{padding:20px}.pv-body{padding:16px}
+header{padding:10px 12px;gap:8px}.logo{width:42px;height:34px}header h1{font-size:16px}header small{display:block}
+.topnav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.topnav button{white-space:nowrap;padding:7px 8px}
+#adminBar{margin-left:0!important}
+.wrap{grid-template-columns:1fr;min-height:0}
+nav{display:flex;flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px;gap:4px}
+nav .navhead{display:none}
+nav button{width:auto;flex:none;white-space:nowrap;padding:8px 12px}
+main{padding:14px}
+.hero{padding:28px 18px}.hero h2{font-size:26px}
+.grid{grid-template-columns:1fr}
+.card{padding:14px}
+table{display:block;overflow-x:auto}
+.pv-head{padding:20px}.pv-body{padding:16px}
 }
 .blockbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.gal img{width:100%;height:110px;object-fit:cover;border-radius:8px}.featimg{width:100%;max-height:280px;object-fit:cover;border-radius:10px}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}.bar{height:16px;background:linear-gradient(90deg,#0b3556,#12b5d6);border-radius:4px;min-width:2px}.health li{margin:6px 0}blockquote{border-left:4px solid #12b5d6;margin:12px 0;padding:4px 14px;color:#444;font-style:italic}
 .topnav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.topnav button{background:none;border:0;color:#eaf6ff;padding:8px 10px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600}.topnav button:hover{background:rgba(255,255,255,.18)}.topnav .cta{background:#fff;color:#0b3556}
@@ -112,8 +112,6 @@ body.public header,body.public footer,body.public #builderWrap{display:none!impo
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
-/* ===== Supabase (live project wazora-sites) =====
-   Publishable key is a public frontend key; RLS protects the data. */
 const SB_URL="https://wwqoqvbgckytryfgdvzv.supabase.co";
 const SB_KEY="sb_publishable_P9EOHdzszf9cWFCOPPP71Q_HI_SqJpD";
 let session=null;
@@ -121,38 +119,39 @@ try{session=JSON.parse(localStorage.getItem("wazoraSitesSession")||sessionStorag
 let rememberMe=true;
 const live=()=>!!(session&&session.access_token);
 function setSession(s){session=s;
-  localStorage.removeItem("wazoraSitesSession");sessionStorage.removeItem("wazoraSitesSession");
-  if(s)(rememberMe?localStorage:sessionStorage).setItem("wazoraSitesSession",JSON.stringify(s));}
+localStorage.removeItem("wazoraSitesSession");sessionStorage.removeItem("wazoraSitesSession");
+if(s)(rememberMe?localStorage:sessionStorage).setItem("wazoraSitesSession",JSON.stringify(s));}
 async function sb(path,opts){
-  opts=opts||{};
-  const h={"apikey":SB_KEY,"Content-Type":"application/json"};
-  if(live())h["Authorization"]="Bearer "+session.access_token;
-  Object.assign(h,opts.headers||{});
-  let r=await fetch(SB_URL+path,{method:opts.method||"GET",headers:h,
-    body:opts.body!==undefined?JSON.stringify(opts.body):undefined});
-  if(r.status===401&&live()&&session.refresh_token&&!opts._retry){
-    if(await refreshSession())return sb(path,Object.assign({},opts,{_retry:true}));}
-  const text=await r.text();let data=null;
-  try{data=text?JSON.parse(text):null}catch(e){data=text}
-  if(!r.ok)throw new Error((data&&(data.message||data.msg||data.error_description||data.error))||("HTTP "+r.status));
-  return data;}
+opts=opts||{};
+const h={"apikey":SB_KEY,"Content-Type":"application/json"};
+if(live())h["Authorization"]="Bearer "+session.access_token;
+Object.assign(h,opts.headers||{});
+let r=await fetch(SB_URL+path,{method:opts.method||"GET",headers:h,
+body:opts.body!==undefined?JSON.stringify(opts.body):undefined});
+if(r.status===401&&live()&&session.refresh_token&&!opts._retry){
+if(await refreshSession())return sb(path,Object.assign({},opts,{_retry:true}));}
+const text=await r.text();let data=null;
+try{data=text?JSON.parse(text):null}catch(e){data=text}
+if(!r.ok)throw new Error((data&&(data.message||data.msg||data.error_description||data.error))||("HTTP "+r.status));
+return data;}
 async function refreshSession(){
-  try{const d=await sb("/auth/v1/token?grant_type=refresh_token",
-    {method:"POST",body:{refresh_token:session.refresh_token},_retry:true});
-    if(d&&d.access_token){setSession(d);return true}}catch(e){}
-  setSession(null);return false;}
+try{const d=await sb("/auth/v1/token?grant_type=refresh_token",
+{method:"POST",body:{refresh_token:session.refresh_token},_retry:true});
+if(d&&d.access_token){setSession(d);return true}}catch(e){}
+setSession(null);return false;}
 const rest=(table,qs,opts)=>sb("/rest/v1/"+table+(qs?"?"+qs:""),opts);
 const enc=encodeURIComponent;
-
-/* ===== Themes / demo seed ===== */
 const THEMES=[
- {id:"wazora-blue",name:"Wazora Blue",color:"#0b6fc0",dark:"#0b3556",desc:"Navy/blue/cyan, logo style"},
- {id:"ocean",name:"Ocean Blue",color:"#0b63c7",dark:"#0a2540",desc:"Clean blue business look"},
- {id:"forest",name:"Forest Green",color:"#0a7a42",dark:"#123524",desc:"Fresh green, blog friendly"},
- {id:"sunset",name:"Sunset Orange",color:"#e85d04",dark:"#370617",desc:"Warm, food/shop friendly"},
- {id:"royal",name:"Royal Purple",color:"#7b2cbf",dark:"#240046",desc:"Bold creative look"},
- {id:"mono",name:"Mono Black",color:"#343a40",dark:"#000000",desc:"Minimal black and white"},
- {id:"rose",name:"Rose Pink",color:"#d6336c",dark:"#590d22",desc:"Soft beauty/fashion look"}];
+{id:"wazora-blue",name:"Wazora Blue",color:"#0b6fc0",dark:"#0b3556",desc:"Navy/blue/cyan, logo style"},
+{id:"ocean",name:"Ocean Blue",color:"#0b63c7",dark:"#0a2540",desc:"Clean blue business look"},
+{id:"forest",name:"Forest Green",color:"#0a7a42",dark:"#123524",desc:"Fresh green, blog friendly"},
+{id:"sunset",name:"Sunset Orange",color:"#e85d04",dark:"#370617",desc:"Warm, food/shop friendly"},
+{id:"royal",name:"Royal Purple",color:"#7b2cbf",dark:"#240046",desc:"Bold creative look"},
+{id:"mono",name:"Mono Black",color:"#343a40",dark:"#000000",desc:"Minimal black and white"},
+{id:"rose",name:"Rose Pink",color:"#d6336c",dark:"#590d22",desc:"Soft beauty/fashion look"},
+{id:"teal",name:"Teal Wave",color:"#0e9594",dark:"#073b4c",desc:"Calm teal, services look"},
+{id:"gold",name:"Golden Sand",color:"#c98a12",dark:"#4a2c05",desc:"Warm gold, premium look"},
+{id:"sky",name:"Sky Light",color:"#38a3d1",dark:"#175676",desc:"Bright airy, portfolio look"}];
 const seed={sites:[{id:"demo-1",name:"My First Website (Demo)",slug:"my-first-website",theme:"wazora-blue",published:false,tagline:"Welcome to my website"}],
 activeSite:"demo-1",
 pages:[{id:"demo-p1",site:"demo-1",title:"Home",body:"Welcome! This is a demo website.\nSign in to save your real data."},
@@ -165,32 +164,32 @@ let db;
 try{db=JSON.parse(localStorage.getItem("wazoraSitesV1"))||structuredClone(seed)}catch(e){db=structuredClone(seed)}
 if(!db.sites||!db.sites.length)db=structuredClone(seed);
 try{const _raw=JSON.stringify(db).replace(/Assalam o Alaikum! Yeh demo website hai\./g,"Welcome! This is a demo website.")
- .replace(/Asli data save karne ke liye login karein\./g,"Sign in to save your real data.")
- .replace(/Hamare bare mein yahan likhein\./g,"Write about your business here.")
- .replace(/Yeh meri pehli post hai\./g,"This is my first post.")
- .replace(/Bohat achi website hai!/g,"Great website!");db=JSON.parse(_raw)}catch(e){}
+.replace(/Asli data save karne ke liye login karein\./g,"Sign in to save your real data.")
+.replace(/Hamare bare mein yahan likhein\./g,"Write about your business here.")
+.replace(/Yeh meri pehli post hai\./g,"This is my first post.")
+.replace(/Bohat achi website hai!/g,"Great website!");db=JSON.parse(_raw)}catch(e){}
 if(!db.settings)db.settings={email:"",commentsOn:true};
 if(!db.settings.plugins)db.settings.plugins={seo:true,contact:false,gallery:false,analytics:false,shop:false};
 normalizeSettings(db.settings);
 function normalizeSettings(st){st.plugins=Object.assign({seo:true,contact:false,gallery:false,analytics:false,shop:false},st.plugins||{});
-  st.customizer=Object.assign({accent:st.accent||"",headerStyle:"gradient",font:"system",footerText:st.widget||"",logoUrl:""},st.customizer||{});
-  if(!st.accent)st.accent=st.customizer.accent; if(!st.widget)st.widget=st.customizer.footerText;
-  if(!Array.isArray(st.products))st.products=[]; if(!Array.isArray(st.invites))st.invites=[]; return st}
+st.customizer=Object.assign({accent:st.accent||"",headerStyle:"gradient",font:"system",footerText:st.widget||"",logoUrl:""},st.customizer||{});
+if(!st.accent)st.accent=st.customizer.accent; if(!st.widget)st.widget=st.customizer.footerText;
+if(!Array.isArray(st.products))st.products=[]; if(!Array.isArray(st.invites))st.invites=[]; return st}
 function settingsExtra(){const st=normalizeSettings(db.settings);
-  st.accent=st.customizer.accent||st.accent||""; st.widget=st.customizer.footerText||st.widget||"";
-  return {seoTitle:st.seoTitle||"",seoDesc:st.seoDesc||"",accent:st.accent,widget:st.widget,
-    plugins:st.plugins,customizer:st.customizer,products:st.products,invites:st.invites}}
+st.accent=st.customizer.accent||st.accent||""; st.widget=st.customizer.footerText||st.widget||"";
+return {seoTitle:st.seoTitle||"",seoDesc:st.seoDesc||"",accent:st.accent,widget:st.widget,
+plugins:st.plugins,customizer:st.customizer,products:st.products,invites:st.invites,domain:st.domain||""}}
 async function persistSettings(){normalizeSettings(db.settings);
-  if(live()&&site())await rest("site_settings","",{method:"POST",
-    headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
-    body:{site_id:site().id,contact_email:db.settings.email||"",
-      comments_on:!!db.settings.commentsOn,custom_css:JSON.stringify(settingsExtra())}});
-  saveDemo();syncPluginPage()}
+if(live()&&site())await rest("site_settings","",{method:"POST",
+headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
+body:{site_id:site().id,contact_email:db.settings.email||"",
+comments_on:!!db.settings.commentsOn,custom_css:JSON.stringify(settingsExtra())}});
+saveDemo();syncPluginPage()}
 const saveDemo=()=>{if(!live())localStorage.setItem("wazoraSitesV1",JSON.stringify(db))};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtPrice=v=>{const n=parseFloat(String(v??"").replace(/[^0-9.\-]/g,""));
-  return isNaN(n)?("$"+String(v??"").replace(/^\$\s*/,"")):
-  n.toLocaleString("en-US",{style:"currency",currency:"USD"})};
+return isNaN(n)?("$"+String(v??"").replace(/^\$\s*/,"")):
+n.toLocaleString("en-US",{style:"currency",currency:"USD"})};
 const slugify=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"site";
 const site=()=>db.sites.find(s=>String(s.id)===String(db.activeSite))||db.sites[0];
 const themeOf=s=>THEMES.find(t=>t.id===((s&&s.theme)==="wazora-red"?"wazora-blue":s&&s.theme))||THEMES[0];
@@ -198,156 +197,149 @@ const theme=()=>themeOf(site());
 let loadError="";
 let toastTimer=null;
 function clearToast(){clearTimeout(toastTimer);toastTimer=null;
-  const t=document.getElementById("toast");if(t){t.classList.remove("show");t.textContent=""}}
+const t=document.getElementById("toast");if(t){t.classList.remove("show");t.textContent=""}}
 function toast(msg){const t=document.getElementById("toast");if(!t)return;
-  t.textContent=msg;t.classList.add("show");
-  clearTimeout(toastTimer);toastTimer=setTimeout(clearToast,2500)}
-
-/* ===== Auth ===== */
+t.textContent=msg;t.classList.add("show");
+clearTimeout(toastTimer);toastTimer=setTimeout(clearToast,2500)}
 function togglePass(){const i=document.getElementById("authPass");if(i)i.type=i.type==="password"?"text":"password"}
 function goSection(id){const go=()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth"})};
-  if(currentView!=="homeView"){show("homeView");setTimeout(go,60)}else go()}
+if(currentView!=="homeView"){show("homeView");setTimeout(go,60)}else go()}
 async function googleLogin(){
-  const redirect=location.origin+location.pathname;
-  const url=SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+enc(redirect);
-  try{const r=await fetch(url,{headers:{"apikey":SB_KEY},redirect:"manual"});
-    if(r.status===400||r.status===404){let msg="";try{const d=await r.json();msg=d.msg||d.message||d.error_description||""}catch(e){}
-      alert("Google sign-in is not switched on yet for Wazora Sites. Please use email and password, or the email login link, for now."+(msg?"\n\n("+msg+")":""));return;}
-  }catch(e){}
-  location.href=url;}
+const redirect=location.origin+location.pathname;
+const url=SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+enc(redirect);
+try{const r=await fetch(url,{headers:{"apikey":SB_KEY},redirect:"manual"});
+if(r.status===400||r.status===404){let msg="";try{const d=await r.json();msg=d.msg||d.message||d.error_description||""}catch(e){}
+alert("Google sign-in is not switched on yet for Wazora Sites. Please use email and password, or the email login link, for now."+(msg?"\n\n("+msg+")":""));return;}
+}catch(e){}
+location.href=url;}
 async function magicLink(){
-  const email=val("authEmail");if(!email)return alert("Please enter your email first");
-  try{await sb("/auth/v1/otp",{method:"POST",body:{email,create_user:true,
-    options:{email_redirect_to:location.origin+location.pathname}}});
-    alert("Login link sent to your email ✓ Click the link — no password needed.");
-  }catch(e){alert("Could not send the link: "+e.message)}}
+const email=val("authEmail");if(!email)return alert("Please enter your email first");
+try{await sb("/auth/v1/otp",{method:"POST",body:{email,create_user:true,
+options:{email_redirect_to:location.origin+location.pathname}}});
+alert("Login link sent to your email ✓ Click the link — no password needed.");
+}catch(e){alert("Could not send the link: "+e.message)}}
 async function forgotPass(){
-  const email=val("authEmail");if(!email)return alert("Please enter your email first");
-  try{await sb("/auth/v1/recover",{method:"POST",body:{email,
-    options:{redirect_to:location.origin+location.pathname}}});
-    alert("Password reset link sent to your email ✓");
-  }catch(e){alert("Could not send the reset link: "+e.message)}}
+const email=val("authEmail");if(!email)return alert("Please enter your email first");
+try{await sb("/auth/v1/recover",{method:"POST",body:{email,
+options:{redirect_to:location.origin+location.pathname}}});
+alert("Password reset link sent to your email ✓");
+}catch(e){alert("Could not send the reset link: "+e.message)}}
 async function signUp(){
-  if(!document.getElementById("authConsent").checked)
-    return alert("Please agree to the Terms and Privacy Policy to create an account");
-  const email=val("authEmail"),password=val("authPass");
-  if(!email||!password)return alert("Please enter your email and password");
-  try{const d=await sb("/auth/v1/signup",{method:"POST",body:{email,password}});
-    if(d&&d.access_token){setSession(d);await afterAuth();}
-    else alert("Account created. A confirmation link was sent to your email — please confirm your email, then sign in.");
-  }catch(e){alert("Sign up failed: "+e.message)}}
+if(!document.getElementById("authConsent").checked)
+return alert("Please agree to the Terms and Privacy Policy to create an account");
+const email=val("authEmail"),password=val("authPass");
+if(!email||!password)return alert("Please enter your email and password");
+try{const d=await sb("/auth/v1/signup",{method:"POST",body:{email,password}});
+if(d&&d.access_token){setSession(d);await afterAuth();}
+else alert("Account created. A confirmation link was sent to your email — please confirm your email, then sign in.");
+}catch(e){alert("Sign up failed: "+e.message)}}
 async function signIn(){
-  rememberMe=document.getElementById("authRemember").checked;
-  const email=val("authEmail"),password=val("authPass");
-  if(!email||!password)return alert("Please enter your email and password");
-  try{const d=await sb("/auth/v1/token?grant_type=password",{method:"POST",body:{email,password}});
-    setSession(d);await afterAuth();
-  }catch(e){alert("Sign in failed: "+e.message)}}
+rememberMe=document.getElementById("authRemember").checked;
+const email=val("authEmail"),password=val("authPass");
+if(!email||!password)return alert("Please enter your email and password");
+try{const d=await sb("/auth/v1/token?grant_type=password",{method:"POST",body:{email,password}});
+setSession(d);await afterAuth();
+}catch(e){alert("Sign in failed: "+e.message)}}
 async function signOut(){
-  try{await sb("/auth/v1/logout",{method:"POST"})}catch(e){}
-  setSession(null);
-  try{db=JSON.parse(localStorage.getItem("wazoraSitesV1"))||structuredClone(seed)}catch(e){db=structuredClone(seed)}
-  renderChrome();show("homeView");}
+try{await sb("/auth/v1/logout",{method:"POST"})}catch(e){}
+setSession(null);
+try{db=JSON.parse(localStorage.getItem("wazoraSitesV1"))||structuredClone(seed)}catch(e){db=structuredClone(seed)}
+renderChrome();show("homeView");}
 async function afterAuth(){
-  /* ensure a profiles row exists (ignore conflict) */
-  try{await rest("profiles","",{method:"POST",
-    headers:{"Prefer":"resolution=ignore-duplicates,return=minimal"},
-    body:{id:session.user.id,display_name:(session.user.email||"").split("@")[0]}})}catch(e){}
-  await loadLive();renderChrome();if(!db.sites.length)startWizard();else show("dashboardView");}
+try{await rest("profiles","",{method:"POST",
+headers:{"Prefer":"resolution=ignore-duplicates,return=minimal"},
+body:{id:session.user.id,display_name:(session.user.email||"").split("@")[0]}})}catch(e){}
+await loadLive();renderChrome();if(!db.sites.length)startWizard();else show("dashboardView");}
 const val=id=>{const el=document.getElementById(id);return el?el.value.trim():""};
-
-/* ===== Live data loading ===== */
 function mapSite(r){return{id:r.id,name:r.name,slug:r.slug,theme:r.theme_id||"wazora-blue",
-  published:!!r.published,tagline:r.tagline||""}}
+published:!!r.published,tagline:r.tagline||""}}
 async function loadLive(){
-  loadError="";
-  try{
-    const rows=await rest("sites","select=*&owner_id=eq."+enc(session.user.id)+"&order=created_at.asc");
-    db={sites:rows.map(mapSite),activeSite:rows.length?rows[0].id:null,
-        pages:[],posts:[],media:[],menus:[],comments:[],
-        settings:normalizeSettings({email:"",commentsOn:true})};
-    if(db.activeSite)await loadSiteData(db.activeSite);
-  }catch(e){loadError=e.message;
-    db={sites:[],activeSite:null,pages:[],posts:[],media:[],menus:[],comments:[],
-        settings:normalizeSettings({email:"",commentsOn:true})};}}
+loadError="";
+try{
+const rows=await rest("sites","select=*&owner_id=eq."+enc(session.user.id)+"&order=created_at.asc");
+db={sites:rows.map(mapSite),activeSite:rows.length?rows[0].id:null,
+pages:[],posts:[],media:[],menus:[],comments:[],
+settings:normalizeSettings({email:"",commentsOn:true})};
+if(db.activeSite)await loadSiteData(db.activeSite);
+}catch(e){loadError=e.message;
+db={sites:[],activeSite:null,pages:[],posts:[],media:[],menus:[],comments:[],
+settings:normalizeSettings({email:"",commentsOn:true})};}}
 async function loadSiteData(siteId){
-  const q="site_id=eq."+enc(siteId);
-  const [pages,posts,menus,comments,settings,media]=await Promise.all([
-    rest("pages","select=*&"+q+"&order=sort_order.asc,created_at.asc"),
-    rest("posts","select=*&"+q+"&order=created_at.desc"),
-    rest("menus","select=*&"+q+"&order=sort_order.asc"),
-    rest("comments","select=*&"+q+"&order=created_at.desc"),
-    rest("site_settings","select=*&"+q),
-    rest("media","select=*&"+q+"&order=created_at.desc").catch(()=>[])]);
-  db.pages=pages.map(p=>({id:p.id,site:p.site_id,title:p.title,slug:p.slug,body:p.body||"",published:p.published}));
-  db.posts=posts.map(p=>({id:p.id,site:p.site_id,title:p.title,slug:p.slug,body:p.body||"",
-    published:p.published,date:(p.created_at||"").slice(0,10)}));
-  db.media=(media||[]).map(m=>({id:m.id,site:m.site_id,name:m.file_name||"image",
-    url:/^https?:\/\//i.test(m.storage_path||"")?m.storage_path:mediaPublicUrl(m.storage_path),
-    path:m.storage_path}));
-  db.menus=menus.map(m=>({id:m.id,site:m.site_id,label:m.label,target:m.target_slug}));
-  db.comments=comments.map(c=>({id:c.id,site:c.site_id,name:c.author_name,text:c.body,approved:c.approved}));
-  const st=settings&&settings[0];
-  let extra={};try{extra=JSON.parse(st&&st.custom_css||"{}")}catch(e){}
-  db.settings=normalizeSettings({email:st?st.contact_email||"":"",commentsOn:st?!!st.comments_on:true,
-    seoTitle:extra.seoTitle||"",seoDesc:extra.seoDesc||"",accent:extra.accent||"",
-    widget:extra.widget||"",plugins:extra.plugins||{},customizer:extra.customizer||{},
-    products:extra.products||[],invites:extra.invites||[]});}
+const q="site_id=eq."+enc(siteId);
+const [pages,posts,menus,comments,settings,media]=await Promise.all([
+rest("pages","select=*&"+q+"&order=sort_order.asc,created_at.asc"),
+rest("posts","select=*&"+q+"&order=created_at.desc"),
+rest("menus","select=*&"+q+"&order=sort_order.asc"),
+rest("comments","select=*&"+q+"&order=created_at.desc"),
+rest("site_settings","select=*&"+q),
+rest("media","select=*&"+q+"&order=created_at.desc").catch(()=>[])]);
+db.pages=pages.map(p=>({id:p.id,site:p.site_id,title:p.title,slug:p.slug,body:p.body||"",published:p.published}));
+db.posts=posts.map(p=>({id:p.id,site:p.site_id,title:p.title,slug:p.slug,body:p.body||"",
+published:p.published,date:(p.created_at||"").slice(0,10)}));
+db.media=(media||[]).map(m=>({id:m.id,site:m.site_id,name:m.file_name||"image",
+url:/^https?:\/\//i.test(m.storage_path||"")?m.storage_path:mediaPublicUrl(m.storage_path),
+path:m.storage_path}));
+db.menus=menus.map(m=>({id:m.id,site:m.site_id,label:m.label,target:m.target_slug}));
+db.comments=comments.map(c=>({id:c.id,site:c.site_id,name:c.author_name,text:c.body,approved:c.approved}));
+const st=settings&&settings[0];
+let extra={};try{extra=JSON.parse(st&&st.custom_css||"{}")}catch(e){}
+db.settings=normalizeSettings({email:st?st.contact_email||"":"",commentsOn:st?!!st.comments_on:true,
+seoTitle:extra.seoTitle||"",seoDesc:extra.seoDesc||"",accent:extra.accent||"",
+widget:extra.widget||"",plugins:extra.plugins||{},customizer:extra.customizer||{},
+products:extra.products||[],invites:extra.invites||[],domain:extra.domain||""});}
 async function openSite(id){
-  db.activeSite=id;
-  if(live()){try{await loadSiteData(id)}catch(e){alert("Could not load: "+e.message)}}
-  saveDemo();show("dashboardView");}
-
-/* ===== Views ===== */
+db.activeSite=id;
+if(live()){try{await loadSiteData(id)}catch(e){alert("Could not load: "+e.message)}}
+saveDemo();show("dashboardView");}
 const VIEWS=[["homeView","Home"],["dashboardView","Dashboard"],["sitesView","My Sites"],["postsView","Posts"],["pagesView","Pages"],["mediaView","Media"],["commentsView","Comments"],["themesView","Appearance"],["menusView","Menus"],["pluginsView","Plugins"],["usersView","Users"],["toolsView","Tools"],["settingsView","Settings"],["previewView","Preview"],["termsView","Terms"],["privacyView","Privacy"],["wizardView","Create Site"]];
 const NAV_GROUPS=[["",[0]],["Manage",[1,2,3,4,5,6]],["Design",[7,8]],["Extend",[9,10,11]],["Site",[12,13,14,15]]];
 document.getElementById("nav").innerHTML=NAV_GROUPS.map(g=>(g[0]?`<div class="navhead">${g[0]}</div>`:"")+
-  g[1].map(i=>`<button data-v="${VIEWS[i][0]}" onclick="show('${VIEWS[i][0]}')">${VIEWS[i][1]}</button>`).join("")).join("");
+g[1].map(i=>`<button data-v="${VIEWS[i][0]}" onclick="show('${VIEWS[i][0]}')">${VIEWS[i][1]}</button>`).join("")).join("");
 let currentView="homeView";
 const LANDING_VIEWS=["homeView","wizardView","termsView","privacyView"];
 function show(id){currentView=id;clearToast();
 VIEWS.forEach(v=>document.getElementById(v[0]).hidden=v[0]!==id);
 document.querySelectorAll("#nav button").forEach(b=>{const on=b.dataset.v===id;
-  b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
 document.body.classList.toggle("landing",LANDING_VIEWS.includes(id));
 window.scrollTo(0,0);
 renderChrome();
 ({homeView:renderHome,dashboardView:renderDash,sitesView:renderSites,postsView:()=>renderEditorKind("posts"),pagesView:()=>renderEditorKind("pages"),mediaView:renderMedia,themesView:renderThemes,menusView:renderMenus,commentsView:renderComments,pluginsView:renderPlugins,usersView:renderUsers,toolsView:renderTools,settingsView:renderSettings,previewView:renderPreview,termsView:renderTerms,privacyView:renderPrivacy,wizardView:renderWizard}[id]||(()=>{}))();
 window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));}
 function enterDemo(){show("dashboardView");window.scrollTo(0,0);
-  requestAnimationFrame(()=>window.scrollTo(0,0))}
+requestAnimationFrame(()=>window.scrollTo(0,0))}
 function renderChrome(){const tn=document.getElementById("topNav");if(tn)tn.style.display=currentView==="homeView"?"flex":"none";
-  const ab=document.getElementById("adminBar");
-  if(ab)ab.style.display=LANDING_VIEWS.includes(currentView)?"none":"flex";
-  document.getElementById("authState").innerHTML=live()
-    ?`<small>${esc(session.user&&session.user.email||"")}</small>
-      <button class="btn ghost small" onclick="signOut()">Sign Out</button>`
-    :`<small>Demo mode</small>`;
-  const s=site();
-  document.getElementById("publishBtn").textContent=s&&s.published?"Unpublish":"Publish";
-  document.getElementById("modeBanner").innerHTML=live()
-    ?(loadError?`<div class="err"><b>Could not load your data:</b> ${esc(loadError)}<br>
-       <span class="mut">If this says "permission denied", the database grants still need to be applied.</span></div>`:"")
-    :(currentView==="homeView"?"":`<div class="banner"><b>DEMO MODE</b> — you are not signed in. This test data lives only in this browser.
-       Sign up or sign in from the Home page to build a real website saved to your account.</div>`);}
+const ab=document.getElementById("adminBar");
+if(ab)ab.style.display=LANDING_VIEWS.includes(currentView)?"none":"flex";
+document.getElementById("authState").innerHTML=live()
+?`<small>${esc(session.user&&session.user.email||"")}</small>
+<button class="btn ghost small" onclick="signOut()">Sign Out</button>`
+:`<small>Demo mode</small>`;
+const s=site();
+document.getElementById("publishBtn").textContent=s&&s.published?"Unpublish":"Publish";
+document.getElementById("modeBanner").innerHTML=live()
+?(loadError?`<div class="err"><b>Could not load your data:</b> ${esc(loadError)}<br>
+<span class="mut">If this says "permission denied", the database grants still need to be applied.</span></div>`:"")
+:(currentView==="homeView"?"":`<div class="banner"><b>DEMO MODE</b> — you are not signed in. This test data lives only in this browser.
+Sign up or sign in from the Home page to build a real website saved to your account.</div>`);}
 function authCard(){
-  if(live())return "";
-  return `<div class="card" id="authCard" style="text-align:center"><img src="data:image/jpeg;base64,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" alt="WAZORA — Connect. Innovate. Grow." style="max-width:320px;width:100%;border-radius:12px"><h2>Log in or create your account</h2>
-  <button class="gbtn" type="button" onclick="googleLogin()"><span class="gmark">G</span> Continue with Google</button>
+if(live())return "";
+return `<div class="card" id="authCard" style="text-align:center"><img src="data:image/jpeg;base64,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" alt="WAZORA — Connect. Innovate. Grow." style="max-width:320px;width:100%;border-radius:12px"><h2>Log in or create your account</h2>
+<button class="gbtn" type="button" onclick="googleLogin()"><span class="gmark">G</span> Continue with Google</button>
 <div class="or">or continue with email</div>
 <label>Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
-  <label>Password</label><div class="row"><input id="authPass" type="password" autocomplete="current-password" placeholder="At least 6 characters" style="flex:1">
-  <button class="btn ghost small" type="button" onclick="togglePass()">Show/Hide</button></div>
-  <label><input type="checkbox" id="authRemember" style="width:auto" checked> Remember me</label><br>
-  <label><input type="checkbox" id="authConsent" style="width:auto"> I agree to the
-  <a href="#" onclick="show('termsView');return false">Terms &amp; Conditions</a> and
-  <a href="#" onclick="show('privacyView');return false">Privacy Policy</a></label>
-  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" onclick="signIn()">Sign In</button>
-  <button class="btn ghost" onclick="signUp()">Sign Up</button></div>
-  <div class="row" style="justify-content:center;margin-top:8px">
-  <button class="btn ghost small" onclick="magicLink()">Email Login Link (no password)</button>
-  <button class="btn ghost small" onclick="forgotPass()">Forgot Password?</button></div>
-  <p class="mut">After sign up, a confirmation email may arrive. The login link is also sent by email.</p></div>`;}
+<label>Password</label><div class="row"><input id="authPass" type="password" autocomplete="current-password" placeholder="At least 6 characters" style="flex:1">
+<button class="btn ghost small" type="button" onclick="togglePass()">Show/Hide</button></div>
+<label><input type="checkbox" id="authRemember" style="width:auto" checked> Remember me</label><br>
+<label><input type="checkbox" id="authConsent" style="width:auto"> I agree to the
+<a href="#" onclick="show('termsView');return false">Terms &amp; Conditions</a> and
+<a href="#" onclick="show('privacyView');return false">Privacy Policy</a></label>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" onclick="signIn()">Sign In</button>
+<button class="btn ghost" onclick="signUp()">Sign Up</button></div>
+<div class="row" style="justify-content:center;margin-top:8px">
+<button class="btn ghost small" onclick="magicLink()">Email Login Link (no password)</button>
+<button class="btn ghost small" onclick="forgotPass()">Forgot Password?</button></div>
+<p class="mut">After sign up, a confirmation email may arrive. The login link is also sent by email.</p></div>`;}
 function renderTerms(){document.getElementById("termsView").innerHTML=`<div class="card">
 <p><button class="btn ghost small" onclick="show(live()?'dashboardView':'homeView')">← Back</button></p><h2>Wazora Sites — Terms &amp; Conditions</h2><p class="mut">Last updated: 17 December 2026</p>
 <p>By using Wazora Sites you agree to these terms, written by Wazora for this service.</p>
@@ -370,84 +362,83 @@ function renderPrivacy(){document.getElementById("privacyView").innerHTML=`<div 
 <h3>6. Your rights</h3><p>You can edit, export or delete your content. Email us to request account or data deletion.</p>
 <h3>7. Children</h3><p>The service is not designed for children; children should not create accounts without a parent's permission.</p>
 <h3>8. Contact</h3><p><a href="mailto:wazoraadmin@gmail.com">wazoraadmin@gmail.com</a></p></div>`}
-/* post categories/tags stored as a hidden marker at body start (no DB change) */
 function splitMeta(body){const m=String(body||"").match(/^<!--wz-meta:(\{.*?\})-->\n?/);
-  if(!m)return{meta:{},body:String(body||"")};
-  try{return{meta:JSON.parse(m[1]),body:String(body).slice(m[0].length)}}catch(e){return{meta:{},body:String(body||"")}}}
+if(!m)return{meta:{},body:String(body||"")};
+try{return{meta:JSON.parse(m[1]),body:String(body).slice(m[0].length)}}catch(e){return{meta:{},body:String(body||"")}}}
 function joinMeta(meta,body){return "<!--wz-meta:"+JSON.stringify(meta)+"-->\n"+body}
 function safeUrl(u){u=String(u||"").trim();return /^(https?:\/\/|data:image\/)/i.test(u)?u:""}
 function renderBody(body){
-  return String(body||"").split(/\n\s*\n/).map(block=>{
-    const b=block.trim();if(!b)return "";
-    let m;
-    if(m=b.match(/^\[heading\]\s*(.+)$/s))return `<h2>${esc(m[1])}</h2>`;
-    if(m=b.match(/^\[image\s+([^\]]+)\]$/)){const u=safeUrl(m[1]);return u?`<p><img class="featimg" src="${esc(u)}" alt=""></p>`:""}
-    if(m=b.match(/^\[button\s+([^|\]]+)\|([^\]]+)\]$/)){const u=safeUrl(m[2]);return u?`<p><a class="btn" style="text-decoration:none" href="${esc(u)}" target="_blank" rel="noopener">${esc(m[1].trim())}</a></p>`:""}
-    if(m=b.match(/^\[quote\]\s*(.+)$/s))return `<blockquote>${esc(m[1])}</blockquote>`;
-    if(b==="[divider]")return "<hr>";
-    if(m=b.match(/^\[gallery\s+([^\]]+)\]$/)){const urls=m[1].split(",").map(safeUrl).filter(Boolean);
-      return urls.length?`<div class="gal">${urls.map(u=>`<img src="${esc(u)}" alt="">`).join("")}</div>`:""}
-    return `<p>${esc(b).replace(/\n/g,"<br>")}</p>`}).join("")}
+return String(body||"").split(/\n\s*\n/).map(block=>{
+const b=block.trim();if(!b)return "";
+let m;
+if(m=b.match(/^\[heading\]\s*(.+)$/s))return `<h2>${esc(m[1])}</h2>`;
+if(m=b.match(/^\[image\s+([^\]]+)\]$/)){const u=safeUrl(m[1]);return u?`<p><img class="featimg" src="${esc(u)}" alt=""></p>`:""}
+if(m=b.match(/^\[button\s+([^|\]]+)\|([^\]]+)\]$/)){const u=safeUrl(m[2]);return u?`<p><a class="btn" style="text-decoration:none" href="${esc(u)}" target="_blank" rel="noopener">${esc(m[1].trim())}</a></p>`:""}
+if(m=b.match(/^\[quote\]\s*(.+)$/s))return `<blockquote>${esc(m[1])}</blockquote>`;
+if(b==="[divider]")return "<hr>";
+if(m=b.match(/^\[gallery\s+([^\]]+)\]$/)){const urls=m[1].split(",").map(safeUrl).filter(Boolean);
+return urls.length?`<div class="gal">${urls.map(u=>`<img src="${esc(u)}" alt="">`).join("")}</div>`:""}
+return `<p>${esc(b).replace(/\n/g,"<br>")}</p>`}).join("")}
 function insertBlock(kind,id,type){
-  const ta=document.getElementById(kind+"-b-"+id);if(!ta)return;let text="";
-  if(type==="heading")text="[heading] "+(prompt("Heading text:","New heading")||"");
-  else if(type==="paragraph")text=prompt("Paragraph text:","Write here...")||"";
-  else if(type==="image")text="[image "+(prompt("Image URL (https://...):","")||"")+"]";
-  else if(type==="button")text="[button "+(prompt("Button text:","Click here")||"Click")+"|"+(prompt("Button link (https://...):","https://")||"")+"]";
-  else if(type==="quote")text="[quote] "+(prompt("Quote text:","")||"");
-  else if(type==="divider")text="[divider]";
-  else if(type==="gallery")text="[gallery "+(prompt("Image URLs separated by commas:","")||"")+"]";
-  if(!text||/\[\w+\s*\]$/.test(text)||text.endsWith("|]"))return;
-  ta.value=(ta.value.trim()?ta.value.trim()+"\n\n":"")+text+"\n";ta.focus();}
+const ta=document.getElementById(kind+"-b-"+id);if(!ta)return;let text="";
+if(type==="heading")text="[heading] "+(prompt("Heading text:","New heading")||"");
+else if(type==="paragraph")text=prompt("Paragraph text:","Write here...")||"";
+else if(type==="image")text="[image "+(prompt("Image URL (https://...):","")||"")+"]";
+else if(type==="button")text="[button "+(prompt("Button text:","Click here")||"Click")+"|"+(prompt("Button link (https://...):","https://")||"")+"]";
+else if(type==="quote")text="[quote] "+(prompt("Quote text:","")||"");
+else if(type==="divider")text="[divider]";
+else if(type==="gallery")text="[gallery "+(prompt("Image URLs separated by commas:","")||"")+"]";
+if(!text||/\[\w+\s*\]$/.test(text)||text.endsWith("|]"))return;
+ta.value=(ta.value.trim()?ta.value.trim()+"\n\n":"")+text+"\n";ta.focus();}
 function postBadge(x,meta){
-  const d=meta&&meta.publishDate;
-  if(d&&d>new Date().toISOString().slice(0,10))return `<span class="badge">Scheduled · ${esc(d)}</span>`;
-  return x.published?'<span class="badge ok">Published</span>':'<span class="badge">Draft</span>'}
+const d=meta&&meta.publishDate;
+if(d&&d>new Date().toISOString().slice(0,10))return `<span class="badge">Scheduled · ${esc(d)}</span>`;
+return x.published?'<span class="badge ok">Published</span>':'<span class="badge">Draft</span>'}
 const trashIds=()=>{try{return JSON.parse(localStorage.getItem("wazoraTrash")||"[]")}catch(e){return[]}};
 function setTrash(a){localStorage.setItem("wazoraTrash",JSON.stringify(a))}
 function renderHome(){
-  const feat=[["Easy site builder","Create pages and posts with a simple editor — no code, no setup."],
-  ["Beautiful themes","Pick a theme that matches your brand and switch any time."],
-  ["Blog built in","Publish posts with categories and tags, and let visitors comment."],
-  ["Menus & media","Organise navigation and photos from one dashboard."],
-  ["Plugins","Turn on SEO, contact form, gallery and analytics when you need them."],
-  ["Your data, backed up","Export your whole site as JSON whenever you like."]];
-  document.getElementById("homeView").innerHTML=`
-  <div class="hero"><h2>Build your website with Wazora Sites</h2>
-  <p>Create a professional website for your business, shop or blog in minutes. Write pages and posts, choose a theme, and publish with one click.</p>
-  <div class="row"><button class="btn" onclick="goSection('authCard')">Get Started Free</button>
-  <button class="btn ghost" onclick="enterDemo()">Try the Demo</button></div>
-<div class="stats"><div><b>7</b><span>ready-made themes</span></div><div><b>5</b><span>built-in plugins</span></div><div><b>1 click</b><span>to publish your site</span></div><div><b>$0</b><span>to get started</span></div></div></div>
+const feat=[["Easy site builder","Create pages and posts with a simple editor — no code, no setup."],
+["Beautiful themes","Pick a theme that matches your brand and switch any time."],
+["Blog built in","Publish posts with categories and tags, and let visitors comment."],
+["Menus & media","Organise navigation and photos from one dashboard."],
+["Plugins","Turn on SEO, contact form, gallery and analytics when you need them."],
+["Your data, backed up","Export your whole site as JSON whenever you like."]];
+document.getElementById("homeView").innerHTML=`
+<div class="hero"><h2>Build your website with Wazora Sites</h2>
+<p>Create a professional website for your business, shop or blog in minutes. Write pages and posts, choose a theme, and publish with one click.</p>
+<div class="row"><button class="btn" onclick="goSection('authCard')">Get Started Free</button>
+<button class="btn ghost" onclick="enterDemo()">Try the Demo</button></div>
+<div class="stats"><div><b>10</b><span>ready-made themes</span></div><div><b>5</b><span>built-in plugins</span></div><div><b>1 click</b><span>to publish your site</span></div><div><b>$0</b><span>to get started</span></div></div></div>
 <div class="card showcase"><h2>Made for every kind of website</h2><p class="mut">Start from a simple idea and shape it your way — here are a few directions Wazora Sites is built for.</p>
 <div class="grid">${[["Local business","Opening hours, services and a contact form so customers can reach you fast.","#0b3556,#0b6fc0"],["Personal blog","Write posts, sort them with categories and tags, and welcome comments.","#123524,#0a7a42"],["Online shop front","Show your products with photos and prices, ready for selling features.","#370617,#e85d04"],["Creative portfolio","A clean gallery of your work with pages that tell your story.","#240046,#7b2cbf"]].map(x=>`<div><div class="mock" style="background:linear-gradient(135deg,${x[2]})"><b>${x[0]}</b><i></i><i></i><i></i></div><h3>${x[0]}</h3><p class="mut">${x[1]}</p></div>`).join("")}</div></div>
-  <div class="grid" id="featuresSection">${feat.map(f=>`<div class="card feat"><h3>${f[0]}</h3><p class="mut">${f[1]}</p></div>`).join("")}</div>
-  <div class="card" id="themesSection"><h2>Appearance — Themes</h2><p class="mut">A preview of the included themes. You can change your theme any time after signing in.</p>
-  <div class="grid">${THEMES.map(t=>`<div class="theme"><div class="prev" style="background:linear-gradient(135deg,${t.dark},${t.color} 60%,#12b5d6)">${esc(t.name)}</div>
-  <div style="padding:12px"><b>${esc(t.name)}</b><p class="mut">${esc(t.desc)}</p></div></div>`).join("")}</div></div>
-  <div class="grid" id="pricingSection">
-  <div class="card price"><h2>Free</h2><h3>$0</h3><p class="mut">1 website · All core themes<br>Pages, posts &amp; comments<br>Wazora Sites address</p>
-  <button class="btn" onclick="document.getElementById('authCard')?.scrollIntoView({behavior:'smooth'})">Start Free</button></div>
-  <div class="card price pro"><h2>Pro <span class="badge">Coming soon</span></h2><h3>—</h3>
-  <p class="mut">Custom domain · More websites<br>Premium themes &amp; plugins<br>Priority support</p>
-  <button class="btn ghost" disabled>Coming Soon</button></div></div>
-  <h2 id="faqSection" style="margin:18px 4px 10px">Frequently asked questions</h2>
-  ${[["Do I need coding skills?","No. Everything is done with simple forms and buttons."],
-     ["Is it really free to start?","Yes. The Free plan lets you build and publish a website at no cost."],
-     ["Can I use my own domain?","Custom domains are planned for the Pro plan, coming soon."],
-     ["Can I back up my site?","Yes. Use Tools → Export to download a full JSON backup any time."]]
-     .map(q=>`<details class="card"><summary>${q[0]}</summary><p class="mut">${q[1]}</p></details>`).join("")}
-  ${live()?`<div class="card"><h2>Welcome back</h2><p class="mut">You are signed in as ${esc(session.user&&session.user.email||"")}.</p>
-  <button class="btn" onclick="show('dashboardView')">Open Dashboard</button></div>`:authCard()}`;}
+<div class="grid" id="featuresSection">${feat.map(f=>`<div class="card feat"><h3>${f[0]}</h3><p class="mut">${f[1]}</p></div>`).join("")}</div>
+<div class="card" id="themesSection"><h2>Appearance — Themes</h2><p class="mut">A preview of the included themes. You can change your theme any time after signing in.</p>
+<div class="grid">${THEMES.map(t=>`<div class="theme"><div class="prev" style="background:linear-gradient(135deg,${t.dark},${t.color} 60%,#12b5d6)">${esc(t.name)}</div>
+<div style="padding:12px"><b>${esc(t.name)}</b><p class="mut">${esc(t.desc)}</p></div></div>`).join("")}</div></div>
+<div class="grid" id="pricingSection">
+<div class="card price"><h2>Free</h2><h3>$0</h3><p class="mut">1 website · All core themes<br>Pages, posts &amp; comments<br>Wazora Sites address</p>
+<button class="btn" onclick="document.getElementById('authCard')?.scrollIntoView({behavior:'smooth'})">Start Free</button></div>
+<div class="card price pro"><h2>Pro <span class="badge">Coming soon</span></h2><h3>—</h3>
+<p class="mut">Custom domain · More websites<br>Premium themes &amp; plugins<br>Priority support</p>
+<button class="btn ghost" disabled>Coming Soon</button></div></div>
+<h2 id="faqSection" style="margin:18px 4px 10px">Frequently asked questions</h2>
+${[["Do I need coding skills?","No. Everything is done with simple forms and buttons."],
+["Is it really free to start?","Yes. The Free plan lets you build and publish a website at no cost."],
+["Can I use my own domain?","Custom domains are planned for the Pro plan, coming soon."],
+["Can I back up my site?","Yes. Use Tools → Export to download a full JSON backup any time."]]
+.map(q=>`<details class="card"><summary>${q[0]}</summary><p class="mut">${q[1]}</p></details>`).join("")}
+${live()?`<div class="card"><h2>Welcome back</h2><p class="mut">You are signed in as ${esc(session.user&&session.user.email||"")}.</p>
+<button class="btn" onclick="show('dashboardView')">Open Dashboard</button></div>`:authCard()}`;}
 function renderDash(){const s=site();
-  if(!s){document.getElementById("dashboardView").innerHTML=
-    `<div class="card"><h2>Dashboard</h2><p class="mut">You have no site yet. Create your first site to get started.</p>
-     <button class="btn" onclick="startWizard()">Create Site</button></div>`;return}
-  const mine=a=>a.filter(x=>String(x.site)===String(s.id));
-  const pending=mine(db.comments).filter(c=>!c.approved).length;
-  const activity=[...mine(db.posts).map(p=>({t:"Post",title:p.title,when:p.date||""})),
-    ...mine(db.comments).map(c=>({t:"Comment",title:c.name+": "+c.text,when:""})),
-    ...mine(db.pages).map(p=>({t:"Page",title:p.title,when:""}))].slice(0,6);
-  document.getElementById("dashboardView").innerHTML=`
+if(!s){document.getElementById("dashboardView").innerHTML=
+`<div class="card"><h2>Dashboard</h2><p class="mut">You have no site yet. Create your first site to get started.</p>
+<button class="btn" onclick="startWizard()">Create Site</button></div>`;return}
+const mine=a=>a.filter(x=>String(x.site)===String(s.id));
+const pending=mine(db.comments).filter(c=>!c.approved).length;
+const activity=[...mine(db.posts).map(p=>({t:"Post",title:p.title,when:p.date||""})),
+...mine(db.comments).map(c=>({t:"Comment",title:c.name+": "+c.text,when:""})),
+...mine(db.pages).map(p=>({t:"Page",title:p.title,when:""}))].slice(0,6);
+document.getElementById("dashboardView").innerHTML=`
 <div class="card"><h2>Dashboard</h2><p>Site: <b>${esc(s.name)}</b>
 <span class="badge ${s.published?"ok":""}">${s.published?"Published":"Draft"}</span>
 <span class="badge">${live()?"Live account":"Demo"}</span></p>
@@ -481,7 +472,6 @@ function renderSites(){document.getElementById("sitesView").innerHTML=`
 <p class="row"><button class="btn small" onclick="openSite('${s.id}')">Open</button>
 ${live()?`<button class="btn ghost small" onclick="deleteSite('${s.id}')">Delete</button>`:""}</p></div>`).join("")||'<div class="card mut">No sites yet.</div>'}</div>`}
 async function createSite(){startWizard()}
-/* ===== Onboarding wizard (v6) ===== */
 const WIZ_TYPES=[["Business","A website for your company or services, with pages customers can trust."],
 ["Blog","Share stories and updates with posts, categories and comments."],
 ["Shop","Show your products with photos and prices in a tidy storefront."],
@@ -489,123 +479,123 @@ const WIZ_TYPES=[["Business","A website for your company or services, with pages
 let wiz=null;
 function startWizard(){wiz={step:1,type:"Business",name:"",slug:"",slugTouched:false,theme:"wazora-blue",avail:null,checking:false,progress:0,error:"",creating:false};show("wizardView")}
 function wizHead(){const labels=["Site type","Name & address","Theme","Creating"];
-  return `<div class="wizsteps">${labels.map((l,i)=>`<span class="${wiz.step===i+1?"on":wiz.step>i+1?"done":""}">${i+1}. ${l}</span>`).join("")}</div>`}
+return `<div class="wizsteps">${labels.map((l,i)=>`<span class="${wiz.step===i+1?"on":wiz.step>i+1?"done":""}">${i+1}. ${l}</span>`).join("")}</div>`}
 function renderWizard(){if(!wiz)wiz={step:1,type:"Business",name:"",slug:"",slugTouched:false,theme:"wazora-blue",avail:null,checking:false,progress:0,error:"",creating:false};
-  const el=document.getElementById("wizardView");let body="";
-  if(wiz.step===1){body=`<h2>What kind of website are you building?</h2>
-  <p class="mut">Pick the closest match — you can change everything later.</p>
-  <div class="grid">${WIZ_TYPES.map(t=>`<button class="choice ${wiz.type===t[0]?"on":""}" onclick="wiz.type='${t[0]}';renderWizard()"><h3>${t[0]}</h3><span class="mut">${t[1]}</span></button>`).join("")}</div>
-  <p class="row" style="margin-top:16px"><button class="btn" onclick="wiz.step=2;renderWizard()">Continue</button></p>`}
-  else if(wiz.step===2){body=`<h2>Name your ${esc(wiz.type.toLowerCase())} site</h2>
-  <label>Site name</label><input id="wizName" placeholder="e.g. Ali Shop" value="${esc(wiz.name)}" oninput="wizNameInput(this.value)">
-  <label>Site address (domain name)</label><input id="wizSlug" placeholder="ali-shop" value="${esc(wiz.slug)}" oninput="wizSlugInput(this.value)">
-  <div class="addr">Your address will be:<br><b id="wizAddr">wazora-sites.vercel.app/?site=${esc(wiz.slug||"your-site")}</b>
-  <div id="wizAvail" style="margin-top:6px">${wizAvailHtml()}</div></div>
-  <p class="row" style="margin-top:16px"><button class="btn ghost" onclick="wiz.step=1;renderWizard()">Back</button>
-  <button class="btn" onclick="wizToTheme()">Continue</button></p>`}
-  else if(wiz.step===3){body=`<h2>Choose a theme</h2><p class="mut">This sets the colours and style of <b>${esc(wiz.name)}</b>. You can switch any time in Appearance.</p>
-  <div class="grid">${THEMES.map(t=>`<div class="theme ${wiz.theme===t.id?"on":""}" onclick="wiz.theme='${t.id}';renderWizard()"><div class="prev" style="background:linear-gradient(135deg,${t.dark},${t.color} 60%,#12b5d6)">${esc(t.name)}</div>
-  <div style="padding:12px"><b>${esc(t.name)}</b>${wiz.theme===t.id?' <span class="badge ok">Selected</span>':""}<p class="mut">${esc(t.desc)}</p></div></div>`).join("")}</div>
-  <p class="row" style="margin-top:16px"><button class="btn ghost" onclick="wiz.step=2;renderWizard()">Back</button>
-  <button class="btn" onclick="wizCreate()">Create My Site</button></p>`}
-  else{const steps=["Creating your site","Adding your home page","Setting up the menu","Applying your theme","Finishing touches"];
-  body=`<h2>${wiz.error?"Something went wrong":"Creating your site…"}</h2>
-  ${wiz.error?`<div class="err">${esc(wiz.error)}</div><p class="row"><button class="btn" onclick="wiz.step=2;wiz.error='';renderWizard()">Try a different address</button></p>`
-  :`<p class="mut">Hang on a moment while we set up <b>${esc(wiz.name)}</b>.</p>
-  <div class="progress"><i style="width:${Math.min(100,wiz.progress*20)}%"></i></div>
-  ${steps.map((t,i)=>`<p class="tick ${wiz.progress>i?"done":""}">${wiz.progress>i?"✓":"○"} ${t}</p>`).join("")}`}`}
-  el.innerHTML=`<div class="card"><p><button class="btn ghost small" onclick="show(live()&&db.sites.length?'dashboardView':'homeView')">← Back</button></p><h2 style="margin-bottom:0">Create your website</h2>${wizHead()}${body}
-  ${live()?"":'<p class="mut" style="margin-top:14px">Demo mode: this site is created in this browser only. Sign in to save it to your account.</p>'}</div>`}
+const el=document.getElementById("wizardView");let body="";
+if(wiz.step===1){body=`<h2>What kind of website are you building?</h2>
+<p class="mut">Pick the closest match — you can change everything later.</p>
+<div class="grid">${WIZ_TYPES.map(t=>`<button class="choice ${wiz.type===t[0]?"on":""}" onclick="wiz.type='${t[0]}';renderWizard()"><h3>${t[0]}</h3><span class="mut">${t[1]}</span></button>`).join("")}</div>
+<p class="row" style="margin-top:16px"><button class="btn" onclick="wiz.step=2;renderWizard()">Continue</button></p>`}
+else if(wiz.step===2){body=`<h2>Name your ${esc(wiz.type.toLowerCase())} site</h2>
+<label>Site name</label><input id="wizName" placeholder="e.g. Ali Shop" value="${esc(wiz.name)}" oninput="wizNameInput(this.value)">
+<label>Site address (domain name)</label><input id="wizSlug" placeholder="ali-shop" value="${esc(wiz.slug)}" oninput="wizSlugInput(this.value)">
+<div class="addr">Your address will be:<br><b id="wizAddr">wazora-sites.vercel.app/?site=${esc(wiz.slug||"your-site")}</b>
+<div id="wizAvail" style="margin-top:6px">${wizAvailHtml()}</div></div>
+<p class="row" style="margin-top:16px"><button class="btn ghost" onclick="wiz.step=1;renderWizard()">Back</button>
+<button class="btn" onclick="wizToTheme()">Continue</button></p>`}
+else if(wiz.step===3){body=`<h2>Choose a theme</h2><p class="mut">This sets the colours and style of <b>${esc(wiz.name)}</b>. You can switch any time in Appearance.</p>
+<div class="grid">${THEMES.map(t=>`<div class="theme ${wiz.theme===t.id?"on":""}" onclick="wiz.theme='${t.id}';renderWizard()"><div class="prev" style="background:linear-gradient(135deg,${t.dark},${t.color} 60%,#12b5d6)">${esc(t.name)}</div>
+<div style="padding:12px"><b>${esc(t.name)}</b>${wiz.theme===t.id?' <span class="badge ok">Selected</span>':""}<p class="mut">${esc(t.desc)}</p></div></div>`).join("")}</div>
+<p class="row" style="margin-top:16px"><button class="btn ghost" onclick="wiz.step=2;renderWizard()">Back</button>
+<button class="btn" onclick="wizCreate()">Create My Site</button></p>`}
+else{const steps=["Creating your site","Adding your home page","Setting up the menu","Applying your theme","Finishing touches"];
+body=`<h2>${wiz.error?"Something went wrong":"Creating your site…"}</h2>
+${wiz.error?`<div class="err">${esc(wiz.error)}</div><p class="row"><button class="btn" onclick="wiz.step=2;wiz.error='';renderWizard()">Try a different address</button></p>`
+:`<p class="mut">Hang on a moment while we set up <b>${esc(wiz.name)}</b>.</p>
+<div class="progress"><i style="width:${Math.min(100,wiz.progress*20)}%"></i></div>
+${steps.map((t,i)=>`<p class="tick ${wiz.progress>i?"done":""}">${wiz.progress>i?"✓":"○"} ${t}</p>`).join("")}`}`}
+el.innerHTML=`<div class="card"><p><button class="btn ghost small" onclick="show(live()&&db.sites.length?'dashboardView':'homeView')">← Back</button></p><h2 style="margin-bottom:0">Create your website</h2>${wizHead()}${body}
+${live()?"":'<p class="mut" style="margin-top:14px">Demo mode: this site is created in this browser only. Sign in to save it to your account.</p>'}</div>`}
 function wizAvailHtml(){if(wiz.checking)return '<span class="mut">Checking availability…</span>';
-  if(wiz.avail===true)return '<span class="oktext">✓ This address is available</span>';
-  if(wiz.avail===false)return '<span class="badtext">✗ This address is already taken — please try another</span>';
-  return '<span class="mut">Type an address to check if it is free.</span>'}
+if(wiz.avail===true)return '<span class="oktext">✓ This address is available</span>';
+if(wiz.avail===false)return '<span class="badtext">✗ This address is already taken — please try another</span>';
+return '<span class="mut">Type an address to check if it is free.</span>'}
 let wizCheckTimer=null;
 function wizNameInput(v){wiz.name=v;if(!wiz.slugTouched){wiz.slug=slugify(v)==="site"&&!v.trim()?"":slugify(v);
-  const si=document.getElementById("wizSlug");if(si)si.value=wiz.slug}wizSlugChanged()}
+const si=document.getElementById("wizSlug");if(si)si.value=wiz.slug}wizSlugChanged()}
 function wizSlugInput(v){wiz.slugTouched=true;wiz.slug=slugify(v)==="site"&&!v.trim()?"":slugify(v);wizSlugChanged()}
 function wizSlugChanged(){wiz.avail=null;
-  const a=document.getElementById("wizAddr");if(a)a.textContent="wazora-sites.vercel.app/?site="+(wiz.slug||"your-site");
-  const av=document.getElementById("wizAvail");if(av)av.innerHTML=wizAvailHtml();
-  clearTimeout(wizCheckTimer);if(wiz.slug)wizCheckTimer=setTimeout(()=>wizCheckSlug(),500)}
+const a=document.getElementById("wizAddr");if(a)a.textContent="wazora-sites.vercel.app/?site="+(wiz.slug||"your-site");
+const av=document.getElementById("wizAvail");if(av)av.innerHTML=wizAvailHtml();
+clearTimeout(wizCheckTimer);if(wiz.slug)wizCheckTimer=setTimeout(()=>wizCheckSlug(),500)}
 async function wizCheckSlug(){const slug=wiz.slug;if(!slug)return;wiz.checking=true;
-  const av=document.getElementById("wizAvail");if(av)av.innerHTML=wizAvailHtml();
-  try{if(live()){const rows=await rest("sites","select=id&slug=eq."+enc(slug)+"&limit=1");wiz.avail=rows.length===0}
-    else wiz.avail=!db.sites.some(x=>x.slug===slug)}
-  catch(e){wiz.avail=null}
-  wiz.checking=false;if(wiz.slug===slug){const a2=document.getElementById("wizAvail");if(a2)a2.innerHTML=wizAvailHtml()}
-  return wiz.avail}
+const av=document.getElementById("wizAvail");if(av)av.innerHTML=wizAvailHtml();
+try{if(live()){const rows=await rest("sites","select=id&slug=eq."+enc(slug)+"&limit=1");wiz.avail=rows.length===0}
+else wiz.avail=!db.sites.some(x=>x.slug===slug)}
+catch(e){wiz.avail=null}
+wiz.checking=false;if(wiz.slug===slug){const a2=document.getElementById("wizAvail");if(a2)a2.innerHTML=wizAvailHtml()}
+return wiz.avail}
 async function wizToTheme(){wiz.name=val("wizName")||wiz.name;
-  if(!wiz.name.trim())return alert("Please enter a site name");
-  if(!wiz.slug)wiz.slug=slugify(wiz.name);
-  const ok=await wizCheckSlug();
-  if(ok===false)return alert("That address is already taken — please try another.");
-  wiz.step=3;renderWizard()}
+if(!wiz.name.trim())return alert("Please enter a site name");
+if(!wiz.slug)wiz.slug=slugify(wiz.name);
+const ok=await wizCheckSlug();
+if(ok===false)return alert("That address is already taken — please try another.");
+wiz.step=3;renderWizard()}
 const WIZ_HOME={Business:n=>`Welcome to ${n}\n\nWe are glad you are here. Explore our services and get in touch — we would love to hear from you.`,
 Blog:n=>`Welcome to ${n}\n\nFresh stories and updates are on the way. Check back soon for the first post.`,
 Shop:n=>`Welcome to ${n}\n\nBrowse our latest products and offers. New items are added regularly, so visit often.`,
 Portfolio:n=>`Welcome to ${n}\n\nTake a look at selected work and projects, and get in touch to start something together.`};
 async function createSiteCore(name,slug,themeId,type){
-  const homeBody=(WIZ_HOME[type]||WIZ_HOME.Business)(name);
-  if(!live()){const id="demo-"+Date.now();
-    db.sites.push({id,name,slug,theme:themeId,published:false,tagline:"Welcome to "+name});
-    db.pages.push({id:id+"-p",site:id,title:"Home",body:homeBody,published:true});
-    db.menus.push({id:id+"-m",site:id,label:"Home",target:"home"});
-    db.activeSite=id;saveDemo();return;}
-  const rows=await rest("sites","",{method:"POST",headers:{"Prefer":"return=representation"},
-    body:{owner_id:session.user.id,name,slug,theme_id:themeId,tagline:"Welcome to "+name}});
-  const s=mapSite(rows[0]);db.sites.push(s);db.activeSite=s.id;
-  await rest("pages","",{method:"POST",headers:{"Prefer":"return=minimal"},
-    body:{site_id:s.id,title:"Home",slug:"home",body:homeBody,published:true}});
-  await rest("menus","",{method:"POST",headers:{"Prefer":"return=minimal"},
-    body:{site_id:s.id,label:"Home",target_slug:"home",sort_order:0}});
-  await rest("site_settings","",{method:"POST",headers:{"Prefer":"return=minimal"},body:{site_id:s.id}});
-  await loadSiteData(s.id);}
+const homeBody=(WIZ_HOME[type]||WIZ_HOME.Business)(name);
+if(!live()){const id="demo-"+Date.now();
+db.sites.push({id,name,slug,theme:themeId,published:false,tagline:"Welcome to "+name});
+db.pages.push({id:id+"-p",site:id,title:"Home",body:homeBody,published:true});
+db.menus.push({id:id+"-m",site:id,label:"Home",target:"home"});
+db.activeSite=id;saveDemo();return;}
+const rows=await rest("sites","",{method:"POST",headers:{"Prefer":"return=representation"},
+body:{owner_id:session.user.id,name,slug,theme_id:themeId,tagline:"Welcome to "+name}});
+const s=mapSite(rows[0]);db.sites.push(s);db.activeSite=s.id;
+await rest("pages","",{method:"POST",headers:{"Prefer":"return=minimal"},
+body:{site_id:s.id,title:"Home",slug:"home",body:homeBody,published:true}});
+await rest("menus","",{method:"POST",headers:{"Prefer":"return=minimal"},
+body:{site_id:s.id,label:"Home",target_slug:"home",sort_order:0}});
+await rest("site_settings","",{method:"POST",headers:{"Prefer":"return=minimal"},body:{site_id:s.id}});
+await loadSiteData(s.id);}
 async function wizCreate(){if(wiz.creating)return;wiz.creating=true;wiz.step=4;wiz.progress=0;wiz.error="";renderWizard();
-  const tick=setInterval(()=>{if(wiz.progress<4){wiz.progress++;if(currentView==="wizardView")renderWizard()}},550);
-  try{await createSiteCore(wiz.name.trim(),wiz.slug,wiz.theme,wiz.type);
-    wiz.progress=5;renderWizard();
-    await new Promise(r=>setTimeout(r,700));
-    clearInterval(tick);wiz.creating=false;show("dashboardView");}
-  catch(e){clearInterval(tick);wiz.creating=false;
-    wiz.error="Could not create the site: "+e.message+
-      (/duplicate|unique/i.test(e.message)?" That address is already taken — please try another.":"");
-    renderWizard()}}
+const tick=setInterval(()=>{if(wiz.progress<4){wiz.progress++;if(currentView==="wizardView")renderWizard()}},550);
+try{await createSiteCore(wiz.name.trim(),wiz.slug,wiz.theme,wiz.type);
+wiz.progress=5;renderWizard();
+await new Promise(r=>setTimeout(r,700));
+clearInterval(tick);wiz.creating=false;show("dashboardView");}
+catch(e){clearInterval(tick);wiz.creating=false;
+wiz.error="Could not create the site: "+e.message+
+(/duplicate|unique/i.test(e.message)?" That address is already taken — please try another.":"");
+renderWizard()}}
 async function deleteSite(id){
-  if(!confirm("Delete this site and all of its data?"))return;
-  try{await rest("sites","id=eq."+enc(id),{method:"DELETE"});
-    db.sites=db.sites.filter(s=>String(s.id)!==String(id));
-    db.activeSite=db.sites.length?db.sites[0].id:null;
-    if(db.activeSite)await loadSiteData(db.activeSite);
-    show("sitesView");
-  }catch(e){alert("Delete failed: "+e.message)}}
+if(!confirm("Delete this site and all of its data?"))return;
+try{await rest("sites","id=eq."+enc(id),{method:"DELETE"});
+db.sites=db.sites.filter(s=>String(s.id)!==String(id));
+db.activeSite=db.sites.length?db.sites[0].id:null;
+if(db.activeSite)await loadSiteData(db.activeSite);
+show("sitesView");
+}catch(e){alert("Delete failed: "+e.message)}}
 let editorKind="posts";
 function renderEditor(){renderEditorKind(editorKind)}
 const editorSel={posts:null,pages:null};
 function selectItem(kind,id){editorSel[kind]=String(id);renderEditor();
-  const el=document.getElementById("editor-"+kind+"-"+id);
-  if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+const el=document.getElementById("editor-"+kind+"-"+id);
+if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
 function renderEditorKind(kind){editorKind=kind;const s=site();
-  const viewId=kind==="posts"?"postsView":"pagesView";
-  if(!s){document.getElementById(viewId).innerHTML=
-   '<div class="card mut">Create a site first.</div>';return}
+const viewId=kind==="posts"?"postsView":"pagesView";
+if(!s){document.getElementById(viewId).innerHTML=
+'<div class="card mut">Create a site first.</div>';return}
 const q=(window._searchQ||"").toLowerCase();
 const match=x=>!q||(x.title+" "+x.body).toLowerCase().includes(q);
 const trash=trashIds();
 const all=db[kind].filter(p=>String(p.site)===String(s.id)&&!trash.includes(String(p.id)));
 const visible=all.filter(match);
 if(!visible.some(x=>String(x.id)===String(editorSel[kind])))
-  editorSel[kind]=visible.length?String(visible[0].id):null;
+editorSel[kind]=visible.length?String(visible[0].id):null;
 const label=kind==="posts"?"Posts":"Pages";
 const singular=kind==="posts"?"Post":"Page";
 const listHtml=visible.map(x=>{const sm=splitMeta(x.body);const on=String(x.id)===String(editorSel[kind]);
-  return `<div class="itemrow ${on?"on":""}"><div class="grow"><b id="list-title-${kind}-${x.id}">${esc(x.title)}</b>
-  <span id="list-status-${kind}-${x.id}">${kind==="posts"?postBadge(x,sm.meta):(x.published===false?'<span class="badge">Draft</span>':'<span class="badge ok">Published</span>')}</span></div>
-  <button class="btn ${on?"":"ghost"} small" onclick="selectItem('${kind}','${x.id}')">${on?"Editing":"Open"}</button>
-  <button class="btn ghost small" onclick="trashItem('${x.id}')">Delete</button></div>`}).join("");
+return `<div class="itemrow ${on?"on":""}"><div class="grow"><b id="list-title-${kind}-${x.id}">${esc(x.title)}</b>
+<span id="list-status-${kind}-${x.id}">${kind==="posts"?postBadge(x,sm.meta):(x.published===false?'<span class="badge">Draft</span>':'<span class="badge ok">Published</span>')}</span></div>
+<button class="btn ${on?"":"ghost"} small" onclick="selectItem('${kind}','${x.id}')">${on?"Editing":"Open"}</button>
+<button class="btn ghost small" onclick="trashItem('${x.id}')">Delete</button></div>`}).join("");
 const item=x=>{const sm=splitMeta(x.body);
-  const bodyText=sm.body.trim()==="Write here..."?"":sm.body;
-  return `<div class="card" id="editor-${kind}-${x.id}"><h3 style="margin-top:0">Edit ${singular}</h3>
+const bodyText=sm.body.trim()==="Write here..."?"":sm.body;
+return `<div class="card" id="editor-${kind}-${x.id}"><h3 style="margin-top:0">Edit ${singular}</h3>
 <label>Title</label><input id="${kind}-t-${x.id}" value="${esc(x.title)}" placeholder="${singular} title">
 <p id="status-${kind}-${x.id}">${kind==="posts"?postBadge(x,sm.meta):(x.published===false?'<span class="badge">Draft</span>':'<span class="badge ok">Published</span>')}</p><label>Content</label>
 <div class="blockbar"><span class="mut">Add block:</span>${[["heading","Heading"],["paragraph","Paragraph"],["image","Image"],["button","Button"],["quote","Quote"],["divider","Divider"],["gallery","Gallery"]].map(b=>`<button class="btn ghost small" onclick="insertBlock('${kind}','${x.id}','${b[0]}')">${b[1]}</button>`).join("")}</div>
@@ -630,184 +620,182 @@ ${db[kind].filter(x=>String(x.site)===String(s.id)&&trash.includes(String(x.id))
 .map(x=>`<p>${esc(x.title)} <button class="btn ghost small" onclick="restoreItem('${x.id}')">Restore</button>
 <button class="btn ghost small" onclick="delItem('${kind}','${x.id}')">Delete Forever</button></p>`).join("")||'<p class="mut">Trash is empty.</p>'}</div>`}
 async function addItem(k){
-  const title="New "+(k==="pages"?"Page":"Post");
-  if(!live()){const nid="demo-"+Date.now();
-    db[k].push({id:nid,site:site().id,title,body:"",
-    published:k==="pages",date:new Date().toISOString().slice(0,10)});
-    editorSel[k]=nid;window._searchQ="";saveDemo();renderEditor();toast("Created ✓");return}
-  try{const rows=await rest(k,"",{method:"POST",headers:{"Prefer":"return=representation"},
-      body:{site_id:site().id,title,slug:slugify(title)+"-"+Date.now().toString(36),
-            body:"",published:k==="pages"}});
-    const r=rows[0];
-    db[k].push({id:r.id,site:r.site_id,title:r.title,slug:r.slug,body:r.body||"",
-      published:r.published,date:(r.created_at||"").slice(0,10)});
-    editorSel[k]=String(r.id);window._searchQ="";renderEditor();toast("Created ✓");
-  }catch(e){alert("Could not create: "+e.message)}}
+const title="New "+(k==="pages"?"Page":"Post");
+if(!live()){const nid="demo-"+Date.now();
+db[k].push({id:nid,site:site().id,title,body:"",
+published:k==="pages",date:new Date().toISOString().slice(0,10)});
+editorSel[k]=nid;window._searchQ="";saveDemo();renderEditor();toast("Created ✓");return}
+try{const rows=await rest(k,"",{method:"POST",headers:{"Prefer":"return=representation"},
+body:{site_id:site().id,title,slug:slugify(title)+"-"+Date.now().toString(36),
+body:"",published:k==="pages"}});
+const r=rows[0];
+db[k].push({id:r.id,site:r.site_id,title:r.title,slug:r.slug,body:r.body||"",
+published:r.published,date:(r.created_at||"").slice(0,10)});
+editorSel[k]=String(r.id);window._searchQ="";renderEditor();toast("Created ✓");
+}catch(e){alert("Could not create: "+e.message)}}
 async function saveItem(k,id){
-  const title=document.getElementById(k+"-t-"+id).value;
-  let body=document.getElementById(k+"-b-"+id).value;
-  if(k==="posts")body=joinMeta({category:val("posts-cat-"+id),tags:val("posts-tags-"+id),featured:val("posts-img-"+id),publishDate:val("posts-date-"+id)},body);
-  const x=db[k].find(i=>String(i.id)===String(id));
-  const published=k==="posts"?document.getElementById("posts-pub-"+id).checked:true;
-  const applySaved=()=>{x.title=title;x.body=body;x.published=published;
-    const meta=k==="posts"?splitMeta(body).meta:{};
-    const badge=k==="posts"?postBadge(x,meta)
-      :(published?'<span class="badge ok">Published</span>':'<span class="badge">Draft</span>');
-    ["status-","list-status-"].forEach(pre=>{const el=document.getElementById(pre+k+"-"+id);
-      if(el)el.innerHTML=badge});
-    const lt=document.getElementById("list-title-"+k+"-"+id);if(lt)lt.textContent=title;
-    toast("Saved ✓")};
-  if(!live()){applySaved();saveDemo();return}
-  try{await rest(k,"id=eq."+enc(id),{method:"PATCH",headers:{"Prefer":"return=minimal"},
-      body:{title,body,published,updated_at:new Date().toISOString()}});
-    applySaved();
-  }catch(e){alert("Save failed: "+e.message)}}
+const title=document.getElementById(k+"-t-"+id).value;
+let body=document.getElementById(k+"-b-"+id).value;
+if(k==="posts")body=joinMeta({category:val("posts-cat-"+id),tags:val("posts-tags-"+id),featured:val("posts-img-"+id),publishDate:val("posts-date-"+id)},body);
+const x=db[k].find(i=>String(i.id)===String(id));
+const published=k==="posts"?document.getElementById("posts-pub-"+id).checked:true;
+const applySaved=()=>{x.title=title;x.body=body;x.published=published;
+const meta=k==="posts"?splitMeta(body).meta:{};
+const badge=k==="posts"?postBadge(x,meta)
+:(published?'<span class="badge ok">Published</span>':'<span class="badge">Draft</span>');
+["status-","list-status-"].forEach(pre=>{const el=document.getElementById(pre+k+"-"+id);
+if(el)el.innerHTML=badge});
+const lt=document.getElementById("list-title-"+k+"-"+id);if(lt)lt.textContent=title;
+toast("Saved ✓")};
+if(!live()){applySaved();saveDemo();return}
+try{await rest(k,"id=eq."+enc(id),{method:"PATCH",headers:{"Prefer":"return=minimal"},
+body:{title,body,published,updated_at:new Date().toISOString()}});
+applySaved();
+}catch(e){alert("Save failed: "+e.message)}}
 function trashItem(id){const t=trashIds();if(!t.includes(String(id)))t.push(String(id));setTrash(t);renderEditor();toast("Moved to Trash")}
 function restoreItem(id){setTrash(trashIds().filter(x=>x!==String(id)));renderEditor();toast("Restored ✓")}
 async function delItem(k,id){
-  if(!confirm("Delete this item?"))return;
-  if(live()){try{await rest(k,"id=eq."+enc(id),{method:"DELETE"})}
-    catch(e){return alert("Delete failed: "+e.message)}}
-  db[k]=db[k].filter(i=>String(i.id)!==String(id));
-  setTrash(trashIds().filter(x=>x!==String(id)));saveDemo();renderEditor();}
+if(!confirm("Delete this item?"))return;
+if(live()){try{await rest(k,"id=eq."+enc(id),{method:"DELETE"})}
+catch(e){return alert("Delete failed: "+e.message)}}
+db[k]=db[k].filter(i=>String(i.id)!==String(id));
+setTrash(trashIds().filter(x=>x!==String(id)));saveDemo();renderEditor();}
 const MEDIA_BUCKET="site-media",MEDIA_MAX=25*1024*1024,MEDIA_TARGET=300*1024,MEDIA_DIM=1280;
 function fmtBytes(n){if(n==null||isNaN(n))return "";if(n<1024)return n+" B";
-  if(n<1024*1024)return Math.round(n/1024)+" KB";return (n/1048576).toFixed(1)+" MB"}
+if(n<1024*1024)return Math.round(n/1024)+" KB";return (n/1048576).toFixed(1)+" MB"}
 function compressPlan(w,hgt){const s=Math.min(1,MEDIA_DIM/Math.max(w,hgt,1));
-  return {w:Math.max(1,Math.round(w*s)),h:Math.max(1,Math.round(hgt*s))}}
-/* Shrink photos in the browser BEFORE upload so server storage stays tiny.
-   Original file stays on the user's phone/computer; only a small copy is sent. */
+return {w:Math.max(1,Math.round(w*s)),h:Math.max(1,Math.round(hgt*s))}}
 async function compressImage(file){
-  if((file.type==="image/gif"||file.type==="image/svg+xml")&&file.size<=MEDIA_TARGET)
-    return {blob:file,name:file.name,type:file.type,origSize:file.size,newSize:file.size,compressed:false};
-  let bmp=null,url=null;
-  try{
-    if(window.createImageBitmap)bmp=await window.createImageBitmap(file);
-    else{url=URL.createObjectURL(file);
-      bmp=await new Promise((res,rej)=>{const i=new Image();
-        i.onload=()=>res(i);i.onerror=rej;i.src=url})}
-    let plan=compressPlan(bmp.width,bmp.height),q=0.75,blob=null;
-    for(let attempt=0;attempt<6;attempt++){
-      const c=document.createElement("canvas");c.width=plan.w;c.height=plan.h;
-      const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,plan.w,plan.h);
-      ctx.drawImage(bmp,0,0,plan.w,plan.h);
-      blob=await new Promise(res=>c.toBlob(res,"image/jpeg",q));
-      if(!blob)break;
-      if(blob.size<=MEDIA_TARGET)break;
-      if(q>0.5)q-=0.12;else plan={w:Math.max(320,Math.round(plan.w*0.8)),h:Math.max(240,Math.round(plan.h*0.8))};
-    }
-    if(bmp.close)bmp.close();if(url)URL.revokeObjectURL(url);
-    if(!blob||blob.size>=file.size&&file.size<=MEDIA_TARGET)
-      return {blob:file,name:file.name,type:file.type,origSize:file.size,newSize:file.size,compressed:false};
-    const name=file.name.replace(/\.[^.]+$/,"")+".jpg";
-    return {blob,name,type:"image/jpeg",origSize:file.size,newSize:blob.size,compressed:true};
-  }catch(e){if(url)URL.revokeObjectURL(url);
-    return {blob:file,name:file.name,type:file.type,origSize:file.size,newSize:file.size,compressed:false}}}
+if((file.type==="image/gif"||file.type==="image/svg+xml")&&file.size<=MEDIA_TARGET)
+return {blob:file,name:file.name,type:file.type,origSize:file.size,newSize:file.size,compressed:false};
+let bmp=null,url=null;
+try{
+if(window.createImageBitmap)bmp=await window.createImageBitmap(file);
+else{url=URL.createObjectURL(file);
+bmp=await new Promise((res,rej)=>{const i=new Image();
+i.onload=()=>res(i);i.onerror=rej;i.src=url})}
+let plan=compressPlan(bmp.width,bmp.height),q=0.75,blob=null;
+for(let attempt=0;attempt<6;attempt++){
+const c=document.createElement("canvas");c.width=plan.w;c.height=plan.h;
+const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,plan.w,plan.h);
+ctx.drawImage(bmp,0,0,plan.w,plan.h);
+blob=await new Promise(res=>c.toBlob(res,"image/jpeg",q));
+if(!blob)break;
+if(blob.size<=MEDIA_TARGET)break;
+if(q>0.5)q-=0.12;else plan={w:Math.max(320,Math.round(plan.w*0.8)),h:Math.max(240,Math.round(plan.h*0.8))};
+}
+if(bmp.close)bmp.close();if(url)URL.revokeObjectURL(url);
+if(!blob||blob.size>=file.size&&file.size<=MEDIA_TARGET)
+return {blob:file,name:file.name,type:file.type,origSize:file.size,newSize:file.size,compressed:false};
+const name=file.name.replace(/\.[^.]+$/,"")+".jpg";
+return {blob,name,type:"image/jpeg",origSize:file.size,newSize:blob.size,compressed:true};
+}catch(e){if(url)URL.revokeObjectURL(url);
+return {blob:file,name:file.name,type:file.type,origSize:file.size,newSize:file.size,compressed:false}}}
 function mediaPublicUrl(path){return SB_URL+"/storage/v1/object/public/"+MEDIA_BUCKET+"/"+String(path||"").split("/").map(enc).join("/")}
 function mediaFileError(f){
-  if(!f)return "No file selected";
-  if(!/^image\//.test(f.type||""))return "\u201C"+f.name+"\u201D is not an image file";
-  if(f.size>MEDIA_MAX)return "\u201C"+f.name+"\u201D is larger than 25 MB";
-  return ""}
+if(!f)return "No file selected";
+if(!/^image\//.test(f.type||""))return "\u201C"+f.name+"\u201D is not an image file";
+if(f.size>MEDIA_MAX)return "\u201C"+f.name+"\u201D is larger than 25 MB";
+return ""}
 function mediaStatus(msg,pct){const el=document.getElementById("mediaStatus");
-  if(el)el.innerHTML=esc(msg)+(pct==null?"":` <progress value="${pct}" max="100" style="width:160px;vertical-align:middle"></progress> ${pct}%`)}
+if(el)el.innerHTML=esc(msg)+(pct==null?"":` <progress value="${pct}" max="100" style="width:160px;vertical-align:middle"></progress> ${pct}%`)}
 async function storageUpload(file,path,retry){
-  const r=await fetch(SB_URL+"/storage/v1/object/"+MEDIA_BUCKET+"/"+path.split("/").map(enc).join("/"),
-    {method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+session.access_token,
-      "Content-Type":file.type||"application/octet-stream","x-upsert":"false"},body:file});
-  if(r.status===401&&!retry&&session.refresh_token&&await refreshSession())
-    return storageUpload(file,path,true);
-  if(!r.ok){let msg="HTTP "+r.status;
-    try{const d=await r.json();msg=d.message||d.error||msg}catch(e){}
-    throw new Error(msg)}
-  return r}
+const r=await fetch(SB_URL+"/storage/v1/object/"+MEDIA_BUCKET+"/"+path.split("/").map(enc).join("/"),
+{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+session.access_token,
+"Content-Type":file.type||"application/octet-stream","x-upsert":"false"},body:file});
+if(r.status===401&&!retry&&session.refresh_token&&await refreshSession())
+return storageUpload(file,path,true);
+if(!r.ok){let msg="HTTP "+r.status;
+try{const d=await r.json();msg=d.message||d.error||msg}catch(e){}
+throw new Error(msg)}
+return r}
 function renderMedia(){const s=site();
 document.getElementById("mediaView").innerHTML=`
 <div class="card"><h2>Media Library</h2><p class="mut">${live()
-  ?"Photos are automatically compressed in your browser (max 1280px, about 300 KB) before upload, so server space stays small. Your original photo stays on your phone/computer. Compressed copies can be used in posts, pages, featured images and the Gallery plugin."
-  :"Demo mode: photos are compressed and kept in this browser only (local copy) and are not uploaded. Sign in to save photos to cloud storage."}</p>
+?"Photos are automatically compressed in your browser (max 1280px, about 300 KB) before upload, so server space stays small. Your original photo stays on your phone/computer. Compressed copies can be used in posts, pages, featured images and the Gallery plugin."
+:"Demo mode: photos are compressed and kept in this browser only (local copy) and are not uploaded. Sign in to save photos to cloud storage."}</p>
 <input type="file" accept="image/*" multiple onchange="uploadMedia(this)">
 <p id="mediaStatus" class="mut" role="status"></p>
 <label>Or add image by URL (shown in Gallery plugin)</label><div class="row"><input id="mediaUrl" placeholder="https://..." style="flex:1"><button class="btn" onclick="addMediaUrl()">Add Image</button></div></div>
 <div class="grid">${db.media.map(m=>`<div class="card"><img class="thumb" src="${esc(m.url)}" alt=""><p>${esc(m.name)}</p>
 ${m.sizeInfo?`<p class="mut">${esc(m.sizeInfo)}</p>`:""}<button class="btn ghost small" onclick="copyMediaUrl('${m.id}')">Insert into post/page — Copy URL</button></div>`).join("")||'<div class="card mut">No photos yet.</div>'}</div>`}
 async function copyMediaUrl(id){const m=db.media.find(x=>String(x.id)===String(id));if(!m)return;
-  try{await navigator.clipboard.writeText(m.url);toast("Image URL copied ✓ Paste it into a post or page.")}
-  catch(e){prompt("Copy this image URL:",m.url)}}
+try{await navigator.clipboard.writeText(m.url);toast("Image URL copied ✓ Paste it into a post or page.")}
+catch(e){prompt("Copy this image URL:",m.url)}}
 async function uploadMedia(inp){
-  const files=[...(inp.files||[])];inp.value="";if(!files.length)return;
-  if(!live()){ /* demo: browser preview only */
-    for(const f of files){const err=mediaFileError(f);
-      if(err){toast("Upload failed: "+err);mediaStatus(err);continue}
-      mediaStatus("Compressing "+f.name+" in your browser…");
-      const c=await compressImage(f);
-      const url=await new Promise(res=>{const r=new FileReader();
-        r.onload=()=>res(r.result);r.onerror=()=>res(null);r.readAsDataURL(c.blob)});
-      if(url)db.media.unshift({id:"demo-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),name:c.name,url,
-        sizeInfo:"Local copy only · "+fmtBytes(c.origSize)+" → "+fmtBytes(c.newSize)});}
-    saveDemo();renderMedia();
-    mediaStatus("Demo: compressed local copy in this browser only — sign in to upload to cloud storage. Original stays on your device.");
-    toast("Demo preview added (not uploaded)");return}
-  const s=site();if(!s){toast("Upload failed: create a site first");return}
-  let done=0;
-  for(const f of files){
-    const err=mediaFileError(f);
-    if(err){toast("Upload failed: "+err);mediaStatus(err);continue}
-    mediaStatus("Compressing "+f.name+" in your browser ("+fmtBytes(f.size)+")…",
-      Math.round(done/files.length*100));
-    const c=await compressImage(f);
-    const safe=c.name.replace(/[^A-Za-z0-9._-]+/g,"-");
-    const path=session.user.id+"/"+Date.now()+"-"+safe;
-    mediaStatus("Uploading "+c.name+" ("+fmtBytes(c.origSize)+" → "+fmtBytes(c.newSize)+", "+(done+1)+" of "+files.length+")…",
-      Math.round(done/files.length*100));
-    try{
-      await storageUpload(c.blob,path);
-      const url=mediaPublicUrl(path);
-      const rows=await rest("media","",{method:"POST",headers:{"Prefer":"return=representation"},
-        body:{site_id:s.id,owner_id:session.user.id,file_name:c.name,storage_path:path,
-              mime_type:c.type,size_bytes:c.newSize}});
-      db.media.unshift({id:rows&&rows[0]?rows[0].id:Date.now(),site:s.id,name:c.name,url,path,
-        sizeInfo:"Original "+fmtBytes(c.origSize)+" on your device · uploaded "+fmtBytes(c.newSize)});
-      done++;
-      mediaStatus("Uploaded "+c.name+" ✓ "+fmtBytes(c.origSize)+" → "+fmtBytes(c.newSize),Math.round(done/files.length*100));
-    }catch(e){toast("Upload failed: "+e.message);
-      mediaStatus("Upload failed for "+f.name+": "+e.message)}}
-  renderMedia();
-  if(done){mediaStatus(done+" photo"+(done>1?"s":"")+" uploaded ✓",100);
-    toast("Uploaded ✓");syncPluginPage()}}
+const files=[...(inp.files||[])];inp.value="";if(!files.length)return;
+if(!live()){ 
+for(const f of files){const err=mediaFileError(f);
+if(err){toast("Upload failed: "+err);mediaStatus(err);continue}
+mediaStatus("Compressing "+f.name+" in your browser…");
+const c=await compressImage(f);
+const url=await new Promise(res=>{const r=new FileReader();
+r.onload=()=>res(r.result);r.onerror=()=>res(null);r.readAsDataURL(c.blob)});
+if(url)db.media.unshift({id:"demo-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),name:c.name,url,
+sizeInfo:"Local copy only · "+fmtBytes(c.origSize)+" → "+fmtBytes(c.newSize)});}
+saveDemo();renderMedia();
+mediaStatus("Demo: compressed local copy in this browser only — sign in to upload to cloud storage. Original stays on your device.");
+toast("Demo preview added (not uploaded)");return}
+const s=site();if(!s){toast("Upload failed: create a site first");return}
+let done=0;
+for(const f of files){
+const err=mediaFileError(f);
+if(err){toast("Upload failed: "+err);mediaStatus(err);continue}
+mediaStatus("Compressing "+f.name+" in your browser ("+fmtBytes(f.size)+")…",
+Math.round(done/files.length*100));
+const c=await compressImage(f);
+const safe=c.name.replace(/[^A-Za-z0-9._-]+/g,"-");
+const path=session.user.id+"/"+Date.now()+"-"+safe;
+mediaStatus("Uploading "+c.name+" ("+fmtBytes(c.origSize)+" → "+fmtBytes(c.newSize)+", "+(done+1)+" of "+files.length+")…",
+Math.round(done/files.length*100));
+try{
+await storageUpload(c.blob,path);
+const url=mediaPublicUrl(path);
+const rows=await rest("media","",{method:"POST",headers:{"Prefer":"return=representation"},
+body:{site_id:s.id,owner_id:session.user.id,file_name:c.name,storage_path:path,
+mime_type:c.type,size_bytes:c.newSize}});
+db.media.unshift({id:rows&&rows[0]?rows[0].id:Date.now(),site:s.id,name:c.name,url,path,
+sizeInfo:"Original "+fmtBytes(c.origSize)+" on your device · uploaded "+fmtBytes(c.newSize)});
+done++;
+mediaStatus("Uploaded "+c.name+" ✓ "+fmtBytes(c.origSize)+" → "+fmtBytes(c.newSize),Math.round(done/files.length*100));
+}catch(e){toast("Upload failed: "+e.message);
+mediaStatus("Upload failed for "+f.name+": "+e.message)}}
+renderMedia();
+if(done){mediaStatus(done+" photo"+(done>1?"s":"")+" uploaded ✓",100);
+toast("Uploaded ✓");syncPluginPage()}}
 async function addMediaUrl(){const u=safeUrl(val("mediaUrl"));
-  if(!u)return alert("Please enter a valid image URL");
-  const name=u.split("/").pop()||"image";
-  if(live()&&site()){
-    try{const rows=await rest("media","",{method:"POST",headers:{"Prefer":"return=representation"},
-        body:{site_id:site().id,owner_id:session.user.id,file_name:name,storage_path:u}});
-      db.media.unshift({id:rows&&rows[0]?rows[0].id:Date.now(),site:site().id,name,url:u,path:u});
-    }catch(e){return toast("Could not save image: "+e.message)}}
-  else db.media.unshift({id:Date.now(),name,url:u});
-  saveDemo();syncPluginPage();renderMedia();toast("Saved ✓")}
+if(!u)return alert("Please enter a valid image URL");
+const name=u.split("/").pop()||"image";
+if(live()&&site()){
+try{const rows=await rest("media","",{method:"POST",headers:{"Prefer":"return=representation"},
+body:{site_id:site().id,owner_id:session.user.id,file_name:name,storage_path:u}});
+db.media.unshift({id:rows&&rows[0]?rows[0].id:Date.now(),site:site().id,name,url:u,path:u});
+}catch(e){return toast("Could not save image: "+e.message)}}
+else db.media.unshift({id:Date.now(),name,url:u});
+saveDemo();syncPluginPage();renderMedia();toast("Saved ✓")}
 const FONTS={system:"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif",
-  serif:"Georgia,'Times New Roman',serif",rounded:"'Trebuchet MS',Verdana,sans-serif",
-  mono:"'Courier New',monospace"};
+serif:"Georgia,'Times New Roman',serif",rounded:"'Trebuchet MS',Verdana,sans-serif",
+mono:"'Courier New',monospace"};
 function cust(){return normalizeSettings(db.settings).customizer}
 function custFromInputs(){return {accent:document.getElementById("custAccent").value,
-  headerStyle:val("custHeader"),font:val("custFont"),
-  footerText:val("custFooter"),logoUrl:val("custLogo")}}
+headerStyle:val("custHeader"),font:val("custFont"),
+footerText:val("custFooter"),logoUrl:val("custLogo")}}
 function updateCustPreview(){const el=document.getElementById("custPreview");if(!el||!site())return;
-  const c=custFromInputs();
-  const sid=String(site().id),today=new Date().toISOString().slice(0,10);
-  const pages=db.pages.filter(pg=>String(pg.site)===sid&&pg.published&&pg.slug!=="wz-plugins");
-  const posts=db.posts.filter(po=>String(po.site)===sid&&po.published&&
-    (!splitMeta(po.body).meta.publishDate||splitMeta(po.body).meta.publishDate<=today))
-    .slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
-  el.innerHTML=siteHtml(site(),
-    pages.length?pages:[{title:"Welcome",body:"This is how your site header, colours and footer will look."}],
-    posts,db.menus.filter(m=>String(m.site)===sid),[],false,
-    {plugins:{},customizer:c,products:[],contactSiteId:site().id});}
+const c=custFromInputs();
+const sid=String(site().id),today=new Date().toISOString().slice(0,10);
+const pages=db.pages.filter(pg=>String(pg.site)===sid&&pg.published&&pg.slug!=="wz-plugins");
+const posts=db.posts.filter(po=>String(po.site)===sid&&po.published&&
+(!splitMeta(po.body).meta.publishDate||splitMeta(po.body).meta.publishDate<=today))
+.slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+el.innerHTML=siteHtml(site(),
+pages.length?pages:[{title:"Welcome",body:"This is how your site header, colours and footer will look."}],
+posts,db.menus.filter(m=>String(m.site)===sid),[],false,
+{plugins:{},customizer:c,products:[],contactSiteId:site().id});}
 async function saveCustomizer(){const c=custFromInputs();
-  if(c.logoUrl&&!safeUrl(c.logoUrl))return alert("Please enter a valid logo image URL");
-  db.settings.customizer=c;
-  try{await persistSettings();toast("Saved ✓");renderThemes()}
-  catch(e){alert("Could not save the customizer: "+e.message)}}
+if(c.logoUrl&&!safeUrl(c.logoUrl))return alert("Please enter a valid logo image URL");
+db.settings.customizer=c;
+try{await persistSettings();toast("Saved ✓");renderThemes()}
+catch(e){alert("Could not save the customizer: "+e.message)}}
 function renderThemes(){const s=site();if(!s)return;const c=cust();
 document.getElementById("themesView").innerHTML=`<div class="card"><h2>Customizer</h2>
 <p class="mut">Change the look of <b>${esc(s.name)}</b> and see it live. Save to apply it to your preview and public site.</p>
@@ -828,10 +816,10 @@ ${THEMES.map(t=>{const active=themeOf(s).id===t.id;return `<div class="theme ${a
 <div style="padding:12px"><b>${esc(t.name)}</b>${active?' <span class="badge ok">Active</span>':""}<p class="mut">${esc(t.desc)}</p></div></div>`}).join("")}</div></div>`;
 updateCustPreview();}
 async function setTheme(id){
-  if(live()){try{await rest("sites","id=eq."+enc(site().id),
-    {method:"PATCH",headers:{"Prefer":"return=minimal"},body:{theme_id:id}})}
-    catch(e){return alert("Could not save the theme: "+e.message)}}
-  site().theme=id;saveDemo();renderThemes();toast("Saved ✓");}
+if(live()){try{await rest("sites","id=eq."+enc(site().id),
+{method:"PATCH",headers:{"Prefer":"return=minimal"},body:{theme_id:id}})}
+catch(e){return alert("Could not save the theme: "+e.message)}}
+site().theme=id;saveDemo();renderThemes();toast("Saved ✓");}
 function renderMenus(){const s=site();if(!s)return;
 document.getElementById("menusView").innerHTML=`
 <div class="card"><h2>Menu</h2><table>${db.menus.filter(m=>String(m.site)===String(s.id)).map(m=>`<tr><td>${esc(m.label)}</td><td class="mut">→ ${esc(m.target)}</td>
@@ -839,16 +827,16 @@ document.getElementById("menusView").innerHTML=`
 <label>Label</label><input id="menuLabel"><label>Page slug (e.g. home, about)</label><input id="menuTarget">
 <button class="btn" onclick="addMenu()">Add to Menu</button></div>`}
 async function addMenu(){
-  const label=val("menuLabel")||"Link",target=slugify(val("menuTarget")||"home");
-  if(!live()){db.menus.push({id:"demo-"+Date.now(),site:site().id,label,target});saveDemo();renderMenus();return}
-  try{const rows=await rest("menus","",{method:"POST",headers:{"Prefer":"return=representation"},
-      body:{site_id:site().id,label,target_slug:target,sort_order:db.menus.length}});
-    db.menus.push({id:rows[0].id,site:site().id,label,target});renderMenus();
-  }catch(e){alert("Could not add the menu item: "+e.message)}}
+const label=val("menuLabel")||"Link",target=slugify(val("menuTarget")||"home");
+if(!live()){db.menus.push({id:"demo-"+Date.now(),site:site().id,label,target});saveDemo();renderMenus();return}
+try{const rows=await rest("menus","",{method:"POST",headers:{"Prefer":"return=representation"},
+body:{site_id:site().id,label,target_slug:target,sort_order:db.menus.length}});
+db.menus.push({id:rows[0].id,site:site().id,label,target});renderMenus();
+}catch(e){alert("Could not add the menu item: "+e.message)}}
 async function delMenu(id){
-  if(live()){try{await rest("menus","id=eq."+enc(id),{method:"DELETE"})}
-    catch(e){return alert("Remove failed: "+e.message)}}
-  db.menus=db.menus.filter(x=>String(x.id)!==String(id));saveDemo();renderMenus();}
+if(live()){try{await rest("menus","id=eq."+enc(id),{method:"DELETE"})}
+catch(e){return alert("Remove failed: "+e.message)}}
+db.menus=db.menus.filter(x=>String(x.id)!==String(id));saveDemo();renderMenus();}
 function renderComments(){const s=site();if(!s)return;
 document.getElementById("commentsView").innerHTML=`
 <div class="card"><h2>Comments</h2>${db.comments.filter(c=>String(c.site)===String(s.id)).map(c=>`
@@ -856,15 +844,15 @@ document.getElementById("commentsView").innerHTML=`
 <button class="btn ghost small" onclick="toggleComment('${c.id}')">${c.approved?"Hide":"Approve"}</button>
 <button class="btn ghost small" onclick="delComment('${c.id}')">Delete</button></p>`).join("")||'<p class="mut">No comments.</p>'}</div>`}
 async function toggleComment(id){
-  const c=db.comments.find(y=>String(y.id)===String(id));
-  if(live()){try{await rest("comments","id=eq."+enc(id),
-    {method:"PATCH",headers:{"Prefer":"return=minimal"},body:{approved:!c.approved}})}
-    catch(e){return alert("That did not work: "+e.message)}}
-  c.approved=!c.approved;saveDemo();renderComments();}
+const c=db.comments.find(y=>String(y.id)===String(id));
+if(live()){try{await rest("comments","id=eq."+enc(id),
+{method:"PATCH",headers:{"Prefer":"return=minimal"},body:{approved:!c.approved}})}
+catch(e){return alert("That did not work: "+e.message)}}
+c.approved=!c.approved;saveDemo();renderComments();}
 async function delComment(id){
-  if(live()){try{await rest("comments","id=eq."+enc(id),{method:"DELETE"})}
-    catch(e){return alert("Delete failed: "+e.message)}}
-  db.comments=db.comments.filter(c=>String(c.id)!==String(id));saveDemo();renderComments();}
+if(live()){try{await rest("comments","id=eq."+enc(id),{method:"DELETE"})}
+catch(e){return alert("Delete failed: "+e.message)}}
+db.comments=db.comments.filter(c=>String(c.id)!==String(id));saveDemo();renderComments();}
 function renderSettings(){const s=site();if(!s)return;
 document.getElementById("settingsView").innerHTML=`
 <div class="card"><h2>Settings</h2><label>Site title</label><input id="setTitle" value="${esc(s.name)}">
@@ -876,112 +864,129 @@ document.getElementById("settingsView").innerHTML=`
 <h3>Customizer</h3><label>Accent color</label><input id="setAccent" type="color" value="${esc(db.settings.accent||"#0b6fc0")}" style="height:44px">
 <label>Footer widget text</label><input id="setWidget" value="${esc(db.settings.widget||"")}" placeholder="e.g. Welcome to our shop">
 <p><button class="btn" onclick="saveSettings()">Save Settings</button></p></div>
+<div class="card"><h3>Custom domain</h3>
+<p class="mut">Use your own domain (for example www.yourbusiness.com) instead of the free address.</p>
+<label>Domain name</label><input id="setDomain" value="${esc(db.settings.domain||"")}" placeholder="www.yourbusiness.com">
+${db.settings.domain?'<p><span class="badge">Saved — not active yet</span></p>':""}
+<p class="mut">At your domain provider, add this DNS record:</p>
+<table><tr><th>Type</th><th>Name</th><th>Value</th></tr>
+<tr><td>CNAME</td><td>www</td><td>wazora-sites.vercel.app</td></tr></table>
+<p class="mut">After saving here and adding the DNS record, activation is manual for now — contact Wazora support and we will switch your domain on. Your free address keeps working meanwhile.</p>
+<button class="btn" onclick="saveSettings()">Save Domain</button></div>
 <div class="card"><h3>Photos &amp; storage</h3><p class="mut">Photos are compressed in your browser before upload (maximum 1280px wide, JPEG quality 0.75, target under 300 KB) to save server space. Only the small compressed copy is stored on the server — your original full-size photo stays on your own phone/computer, so keep your originals safe there. In demo mode, compressed copies are kept only in this browser.</p></div>
 `}
 async function saveSettings(){
-  const name=val("setTitle"),tagline=val("setTag"),
-        email=val("setEmail"),commentsOn=document.getElementById("setComments").checked;
-  db.settings.seoTitle=val("setSeoTitle");db.settings.seoDesc=val("setSeoDesc");
-  normalizeSettings(db.settings);
-  db.settings.customizer.accent=document.getElementById("setAccent").value;
-  db.settings.customizer.footerText=val("setWidget");
-  const extra=settingsExtra();
-  if(live()){try{
-      await rest("sites","id=eq."+enc(site().id),{method:"PATCH",
-        headers:{"Prefer":"return=minimal"},body:{name,tagline}});
-      await rest("site_settings","",{method:"POST",
-        headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
-        body:{site_id:site().id,contact_email:email,comments_on:commentsOn,
-          custom_css:JSON.stringify(extra)}});
-    }catch(e){return alert("Could not save settings: "+e.message)}}
-  site().name=name;site().tagline=tagline;
-  db.settings.email=email;db.settings.commentsOn=commentsOn;
-  saveDemo();syncPluginPage();toast("Saved ✓");}
+const name=val("setTitle"),tagline=val("setTag"),
+email=val("setEmail"),commentsOn=document.getElementById("setComments").checked;
+db.settings.seoTitle=val("setSeoTitle");db.settings.seoDesc=val("setSeoDesc");
+const dom=val("setDomain").toLowerCase().replace(/^https?:\/\//,"").replace(/\/$/,"");
+if(dom&&!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(dom))return alert("Please enter a valid domain, e.g. www.yourbusiness.com");
+db.settings.domain=dom;
+normalizeSettings(db.settings);
+db.settings.customizer.accent=document.getElementById("setAccent").value;
+db.settings.customizer.footerText=val("setWidget");
+const extra=settingsExtra();
+if(live()){try{
+await rest("sites","id=eq."+enc(site().id),{method:"PATCH",
+headers:{"Prefer":"return=minimal"},body:{name,tagline}});
+await rest("site_settings","",{method:"POST",
+headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
+body:{site_id:site().id,contact_email:email,comments_on:commentsOn,
+custom_css:JSON.stringify(extra)}});
+}catch(e){return alert("Could not save settings: "+e.message)}}
+site().name=name;site().tagline=tagline;
+db.settings.email=email;db.settings.commentsOn=commentsOn;
+saveDemo();syncPluginPage();toast("Saved ✓");renderSettings();}
 const PLUGINS=[
- {id:"seo",name:"SEO Tools",desc:"SEO title and description fields for your site (Settings)."},
- {id:"contact",name:"Contact Form",desc:"Let visitors send you a message from your site."},
- {id:"gallery",name:"Photo Gallery",desc:"Show your media library as a gallery on your site."},
- {id:"analytics",name:"Analytics",desc:"Simple visitor counts for your published site."},
- {id:"shop",name:"Online Shop",desc:"Sell products from your website. Add products below; visitors order by message."}];
+{id:"seo",name:"SEO Tools",desc:"SEO title and description fields for your site (Settings)."},
+{id:"contact",name:"Contact Form",desc:"Let visitors send you a message from your site."},
+{id:"gallery",name:"Photo Gallery",desc:"Show your media library as a gallery on your site."},
+{id:"analytics",name:"Analytics",desc:"Simple visitor counts for your published site."},
+{id:"shop",name:"Online Shop",desc:"Sell products from your website. Add products below; visitors order by message."}];
 function renderPlugins(){const s=site();
-  if(!s){document.getElementById("pluginsView").innerHTML='<div class="card mut">Create a site first.</div>';return}
-  const on=db.settings.plugins||{};
-  document.getElementById("pluginsView").innerHTML=`<div class="card"><h2>Plugins</h2>
-  <p class="mut">Turn extra features on or off for <b>${esc(s.name)}</b>. Settings are saved with your site.</p></div>
-  ${PLUGINS.map(pl=>`<div class="card plugin"><div class="grow"><h3 style="margin:0">${pl.name}
-  ${pl.soon?'<span class="badge">Coming soon</span>':on[pl.id]?'<span class="badge ok">Active</span>':'<span class="badge">Inactive</span>'}</h3>
-  <p class="mut">${pl.desc}</p></div>
-  <label class="switch"><input type="checkbox" ${on[pl.id]?"checked":""} ${pl.soon?"disabled":""}
-  onchange="togglePlugin('${pl.id}',this.checked)"><span></span></label></div>`).join("")}
-  ${on.shop?shopManagerHtml():'<div class="card"><h3>Online Shop</h3><p class="mut">Turn on the Online Shop plugin above to add products and sell from your site.</p></div>'}`;}
+if(!s){document.getElementById("pluginsView").innerHTML='<div class="card mut">Create a site first.</div>';return}
+const on=db.settings.plugins||{};
+document.getElementById("pluginsView").innerHTML=`<div class="card"><h2>Plugins</h2>
+<p class="mut">Turn extra features on or off for <b>${esc(s.name)}</b>. Settings are saved with your site.</p></div>
+${PLUGINS.map(pl=>`<div class="card plugin"><div class="grow"><h3 style="margin:0">${pl.name}
+${pl.soon?'<span class="badge">Coming soon</span>':on[pl.id]?'<span class="badge ok">Active</span>':'<span class="badge">Inactive</span>'}</h3>
+<p class="mut">${pl.desc}</p></div>
+<label class="switch"><input type="checkbox" ${on[pl.id]?"checked":""} ${pl.soon?"disabled":""}
+onchange="togglePlugin('${pl.id}',this.checked)"><span></span></label></div>`).join("")}
+${on.shop?shopManagerHtml():'<div class="card"><h3>Online Shop</h3><p class="mut">Turn on the Online Shop plugin above to add products and sell from your site.</p></div>'}`;}
 function shopManagerHtml(){const products=normalizeSettings(db.settings).products;
-  return `<div class="card"><h3>Shop products</h3>
-  <p class="mut">Products show on your public site. Visitors order by sending you a message, which appears in Comments.</p>
-  ${products.map((pr,i)=>`<div class="itemrow"><div class="grow"><b>${esc(pr.name)}</b> — ${esc(fmtPrice(pr.price))}
-  ${pr.desc?`<div class="mut">${esc(pr.desc)}</div>`:""}</div>
-  <button class="btn ghost small" onclick="delProduct(${i})">Remove</button></div>`).join("")||'<p class="mut">No products yet. Add your first product below.</p>'}
-  <label>Product name</label><input id="prodName" maxlength="120">
-  <label>Price</label><input id="prodPrice" maxlength="40" placeholder="e.g. $25 or Rs 2,500">
-  <label>Photo URL</label><input id="prodPhoto" placeholder="https://…/photo.jpg">
-  <label>Description</label><textarea id="prodDesc" maxlength="500" style="min-height:70px"></textarea>
-  <button class="btn" onclick="addProduct()">Add Product</button></div>`}
+return `<div class="card"><h3>Shop products</h3>
+<p class="mut">Products show on your public site. Visitors order by sending you a message, which appears in Comments.</p>
+${products.map((pr,i)=>`<div class="itemrow"><div class="grow"><b>${esc(pr.name)}</b> — ${esc(fmtPrice(pr.price))}
+${pr.desc?`<div class="mut">${esc(pr.desc)}</div>`:""}</div>
+<button class="btn ghost small" onclick="delProduct(${i})">Remove</button></div>`).join("")||'<p class="mut">No products yet. Add your first product below.</p>'}
+<label>Product name</label><input id="prodName" maxlength="120">
+<label>Price</label><input id="prodPrice" maxlength="40" placeholder="e.g. $25 or Rs 2,500">
+<label>Photo URL</label><input id="prodPhoto" placeholder="https://…/photo.jpg">
+<label>Description</label><textarea id="prodDesc" maxlength="500" style="min-height:70px"></textarea>
+<button class="btn" onclick="addProduct()">Add Product</button></div>`}
 async function addProduct(){const name=val("prodName"),price=val("prodPrice"),
-    photo=val("prodPhoto"),desc=val("prodDesc");
-  if(!name||!price)return alert("Please enter a product name and price");
-  if(photo&&!safeUrl(photo))return alert("Please enter a valid photo URL");
-  normalizeSettings(db.settings).products.push({name,price,photo,desc});
-  try{await persistSettings();toast("Saved ✓");renderPlugins()}
-  catch(e){db.settings.products.pop();alert("Could not save the product: "+e.message)}}
+photo=val("prodPhoto"),desc=val("prodDesc");
+if(!name||!price)return alert("Please enter a product name and price");
+if(photo&&!safeUrl(photo))return alert("Please enter a valid photo URL");
+normalizeSettings(db.settings).products.push({name,price,photo,desc});
+try{await persistSettings();toast("Saved ✓");renderPlugins()}
+catch(e){db.settings.products.pop();alert("Could not save the product: "+e.message)}}
 async function delProduct(i){const removed=db.settings.products.splice(i,1)[0];
-  try{await persistSettings();toast("Saved ✓");renderPlugins()}
-  catch(e){db.settings.products.splice(i,0,removed);alert("Could not remove the product: "+e.message)}}
+try{await persistSettings();toast("Saved ✓");renderPlugins()}
+catch(e){db.settings.products.splice(i,0,removed);alert("Could not remove the product: "+e.message)}}
 async function togglePlugin(id,value){
-  db.settings.plugins=db.settings.plugins||{};db.settings.plugins[id]=value;
-  try{await persistSettings()}
-  catch(e){db.settings.plugins[id]=!value;alert("Could not save the plugin setting: "+e.message)}
-  saveDemo();syncPluginPage();renderPlugins();toast("Saved ✓");}
+db.settings.plugins=db.settings.plugins||{};db.settings.plugins[id]=value;
+try{await persistSettings()}
+catch(e){db.settings.plugins[id]=!value;alert("Could not save the plugin setting: "+e.message)}
+saveDemo();syncPluginPage();renderPlugins();toast("Saved ✓");}
 function renderUsers(){
-  const email=live()?(session.user&&session.user.email||""):"";
-  const name=email?email.split("@")[0]:"Demo User";
-  document.getElementById("usersView").innerHTML=`<div class="card"><h2>Users</h2>
-  <table><tr><th>Name</th><th>Email</th><th>Role</th></tr>
-  <tr><td><b>${esc(name)}</b></td><td>${esc(email||"—")}</td>
-  <td><span class="badge ok">${live()?"Site Owner":"Demo"}</span></td></tr></table>
-  <p class="mut">${live()?"You own this account and all of its sites. Invite team members below and choose their role."
-  :"You are exploring in demo mode. Invite team members below to try roles, or sign in to manage a real site."}</p></div>
-  <div class="card"><h3>Invite a team member</h3>
-  <p class="mut">Add a person by email and choose their role. Invites are saved with your site;
-  sending the invite email is coming in a later update, so tell them yourself for now.</p>
-  <label>Email address</label><input id="invEmail" type="email" maxlength="120" placeholder="name@example.com">
-  <label>Role</label><select id="invRole">
-  <option>Editor</option><option>Author</option><option>Viewer</option></select>
-  <button class="btn" onclick="addInvite()">Save Invite</button>
-  ${normalizeSettings(db.settings).invites.map((inv,i)=>`<div class="itemrow">
-  <div class="grow"><b>${esc(inv.email)}</b> <span class="badge">${esc(inv.role)}</span>
-  <span class="mut">Invite saved — email not sent yet</span></div>
-  <button class="btn ghost small" onclick="delInvite(${i})">Remove</button></div>`).join("")}
-  </div>
-  <div class="card"><h3>Roles</h3><p class="mut"><b>Owner</b> — full control of the site.
-  <b>Editor</b> — can edit pages and posts. <b>Author</b> — can write their own posts.
-  <b>Viewer</b> — can look, but not change anything.</p></div>`;}
+const email=live()?(session.user&&session.user.email||""):"";
+const name=email?email.split("@")[0]:"Demo User";
+document.getElementById("usersView").innerHTML=`<div class="card"><h2>Users</h2>
+<table><tr><th>Name</th><th>Email</th><th>Role</th></tr>
+<tr><td><b>${esc(name)}</b></td><td>${esc(email||"—")}</td>
+<td><span class="badge ok">${live()?"Site Owner":"Demo"}</span></td></tr></table>
+<p class="mut">${live()?"You own this account and all of its sites. Invite team members below and choose their role."
+:"You are exploring in demo mode. Invite team members below to try roles, or sign in to manage a real site."}</p></div>
+<div class="card"><h3>Invite a team member</h3>
+<p class="mut">Add a person by email and choose their role. Invites are saved with your site;
+sending the invite email is coming in a later update, so tell them yourself for now.</p>
+<label>Email address</label><input id="invEmail" type="email" maxlength="120" placeholder="name@example.com">
+<label>Role</label><select id="invRole">
+<option>Editor</option><option>Author</option><option>Viewer</option></select>
+<button class="btn" onclick="addInvite()">Save Invite</button>
+${normalizeSettings(db.settings).invites.map((inv,i)=>`<div class="itemrow">
+<div class="grow"><b>${esc(inv.email)}</b> <span class="badge">${esc(inv.role)}</span>
+<span class="mut">Invite saved — email not sent yet</span></div>
+<button class="btn ghost small" onclick="delInvite(${i})">Remove</button></div>`).join("")}
+</div>
+<div class="card"><h3>Roles</h3><p class="mut"><b>Owner</b> — full control of the site.
+<b>Editor</b> — can edit pages and posts. <b>Author</b> — can write their own posts.
+<b>Viewer</b> — can look, but not change anything.</p></div>`;}
 async function addInvite(){const email=val("invEmail").toLowerCase(),role=val("invRole");
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return alert("Please enter a valid email address");
-  const invites=normalizeSettings(db.settings).invites;
-  if(invites.some(x=>x.email===email))return alert("That email is already invited");
-  invites.push({email,role});
-  try{await persistSettings();toast("Invite saved ✓");renderUsers()}
-  catch(e){invites.pop();alert("Could not save the invite: "+e.message)}}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return alert("Please enter a valid email address");
+const invites=normalizeSettings(db.settings).invites;
+if(invites.some(x=>x.email===email))return alert("That email is already invited");
+invites.push({email,role});
+try{await persistSettings();toast("Invite saved ✓");renderUsers()}
+catch(e){invites.pop();alert("Could not save the invite: "+e.message)}}
 async function delInvite(i){const removed=db.settings.invites.splice(i,1)[0];
-  try{await persistSettings();toast("Saved ✓");renderUsers()}
-  catch(e){db.settings.invites.splice(i,0,removed);alert("Could not remove the invite: "+e.message)}}
+try{await persistSettings();toast("Saved ✓");renderUsers()}
+catch(e){db.settings.invites.splice(i,0,removed);alert("Could not remove the invite: "+e.message)}}
 function renderTools(){const s=site();
-  document.getElementById("toolsView").innerHTML=`<div class="card"><h2>Tools</h2>
-  <h3>Import / Export</h3>
-  <p class="mut">Download a JSON backup of ${s?("<b>"+esc(s.name)+"</b>"):"your site"}, or import a previous backup.
-  ${live()?"Importing adds the backup's pages and posts to your current site.":"In demo mode, importing creates a new demo site."}</p>
-  <div class="row"><button class="btn ghost" onclick="exportSite()">Export JSON</button>
-  <label class="btn ghost" style="cursor:pointer">Import JSON<input type="file" accept=".json,application/json" hidden onchange="importSite(this)"></label></div></div>
-  <div class="card"><h3>Site health</h3>${s?(()=>{const mineT=a=>a.filter(x=>String(x.site)===String(s.id));
+document.getElementById("toolsView").innerHTML=`<div class="card"><h2>Tools</h2>
+<h3>Backup &amp; Restore</h3>
+<p class="mut">Download a full JSON backup of ${s?("<b>"+esc(s.name)+"</b>"):"your site"}, or restore from a backup file.
+${live()?"Importing adds the backup's pages and posts to your current site.":"In demo mode, importing creates a new demo site."}</p>
+<div class="row"><button class="btn" onclick="exportSite()">Download Backup</button>
+<label class="btn ghost" style="cursor:pointer">Restore from Backup<input type="file" accept=".json,application/json" hidden onchange="importSite(this)"></label></div></div>
+<div class="card"><h3>Sitemap</h3>
+<p class="mut">A sitemap helps search engines find your published pages and posts. Copy it or download it as sitemap.xml.</p>
+<textarea id="sitemapXml" readonly style="min-height:140px;font-family:monospace;font-size:12px">${esc(s?sitemapXml():"Create a site first.")}</textarea>
+<div class="row"><button class="btn ghost" onclick="copySitemap()">Copy Sitemap</button>
+<button class="btn ghost" onclick="downloadSitemap()">Download sitemap.xml</button></div></div>
+<div class="card"><h3>Site health</h3>${s?(()=>{const mineT=a=>a.filter(x=>String(x.site)===String(s.id));
 const checks=[[s.published,"Site is published","Site is a draft — publish it from the top bar"],
 [mineT(db.pages).some(p=>/home/i.test(p.title)||p.slug==="home"),"Home page exists","No home page found"],
 [mineT(db.menus).length>0,"Menu has items","Menu is empty — add items in Menus"],
@@ -990,42 +995,62 @@ const checks=[[s.published,"Site is published","Site is a draft — publish it f
 [!!s.tagline,"Tagline is set","Tagline is empty — add one in Settings"]];
 return `<ul class="health">${checks.map(c=>`<li>${c[0]?"✅":"⚠️"} ${c[0]?c[1]:c[2]}</li>`).join("")}</ul>
 <p class="mut">${checks.filter(c=>c[0]).length} of ${checks.length} checks passed.</p>`})():'<p class="mut">Create a site to see its health here.</p>'}</div>`;}
+function sitemapXml(){const s=site();if(!s)return"";const today=new Date().toISOString().slice(0,10);
+const base=db.settings.domain?"https://"+db.settings.domain+"/":location.origin+location.pathname+"?site="+s.slug;
+const mine=a=>a.filter(x=>String(x.site)===String(s.id));
+const urls=[base,...mine(db.pages).filter(p=>p.published!==false&&p.slug!=="wz-plugins").map(p=>base+"#"+slugify(p.slug||p.title)),
+...mine(db.posts).filter(p=>p.published&&!(splitMeta(p.body||"").meta.publishDate>today)).map(p=>base+"#post-"+slugify(p.slug||p.title))];
+return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+[...new Set(urls)].map(u=>"  <url><loc>"+esc(u)+"</loc><lastmod>"+today+"</lastmod></url>").join("\n")+"\n</urlset>"}
+function copySitemap(){const t=document.getElementById("sitemapXml");if(!t)return;
+if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>toast("Sitemap copied ✓"),()=>{t.select();document.execCommand("copy");toast("Sitemap copied ✓")});
+else{t.select();document.execCommand("copy");toast("Sitemap copied ✓")}}
+function downloadSitemap(){const a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([sitemapXml()],{type:"application/xml"}));
+a.download="sitemap.xml";a.click();URL.revokeObjectURL(a.href)}
 function exportSite(){const s=site();if(!s)return;
-  const data={app:"wazora-sites",version:11,site:s,
-    pages:db.pages.filter(p=>String(p.site)===String(s.id)),
-    posts:db.posts.filter(p=>String(p.site)===String(s.id)),
-    menus:db.menus.filter(m=>String(m.site)===String(s.id)),settings:db.settings};
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
-  a.download=s.slug+"-backup.json";a.click();URL.revokeObjectURL(a.href);}
+const data={app:"wazora-sites",version:12,site:s,
+pages:db.pages.filter(p=>String(p.site)===String(s.id)),
+posts:db.posts.filter(p=>String(p.site)===String(s.id)),
+menus:db.menus.filter(m=>String(m.site)===String(s.id)),
+media:db.media.filter(m=>String(m.site)===String(s.id)),
+comments:db.comments.filter(c=>String(c.site)===String(s.id)),settings:db.settings};
+const a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+a.download=s.slug+"-backup.json";a.click();URL.revokeObjectURL(a.href);}
 async function importSite(inp){const f=inp.files[0];if(!f)return;
-  try{const data=JSON.parse(await f.text());
-    if(data.app!=="wazora-sites")throw new Error("This is not a Wazora Sites backup");
-    if(!live()){const id="demo-"+Date.now();
-      db.sites.push({id,name:data.site.name+" (Imported)",slug:slugify(data.site.slug)+"-"+Date.now().toString(36),
-        theme:data.site.theme||"wazora-blue",published:false,tagline:data.site.tagline||""});
-      (data.pages||[]).forEach(p=>db.pages.push({id:"demo-"+Math.random(),site:id,title:p.title,body:p.body,published:true}));
-      (data.posts||[]).forEach(p=>db.posts.push({id:"demo-"+Math.random(),site:id,title:p.title,body:p.body,published:!!p.published,date:p.date||""}));
-      db.activeSite=id;saveDemo();alert("Imported ✓ (demo)");show("dashboardView");return;}
-    const s=site();if(!s)return alert("Create a site first");
-    for(const p of (data.pages||[]))await rest("pages","",{method:"POST",headers:{"Prefer":"return=minimal"},
-      body:{site_id:s.id,title:p.title,slug:slugify(p.title)+"-"+Date.now().toString(36),body:p.body||"",published:true}});
-    for(const p of (data.posts||[]))await rest("posts","",{method:"POST",headers:{"Prefer":"return=minimal"},
-      body:{site_id:s.id,title:p.title,slug:slugify(p.title)+"-"+Date.now().toString(36),body:p.body||"",published:!!p.published}});
-    await loadSiteData(s.id);alert("Imported ✓");show("postsView");
-  }catch(e){alert("Import failed: "+e.message)}}
+try{const data=JSON.parse(await f.text());
+if(data.app!=="wazora-sites")throw new Error("This is not a Wazora Sites backup");
+if(!live()){const id="demo-"+Date.now();
+db.sites.push({id,name:data.site.name+" (Imported)",slug:slugify(data.site.slug)+"-"+Date.now().toString(36),
+theme:data.site.theme||"wazora-blue",published:false,tagline:data.site.tagline||""});
+(data.pages||[]).forEach(p=>db.pages.push({id:"demo-"+Math.random(),site:id,title:p.title,body:p.body,published:true}));
+(data.posts||[]).forEach(p=>db.posts.push({id:"demo-"+Math.random(),site:id,title:p.title,body:p.body,published:!!p.published,date:p.date||""}));
+(data.menus||[]).forEach(m=>db.menus.push({id:"demo-"+Math.random(),site:id,label:m.label,target:m.target}));
+(data.media||[]).forEach(m=>db.media.push({id:"demo-"+Math.random(),site:id,name:m.name,url:m.url}));
+(data.comments||[]).forEach(c=>db.comments.push({id:"demo-"+Math.random(),site:id,name:c.name,text:c.text,approved:!!c.approved}));
+if(data.settings)db.settings=normalizeSettings(data.settings);
+db.activeSite=id;saveDemo();alert("Restored ✓ (demo)");show("dashboardView");return;}
+const s=site();if(!s)return alert("Create a site first");
+for(const p of (data.pages||[]))await rest("pages","",{method:"POST",headers:{"Prefer":"return=minimal"},
+body:{site_id:s.id,title:p.title,slug:slugify(p.title)+"-"+Date.now().toString(36),body:p.body||"",published:true}});
+for(const p of (data.posts||[]))await rest("posts","",{method:"POST",headers:{"Prefer":"return=minimal"},
+body:{site_id:s.id,title:p.title,slug:slugify(p.title)+"-"+Date.now().toString(36),body:p.body||"",published:!!p.published}});
+if(data.settings){db.settings=normalizeSettings(data.settings);await persistSettings()}
+await loadSiteData(s.id);alert("Restored ✓");show("postsView");
+}catch(e){alert("Import failed: "+e.message)}}
 function siteHtml(s,pages,posts,menus,comments,commentsOn,opts){opts=opts||{};const plugins=opts.plugins||{};
-  const t=themeOf(s);
-  const cz=opts.customizer||(db.settings&&db.settings.customizer)||{};
-  const accent=cz.accent||opts.accent||(db.settings&&db.settings.accent)||t.color;
-  const widget=cz.footerText||(opts.widget!==undefined?opts.widget:((db.settings&&db.settings.widget)||""));
-  const font=FONTS[cz.font]||FONTS.system;
-  const headStyle=cz.headerStyle==="solid"?`background:${accent};color:#fff`
-    :cz.headerStyle==="light"?`background:#fff;color:${t.dark};border-bottom:4px solid ${accent}`
-    :cz.headerStyle==="centered"?`background:linear-gradient(135deg,${t.dark},${accent} 60%,#12b5d6);color:#fff;text-align:center`
-    :`background:linear-gradient(135deg,${t.dark},${accent} 60%,#12b5d6);color:#fff`;
-  const products=Array.isArray(opts.products)?opts.products:[];
-  return `<div style="font-family:${font}"><div class="pv-head" style="${headStyle}">
+const t=themeOf(s);
+const cz=opts.customizer||(db.settings&&db.settings.customizer)||{};
+const accent=cz.accent||opts.accent||(db.settings&&db.settings.accent)||t.color;
+const widget=cz.footerText||(opts.widget!==undefined?opts.widget:((db.settings&&db.settings.widget)||""));
+const font=FONTS[cz.font]||FONTS.system;
+const headStyle=cz.headerStyle==="solid"?`background:${accent};color:#fff`
+:cz.headerStyle==="light"?`background:#fff;color:${t.dark};border-bottom:4px solid ${accent}`
+:cz.headerStyle==="centered"?`background:linear-gradient(135deg,${t.dark},${accent} 60%,#12b5d6);color:#fff;text-align:center`
+:`background:linear-gradient(135deg,${t.dark},${accent} 60%,#12b5d6);color:#fff`;
+const products=Array.isArray(opts.products)?opts.products:[];
+return `<div style="font-family:${font}"><div class="pv-head" style="${headStyle}">
 ${cz.logoUrl&&safeUrl(cz.logoUrl)?`<img class="pv-logo" src="${esc(safeUrl(cz.logoUrl))}" alt="">`:""}
 <h1 style="margin:0">${esc(s.name)}</h1><p>${esc(s.tagline||"")}</p>
 <div class="pv-menu" ${cz.headerStyle==="centered"?'style="justify-content:center"':""}>${menus.map(m=>`<span>${esc(m.label)}</span>`).join("")}</div></div>
@@ -1052,173 +1077,173 @@ ${commentsOn?`<hr><h3>Comments</h3>${comments.map(c=>`<p><b>${esc(c.name)}:</b> 
 ${widget?`<hr><p>${esc(widget)}</p>`:""}
 <p class="mut" style="margin-top:30px">Powered by Wazora Sites</p></div></div>`;}
 function renderPreview(){const s=site();if(!s)return;
-  document.getElementById("previewNote").textContent=s.published
-    ?"Your site is published — public address: ?site="+s.slug
-    :"Your site is a draft. After publishing it will appear at ?site="+s.slug;
-  document.getElementById("preview").innerHTML=siteHtml(s,
-    db.pages.filter(p=>String(p.site)===String(s.id)),
-    db.posts.filter(p=>String(p.site)===String(s.id)&&p.published),
-    db.menus.filter(m=>String(m.site)===String(s.id)),
-    db.comments.filter(c=>String(c.site)===String(s.id)&&c.approved),
-    db.settings.commentsOn,{plugins:db.settings.plugins||{},media:db.media.map(m=>m.url).filter(u=>safeUrl(u)),contactSiteId:s.id,
-    customizer:cust(),products:normalizeSettings(db.settings).products});}
+document.getElementById("previewNote").textContent=s.published
+?"Your site is published — public address: ?site="+s.slug
+:"Your site is a draft. After publishing it will appear at ?site="+s.slug;
+document.getElementById("preview").innerHTML=siteHtml(s,
+db.pages.filter(p=>String(p.site)===String(s.id)),
+db.posts.filter(p=>String(p.site)===String(s.id)&&p.published),
+db.menus.filter(m=>String(m.site)===String(s.id)),
+db.comments.filter(c=>String(c.site)===String(s.id)&&c.approved),
+db.settings.commentsOn,{plugins:db.settings.plugins||{},media:db.media.map(m=>m.url).filter(u=>safeUrl(u)),contactSiteId:s.id,
+customizer:cust(),products:normalizeSettings(db.settings).products});}
 async function togglePublish(){
-  const s=site();if(!s)return alert("Create a site first");
-  const next=!s.published;
-  if(live()){try{await rest("sites","id=eq."+enc(s.id),
-      {method:"PATCH",headers:{"Prefer":"return=minimal"},body:{published:next}})}
-    catch(e){return alert("Publish failed: "+e.message)}}
-  s.published=next;saveDemo();renderChrome();
-  toast(next?"Published ✓":"Unpublished — now a draft");
-  show("previewView");}
-
+const s=site();if(!s)return alert("Create a site first");
+const next=!s.published;
+if(live()){try{await rest("sites","id=eq."+enc(s.id),
+{method:"PATCH",headers:{"Prefer":"return=minimal"},body:{published:next}})}
+catch(e){return alert("Publish failed: "+e.message)}}
+s.published=next;saveDemo();renderChrome();
+toast(next?"Published ✓":"Unpublished — now a draft");
+show("previewView");}
 async function syncPluginPage(){
-  if(!live()||!site())return;
-  const data={plugins:db.settings.plugins||{},media:db.media.map(m=>m.url).filter(u=>/^https?:\/\//i.test(u)),
-    customizer:cust(),products:normalizeSettings(db.settings).products};
-  const body="<!--wz-plugins:"+JSON.stringify(data)+"-->";
-  try{
-    const rows=await rest("pages","select=id&site_id=eq."+enc(site().id)+"&slug=eq.wz-plugins");
-    if(rows.length)await rest("pages","id=eq."+enc(rows[0].id),{method:"PATCH",headers:{"Prefer":"return=minimal"},body:{body,published:true}});
-    else await rest("pages","",{method:"POST",headers:{"Prefer":"return=minimal"},body:{site_id:site().id,title:"Wazora Plugins",slug:"wz-plugins",body,published:true}});
-  }catch(e){/* plugin state still saved in settings */}}
+if(!live()||!site())return;
+const data={plugins:db.settings.plugins||{},media:db.media.map(m=>m.url).filter(u=>/^https?:\/\//i.test(u)),
+customizer:cust(),products:normalizeSettings(db.settings).products,seo:{title:db.settings.seoTitle||"",desc:db.settings.seoDesc||""}};
+const body="<!--wz-plugins:"+JSON.stringify(data)+"-->";
+try{
+const rows=await rest("pages","select=id&site_id=eq."+enc(site().id)+"&slug=eq.wz-plugins");
+if(rows.length)await rest("pages","id=eq."+enc(rows[0].id),{method:"PATCH",headers:{"Prefer":"return=minimal"},body:{body,published:true}});
+else await rest("pages","",{method:"POST",headers:{"Prefer":"return=minimal"},body:{site_id:site().id,title:"Wazora Plugins",slug:"wz-plugins",body,published:true}});
+}catch(e){}}
 async function submitContact(siteId){
-  const name=val("ctName"),email=val("ctEmail"),msg=val("ctBody");
-  if(!name||!msg)return alert("Please enter your name and a message");
-  const body="[Contact] "+name+(email?" <"+email+">":"")+": "+msg;
-  if(!live()||String(siteId).startsWith("demo-")){
-    saveDemoComment(siteId||(site()&&site().id),name,body);
-    const cb=document.getElementById("ctBody");if(cb)cb.value="";
-    toast("Message sent ✓");return}
-  try{await rest("comments","",{method:"POST",headers:{"Prefer":"return=minimal"},
-      body:{site_id:siteId,author_name:name,body,approved:false}});
-    document.getElementById("ctBody").value="";
-    alert("Message sent ✓ The site owner will see it in Comments.");
-  }catch(e){alert("Could not send the message: "+e.message)}}
+const name=val("ctName"),email=val("ctEmail"),msg=val("ctBody");
+if(!name||!msg)return alert("Please enter your name and a message");
+const body="[Contact] "+name+(email?" <"+email+">":"")+": "+msg;
+if(!live()||String(siteId).startsWith("demo-")){
+saveDemoComment(siteId||(site()&&site().id),name,body);
+const cb=document.getElementById("ctBody");if(cb)cb.value="";
+toast("Message sent ✓");return}
+try{await rest("comments","",{method:"POST",headers:{"Prefer":"return=minimal"},
+body:{site_id:siteId,author_name:name,body,approved:false}});
+document.getElementById("ctBody").value="";
+alert("Message sent ✓ The site owner will see it in Comments.");
+}catch(e){alert("Could not send the message: "+e.message)}}
 async function orderProduct(siteId,encName,encPrice){
-  const name=val("ordName"),contact=val("ordContact");
-  if(!name)return alert("Please enter your name above the products first");
-  const product=decodeURIComponent(encName),price=decodeURIComponent(encPrice);
-  const body="[Order] "+product+" ("+price+") — "+name+(contact?" <"+contact+">":"");
-  if(!live()||String(siteId).startsWith("demo-")){
-    saveDemoComment(siteId||(site()&&site().id),name,body);
-    toast("Order sent ✓");return}
-  try{await rest("comments","",{method:"POST",headers:{"Prefer":"return=minimal"},
-      body:{site_id:siteId,author_name:name,body,approved:false}});
-    alert("Order sent ✓ The site owner will contact you to arrange payment and delivery.");
-  }catch(e){alert("Could not send the order: "+e.message)}}
-/* ===== Public site view (?site=slug) ===== */
+const name=val("ordName"),contact=val("ordContact");
+if(!name)return alert("Please enter your name above the products first");
+const product=decodeURIComponent(encName),price=decodeURIComponent(encPrice);
+const body="[Order] "+product+" ("+price+") — "+name+(contact?" <"+contact+">":"");
+if(!live()||String(siteId).startsWith("demo-")){
+saveDemoComment(siteId||(site()&&site().id),name,body);
+toast("Order sent ✓");return}
+try{await rest("comments","",{method:"POST",headers:{"Prefer":"return=minimal"},
+body:{site_id:siteId,author_name:name,body,approved:false}});
+alert("Order sent ✓ The site owner will contact you to arrange payment and delivery.");
+}catch(e){alert("Could not send the order: "+e.message)}}
+function applySeo(s,seo,img){seo=seo||{};const title=seo.title||(s.name+" — Wazora Sites"),desc=seo.desc||s.tagline||"";
+document.title=title;const set=(a,v)=>{if(!v)return;let m=document.querySelector('meta['+a+']');
+if(!m){m=document.createElement("meta");const[k,val]=a.split("=");m.setAttribute(k,val.replace(/"/g,""));document.head.appendChild(m)}m.content=v};
+set('name="description"',desc);set('property="og:title"',title);set('property="og:description"',desc);
+set('property="og:type"',"website");set('property="og:url"',location.href);if(img&&safeUrl(img))set('property="og:image"',safeUrl(img))}
 function demoDb(){try{return JSON.parse(localStorage.getItem("wazoraSitesV1"))||null}catch(e){return null}}
 function demoPublicSite(slug){
-  const d=demoDb();if(!d||!Array.isArray(d.sites))return null;
-  const s=d.sites.find(x=>x.slug===slug&&x.published);
-  if(!s)return null;
-  const mine=a=>(a||[]).filter(x=>String(x.site)===String(s.id));
-  const today=new Date().toISOString().slice(0,10);
-  return {site:s,
-    pages:mine(d.pages).filter(x=>x.published!==false&&x.slug!=="wz-plugins"),
-    posts:mine(d.posts).filter(x=>x.published&&
-      !(splitMeta(x.body||"").meta.publishDate>today)),
-    menus:mine(d.menus),
-    comments:mine(d.comments).filter(x=>x.approved),
-    settings:d.settings||{},
-    media:(d.media||[]).map(m=>m.url).filter(u=>safeUrl(u))};}
+const d=demoDb();if(!d||!Array.isArray(d.sites))return null;
+const s=d.sites.find(x=>x.slug===slug&&x.published);
+if(!s)return null;
+const mine=a=>(a||[]).filter(x=>String(x.site)===String(s.id));
+const today=new Date().toISOString().slice(0,10);
+return {site:s,
+pages:mine(d.pages).filter(x=>x.published!==false&&x.slug!=="wz-plugins"),
+posts:mine(d.posts).filter(x=>x.published&&
+!(splitMeta(x.body||"").meta.publishDate>today)),
+menus:mine(d.menus),
+comments:mine(d.comments).filter(x=>x.approved),
+settings:d.settings||{},
+media:(d.media||[]).map(m=>m.url).filter(u=>safeUrl(u))};}
 function saveDemoComment(siteId,name,text){
-  const d=demoDb()||db;
-  d.comments=d.comments||[];
-  d.comments.push({id:"demo-"+Date.now(),site:siteId,name,text,approved:false});
-  try{localStorage.setItem("wazoraSitesV1",JSON.stringify(d))}catch(e){}
-  if(!live())db=d;}
+const d=demoDb()||db;
+d.comments=d.comments||[];
+d.comments.push({id:"demo-"+Date.now(),site:siteId,name,text,approved:false});
+try{localStorage.setItem("wazoraSitesV1",JSON.stringify(d))}catch(e){}
+if(!live())db=d;}
 function renderDemoPublic(wrap,slug){
-  const d=demoPublicSite(slug);if(!d)return false;
-  const s=d.site,settings=d.settings;
-  document.title=s.name+" — Wazora Sites";
-  wrap.innerHTML=`<div class="banner"><b>Demo site</b> — this website is stored in this browser only. Sign in to publish a real site for everyone.</div>
-  <div id="publicSite">${siteHtml(s,d.pages,d.posts,d.menus,d.comments,
-    settings.commentsOn!==false,
-    {plugins:settings.plugins||{},media:d.media,contactSiteId:s.id,
-     accent:settings.accent||"",widget:settings.widget||"",
-     customizer:settings.customizer||{},products:settings.products||[]})}</div>
-  <div class="card" style="margin-top:16px"><h3>Leave a comment</h3>
-  <label>Name</label><input id="pubName" maxlength="80">
-  <label>Comment</label><textarea id="pubBody" maxlength="2000" style="min-height:80px"></textarea>
-  <button class="btn" onclick="submitDemoComment('${s.id}')">Send Comment</button>
-  <p class="mut">Your comment will appear after the site owner approves it.</p></div>`;
-  return true;}
+const d=demoPublicSite(slug);if(!d)return false;
+const s=d.site,settings=d.settings;
+applySeo(s,{title:settings.seoTitle,desc:settings.seoDesc},(settings.customizer||{}).logoUrl||d.media[0]);
+wrap.innerHTML=`<div class="banner"><b>Demo site</b> — this website is stored in this browser only. Sign in to publish a real site for everyone.</div>
+<div id="publicSite">${siteHtml(s,d.pages,d.posts,d.menus,d.comments,
+settings.commentsOn!==false,
+{plugins:settings.plugins||{},media:d.media,contactSiteId:s.id,
+accent:settings.accent||"",widget:settings.widget||"",
+customizer:settings.customizer||{},products:settings.products||[]})}</div>
+<div class="card" style="margin-top:16px"><h3>Leave a comment</h3>
+<label>Name</label><input id="pubName" maxlength="80">
+<label>Comment</label><textarea id="pubBody" maxlength="2000" style="min-height:80px"></textarea>
+<button class="btn" onclick="submitDemoComment('${s.id}')">Send Comment</button>
+<p class="mut">Your comment will appear after the site owner approves it.</p></div>`;
+return true;}
 function submitDemoComment(siteId){
-  const name=val("pubName"),body=val("pubBody");
-  if(!name||!body)return alert("Please enter your name and a comment");
-  saveDemoComment(siteId,name,body);
-  document.getElementById("pubBody").value="";
-  toast("Comment sent ✓");}
+const name=val("pubName"),body=val("pubBody");
+if(!name||!body)return alert("Please enter your name and a comment");
+saveDemoComment(siteId,name,body);
+document.getElementById("pubBody").value="";
+toast("Comment sent ✓");}
 async function renderPublic(slug){
-  document.body.classList.add("public");
-  document.getElementById("builderWrap").hidden=true;
-  const wrap=document.getElementById("publicWrap");wrap.hidden=false;
-  window.scrollTo(0,0);
-  wrap.innerHTML='<div class="card mut">Loading…</div>';
-  try{
-    const sites=await rest("sites","select=*&slug=eq."+enc(slug)+"&published=eq.true");
-    if(!sites.length){
-      if(renderDemoPublic(wrap,slug))return;
-      wrap.innerHTML=
-      '<div class="card"><h2>Site not found</h2><p class="mut">This site is not published, or the address is wrong.</p></div>';return}
-    const s=mapSite(sites[0]),q="site_id=eq."+enc(s.id);
-    const [pages,posts,menus,comments]=await Promise.all([
-      rest("pages","select=*&"+q+"&published=eq.true&order=sort_order.asc,created_at.asc"),
-      rest("posts","select=*&"+q+"&published=eq.true&order=created_at.desc"),
-      rest("menus","select=*&"+q+"&order=sort_order.asc"),
-      rest("comments","select=*&"+q+"&approved=eq.true&order=created_at.desc")]);
-    document.title=s.name+" — Wazora Sites";
-    let plug={plugins:{},media:[]};
-    const pp=pages.find(p=>p.slug==="wz-plugins");
-    if(pp){const mm=String(pp.body||"").match(/<!--wz-plugins:(\{.*?\})-->/);
-      if(mm)try{plug=JSON.parse(mm[1])}catch(e){}}
-    wrap.innerHTML=`<div id="publicSite">${siteHtml(s,
-      pages.map(p=>({title:p.title,slug:p.slug,body:p.body||""})),
-      posts.filter(p=>{const d=splitMeta(p.body||"").meta.publishDate;return !d||d<=new Date().toISOString().slice(0,10)})
-        .map(p=>({title:p.title,body:p.body||"",date:(p.created_at||"").slice(0,10)})),
-      menus.map(m=>({label:m.label})),
-      comments.map(c=>({name:c.author_name,text:c.body})),true,
-      {plugins:plug.plugins||{},media:(plug.media||[]).filter(u=>safeUrl(u)),contactSiteId:s.id,
-       customizer:plug.customizer||{},products:plug.products||[]})}</div>
-    <div class="card" style="margin-top:16px"><h3>Leave a comment</h3>
-    <label>Name</label><input id="pubName" maxlength="80">
-    <label>Comment</label><textarea id="pubBody" maxlength="2000" style="min-height:80px"></textarea>
-    <button class="btn" onclick="submitComment('${s.id}')">Send Comment</button>
-    <p class="mut">Your comment will appear after the site owner approves it.</p></div>`;
-  }catch(e){
-    if(renderDemoPublic(wrap,slug))return;
-    wrap.innerHTML='<div class="card"><h2>Site not found</h2><p class="mut">This site could not be loaded. It may not be published, or the address is wrong.</p></div>';}}
+document.body.classList.add("public");
+document.getElementById("builderWrap").hidden=true;
+const wrap=document.getElementById("publicWrap");wrap.hidden=false;
+window.scrollTo(0,0);
+wrap.innerHTML='<div class="card mut">Loading…</div>';
+try{
+const sites=await rest("sites","select=*&slug=eq."+enc(slug)+"&published=eq.true");
+if(!sites.length){
+if(renderDemoPublic(wrap,slug))return;
+wrap.innerHTML=
+'<div class="card"><h2>Site not found</h2><p class="mut">This site is not published, or the address is wrong.</p></div>';return}
+const s=mapSite(sites[0]),q="site_id=eq."+enc(s.id);
+const [pages,posts,menus,comments]=await Promise.all([
+rest("pages","select=*&"+q+"&published=eq.true&order=sort_order.asc,created_at.asc"),
+rest("posts","select=*&"+q+"&published=eq.true&order=created_at.desc"),
+rest("menus","select=*&"+q+"&order=sort_order.asc"),
+rest("comments","select=*&"+q+"&approved=eq.true&order=created_at.desc")]);
+let plug={plugins:{},media:[]};
+const pp=pages.find(p=>p.slug==="wz-plugins");
+if(pp){const mm=String(pp.body||"").match(/<!--wz-plugins:(\{.*?\})-->/);
+if(mm)try{plug=JSON.parse(mm[1])}catch(e){}}
+applySeo(s,plug.seo||{},(plug.customizer||{}).logoUrl||(plug.media||[])[0]);
+wrap.innerHTML=`<div id="publicSite">${siteHtml(s,
+pages.map(p=>({title:p.title,slug:p.slug,body:p.body||""})),
+posts.filter(p=>{const d=splitMeta(p.body||"").meta.publishDate;return !d||d<=new Date().toISOString().slice(0,10)})
+.map(p=>({title:p.title,body:p.body||"",date:(p.created_at||"").slice(0,10)})),
+menus.map(m=>({label:m.label})),
+comments.map(c=>({name:c.author_name,text:c.body})),true,
+{plugins:plug.plugins||{},media:(plug.media||[]).filter(u=>safeUrl(u)),contactSiteId:s.id,
+customizer:plug.customizer||{},products:plug.products||[]})}</div>
+<div class="card" style="margin-top:16px"><h3>Leave a comment</h3>
+<label>Name</label><input id="pubName" maxlength="80">
+<label>Comment</label><textarea id="pubBody" maxlength="2000" style="min-height:80px"></textarea>
+<button class="btn" onclick="submitComment('${s.id}')">Send Comment</button>
+<p class="mut">Your comment will appear after the site owner approves it.</p></div>`;
+}catch(e){
+if(renderDemoPublic(wrap,slug))return;
+wrap.innerHTML='<div class="card"><h2>Site not found</h2><p class="mut">This site could not be loaded. It may not be published, or the address is wrong.</p></div>';}}
 async function submitComment(siteId){
-  const author_name=val("pubName"),body=val("pubBody");
-  if(!author_name||!body)return alert("Please enter your name and a comment");
-  try{await rest("comments","",{method:"POST",headers:{"Prefer":"return=minimal"},
-      body:{site_id:siteId,author_name,body,approved:false}});
-    document.getElementById("pubBody").value="";
-    alert("Comment sent ✓ It will appear once the owner approves it.");
-  }catch(e){alert("Could not send the comment: "+e.message)}}
-
-/* ===== Boot ===== */
+const author_name=val("pubName"),body=val("pubBody");
+if(!author_name||!body)return alert("Please enter your name and a comment");
+try{await rest("comments","",{method:"POST",headers:{"Prefer":"return=minimal"},
+body:{site_id:siteId,author_name,body,approved:false}});
+document.getElementById("pubBody").value="";
+alert("Comment sent ✓ It will appear once the owner approves it.");
+}catch(e){alert("Could not send the comment: "+e.message)}}
 (async function boot(){
-  if("scrollRestoration" in history)history.scrollRestoration="manual";
-  window.scrollTo(0,0);
-  const hash=new URLSearchParams(location.hash.replace(/^#/,""));
-  if(hash.get("access_token")){
-    rememberMe=true;
-    setSession({access_token:hash.get("access_token"),refresh_token:hash.get("refresh_token"),
-      token_type:hash.get("token_type")||"bearer",user:null});
-    history.replaceState(null,"",location.pathname+location.search);
-    try{const u=await sb("/auth/v1/user");session.user=u;setSession(session);
-      await afterAuth();return}catch(e){setSession(null);alert("That login link did not work: "+e.message)}}
-  if(hash.get("error_description"))alert("Login error: "+hash.get("error_description"));
-  const slug=new URLSearchParams(location.search).get("site");
-  if(slug){renderPublic(slug);return}
-  if(live()){
-    /* validate/refresh session, then load real data */
-    try{await sb("/auth/v1/user")}catch(e){if(!live()){/* session cleared */}}
-    if(live())await loadLive();
-  }
-  if(live()&&!db.sites.length)startWizard();else show(live()?"dashboardView":"homeView");
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+window.scrollTo(0,0);
+const hash=new URLSearchParams(location.hash.replace(/^#/,""));
+if(hash.get("access_token")){
+rememberMe=true;
+setSession({access_token:hash.get("access_token"),refresh_token:hash.get("refresh_token"),
+token_type:hash.get("token_type")||"bearer",user:null});
+history.replaceState(null,"",location.pathname+location.search);
+try{const u=await sb("/auth/v1/user");session.user=u;setSession(session);
+await afterAuth();return}catch(e){setSession(null);alert("That login link did not work: "+e.message)}}
+if(hash.get("error_description"))alert("Login error: "+hash.get("error_description"));
+const slug=new URLSearchParams(location.search).get("site");
+if(slug){renderPublic(slug);return}
+if(live()){
+try{await sb("/auth/v1/user")}catch(e){if(!live()){}}
+if(live())await loadLive();
+}
+if(live()&&!db.sites.length)startWizard();else show(live()?"dashboardView":"homeView");
 })();
 </script></body></html>
