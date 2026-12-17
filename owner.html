@@ -25,7 +25,12 @@ button:disabled{opacity:.55;cursor:wait}
 .msg b{color:#0b4f86}.muted{color:#567;font-size:13px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b3556;color:#fff;padding:12px 22px;border-radius:999px;box-shadow:0 10px 26px #0004;display:none;max-width:92vw;text-align:center;z-index:9}
 #loginWrap{max-width:440px;margin:36px auto}
-.hidden{display:none!important}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hidden{display:none!important}
+.user{border:1.5px solid #dcebf5;border-radius:16px;padding:14px 16px;margin:0 0 12px;background:#fbfdff;overflow-wrap:anywhere}
+.user b{color:#0b3556}.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;background:#e7f6fd;color:#0b4f86}
+.badge.pro{background:#fff3d6;color:#7a5200}.badge.business{background:#ffe3f1;color:#8a1450}.badge.free{background:#eef2f5;color:#456}
+.ubar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ubar button{margin-top:0;padding:9px 16px;font-size:14px}
+button.freeBtn{background:linear-gradient(135deg,#0b8f5a,#12b576)}button.revoke{background:#fff;color:#b00020;border:1.5px solid #b00020;box-shadow:none}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .top button{margin-top:0}.err{color:#b00020;font-weight:600}
 </style></head><body>
 <header><div class="logo">W</div><div><h1>Wazora Site Owner</h1><p>Owner admin panel — private, only for the site owner</p></div></header>
@@ -57,8 +62,16 @@ button:disabled{opacity:.55;cursor:wait}
 <button id="saveAiBtn" style="width:100%;padding:16px;font-size:18px;font-weight:700;background:#0b8fbd;color:#fff;border:0;border-radius:12px;cursor:pointer">Save AI</button>
 <p class="muted">Key paste kar ke <b>Save AI</b> dabayein. Save hone ke baad refresh karne par bhi key rahegi.</p></div>
 
+
+<div class="card" id="usersCard" style="border:2px solid #12b5d6"><h2>All users — full access</h2>
+<p class="muted">Sab users yahan ayenge. Kisi ko bhi <b>free Pro / Business</b> kar sakte hain, aur jab chahen <b>Revoke</b> kar ke wapas Free kar sakte hain. Yeh sirf owner account se chalega.</p>
+<div class="row"><div><label>Search user (email / site)</label><input id="userSearch" placeholder="Search..."></div>
+<div><label>&nbsp;</label><button id="usersBtn" style="margin-top:0">Refresh users</button></div></div>
+<p class="muted" id="usersStatus">Users load ho rahe hain...</p>
+<div id="usersList"></div></div>
+
 <div class="card"><h2>Overview</h2><div class="grid" id="stats"></div>
-<p class="muted">Counts cover your owner account's sites. Database rules keep every user's data private, so other users' plans cannot be changed from here without a backend admin function.</p></div>
+<p class="muted">Counts cover your owner account's sites. All users and their plans are handled in the All users card above (backend admin function, owner only).</p></div>
 
 <div class="card"><h2>Site</h2>
 <label>Choose site</label><select id="siteSel"></select>
@@ -104,7 +117,7 @@ button:disabled{opacity:.55;cursor:wait}
 var SB="https://wwqoqvbgckytryfgdvzv.supabase.co";
 var KEY="sb_publishable_P9EOHdzszf9cWFCOPPP71Q_HI_SqJpD";
 var lock=null;try{lock=JSON.parse(localStorage.getItem("wzOwnerLock")||"null")}catch(e){lock=null}
-var session=null,sites=[],settings={},comments=[];
+var session=null,sites=[],settings={},comments=[],allUsers=[],usersBackend=false;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},3200)}
@@ -239,6 +252,79 @@ async function count(table,ids){
  var d=await api("/rest/v1/"+table+"?select=id&site_id=in.("+ids.join(",")+")");
  return d.length;
 }
+
+function planBadge(plan,source){
+ var p=["free","pro","business"].indexOf(plan)>=0?plan:"free";
+ return '<span class="badge '+p+'">'+p.toUpperCase()+(source==="owner"?" (owner)":"")+"</span>";
+}
+function renderUsers(){
+ var q=($("userSearch").value||"").trim().toLowerCase();
+ var list=allUsers.filter(function(u){
+   if(!q)return true;
+   var hay=(u.email||"")+" "+(u.display_name||"")+" "+(u.sites||[]).map(function(s){return (s.name||"")+" "+(s.slug||"")}).join(" ");
+   return hay.toLowerCase().indexOf(q)>=0;
+ });
+ $("usersStatus").textContent=usersBackend
+   ?(list.length+" user(s)"+(q?" matching search":"")+" · total "+allUsers.length)
+   :$("usersStatus").textContent;
+ $("usersList").innerHTML=list.length?list.map(function(u){
+   var sitesHtml=(u.sites&&u.sites.length)
+     ?u.sites.map(function(s){return esc(s.name||s.slug||"Site")+" (?site="+esc(s.slug||"")+", "+(s.published?"Live":"Draft")+", "+esc(String(s.plan||"free").toUpperCase())+")"}).join("<br>")
+     :"No site yet";
+   var joined=u.created_at?String(u.created_at).slice(0,10):"";
+   return '<div class="user"><b>'+esc(u.email||"(no email)")+"</b> "+planBadge(u.plan,u.plan_source)
+     +(u.is_admin?' <span class="badge">OWNER</span>':"")
+     +'<div class="muted">Joined: '+esc(joined)+"<br>"+sitesHtml+"</div>"
+     +'<div class="ubar">'
+     +'<button class="freeBtn" data-uid="'+esc(u.user_id)+'" data-plan="pro" data-email="'+esc(u.email||"")+'">Make Pro FREE</button>'
+     +'<button class="freeBtn" data-uid="'+esc(u.user_id)+'" data-plan="business" data-email="'+esc(u.email||"")+'">Make Business FREE</button>'
+     +'<button class="revoke" data-uid="'+esc(u.user_id)+'" data-plan="free" data-email="'+esc(u.email||"")+'">Revoke &rarr; Free</button>'
+     +"</div></div>";
+ }).join(""):'<p class="muted">No users found.</p>';
+ Array.prototype.forEach.call($("usersList").querySelectorAll("button[data-uid]"),function(b){
+   b.addEventListener("click",function(){setUserPlan(b)});
+ });
+}
+async function loadUsers(){
+ if(!isOwner())return;
+ try{
+  var d=await api("/rest/v1/rpc/wz_admin_list_users",{method:"POST",body:{}});
+  allUsers=Array.isArray(d)?d:[];usersBackend=true;
+  renderUsers();
+ }catch(e){
+  usersBackend=false;allUsers=[];
+  var m=String(e&&e.message||e);
+  if(/wz_admin_list_users|PGRST202|404|function|schema cache/i.test(m)){
+    $("usersStatus").innerHTML="<b>Backend abhi ON nahi hai.</b> Sab users ko free upgrade / revoke karne ke liye ek SQL file tayyar hai (<b>admin-full-access.sql</b>). Aap ki approval ke baad woh Supabase mein run hogi, phir yahan sab users ayenge aur buttons chalenge. Tab tak sirf apni site ka plan neeche Subscription se badal sakte hain.";
+  }else if(/owner only|42501/i.test(m)){
+    $("usersStatus").textContent="Yeh account owner list mein nahi hai, is liye sab users nahi dikh sakte. Owner account (wazoraadmin) se sign in karein.";
+  }else{
+    $("usersStatus").textContent="Users load nahi hue: "+m;
+  }
+  $("usersList").innerHTML="";
+ }
+}
+async function setUserPlan(btn){
+ if(!isOwner())return toast("Owner only");
+ var uid=btn.getAttribute("data-uid"),plan=btn.getAttribute("data-plan"),email=btn.getAttribute("data-email")||"this user";
+ var what=plan==="free"?("Revoke kar ke "+email+" ko FREE kar dein?")
+   :(email+" ko FREE "+plan.toUpperCase()+" kar dein?");
+ if(!confirm(what))return;
+ btn.disabled=true;var old=btn.textContent;btn.textContent="Saving...";
+ try{
+  await api("/rest/v1/rpc/wz_admin_set_user_plan",{method:"POST",
+    body:{p_user_id:uid,p_plan:plan,p_note:"owner panel"}});
+  toast(plan==="free"?("Revoked \u2713 "+email+" ab FREE hai"):("Done \u2713 "+email+" ab FREE "+plan.toUpperCase()+" hai"));
+  await loadUsers();
+  if(session&&session.user&&String(session.user.id)===String(uid))await loadSettings();
+ }catch(e){
+  var m=String(e&&e.message||e);
+  toast(/wz_admin_set_user_plan|PGRST202|404|function|schema cache/i.test(m)
+    ?"Backend abhi ON nahi hai — pehle SQL approval/run baqi hai"
+    :"Save failed: "+m);
+ }finally{btn.disabled=false;btn.textContent=old}
+}
+
 async function loadAll(){
  if(!isOwner())return logout(true);
  sites=await api("/rest/v1/sites?select=*&owner_id=eq."+encodeURIComponent(session.user.id)+"&order=created_at.asc");
@@ -255,6 +341,7 @@ async function loadAll(){
  $("upgrades").innerHTML=ups.length?ups.map(function(c){
    return '<div class="msg"><b>'+esc(c.author_name||"User")+"</b> <span class=muted>"+esc(String(c.created_at||"").slice(0,10))+"</span><br>"+esc(c.body)+"</div>";
  }).join(""):'<p class="muted">No upgrade messages yet.</p>';
+ await loadUsers();
  await loadSettings();
 }
 async function loadSettings(){
@@ -342,6 +429,8 @@ $("logoutBtn").addEventListener("click",function(){logout()});
 $("refreshBtn").addEventListener("click",function(){loadAll().then(function(){toast("Refreshed ✓")}).catch(function(e){toast(e.message)})});
 $("siteSel").addEventListener("change",function(){loadSettings().catch(function(e){toast(e.message)})});
 $("saveBtn").addEventListener("click",save);
+$("usersBtn").addEventListener("click",function(){loadUsers()});
+$("userSearch").addEventListener("input",renderUsers);
 $("saveAiBtn").addEventListener("click",saveAi);
 ["aiProvider","aiModel","aiKey","aiBase"].forEach(function(id){$(id).addEventListener("input",aiLocalSave);$(id).addEventListener("change",aiLocalSave)});
 try{session=JSON.parse(localStorage.getItem("wzOwnerSession")||"null")}catch(e){session=null}
