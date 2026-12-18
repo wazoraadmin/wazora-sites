@@ -378,9 +378,9 @@ window.wzTemplates=function(){
  +'<p class="m">Ready-made website designs. Pick one, name your site, and edit everything after. '+T.length+' templates, 65 themes.</p>'
  +'<label>Search templates</label><input id="'+u+'Q" placeholder="Restaurant, shop, salon..." oninput="wzTplFilter(\''+u+'\',this.value)">'
  +'<div class="gr2" id="'+u+'Grid" style="gap:20px">'
- +T.map(function(t,i){return '<div class="cd wzTplCard" data-s="'+(t[0]+' '+t[1]+' '+t[7]).toLowerCase()+'" style="padding:0;overflow:hidden;margin-bottom:0">'
+ +T.map(function(t,i){return '<div class="cd wzTplCard" data-s="'+(t[0]+' '+t[1]+' '+t[6]).toLowerCase()+'" style="padding:0;overflow:hidden;margin-bottom:0">'
   +'<div class="pv" style="height:110px;padding:12px;color:#fff;background:linear-gradient(135deg,'+t[5]+','+t[4]+' 70%,'+t[5]+')"><b>'+t[1]+'</b><p style="margin:6px 0;opacity:.95">'+t[0]+'</p><span class="ba" style="background:#fff;color:#14202e">Start</span></div>'
-  +'<div style="padding:14px"><b>'+t[0]+' Template</b><p class="m">'+t[7]+'</p>'
+  +'<div style="padding:14px"><b>'+t[0]+' Template</b><p class="m">'+t[6]+'</p>'
   +'<p class="row"><button class="btn" onclick="wzTplUse(\''+u+'\','+i+')">Use template</button></p></div></div>'}).join('')
  +'</div><div id="'+u+'Out"></div></div>';
 };
@@ -392,7 +392,7 @@ window.wzTplUse=function(u,i){
  var esc=function(x){try{return q(x)}catch(e){return String(x).replace(/"/g,'&quot;')}};
  document.getElementById(u+'Out').innerHTML='<div class="cd" style="margin:16px 0;background:#fff;color:#14202e">'
  +'<h3 style="margin-top:0">'+t[0]+' template ready</h3>'
- +'<p><span class="ba ok">'+t[0]+'</span> <span class="ba">Theme: '+t[3]+'</span></p><p class="m">'+t[7]+'. Pages: '+plan.pages.map(function(x){return x.title}).join(', ')+' · Posts: '+plan.posts.length+'</p>'
+ +'<p><span class="ba ok">'+t[0]+'</span> <span class="ba">Theme: '+t[3]+'</span></p><p class="m">'+t[6]+'. Pages: '+plan.pages.map(function(x){return x.title}).join(', ')+' · Posts: '+plan.posts.length+'</p>'
  +'<label>Website name</label><input id="'+v+'Name" value="'+esc(plan.name)+'">'
  +'<label>Site address</label><input id="'+v+'Slug" value="'+esc(plan.slug)+'" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9-]/g,\'-\')">'
  +'<label>Tagline / pehli line (apne hisab se badlein)</label><input id="'+v+'Hero" value="'+esc(plan.hero)+'">'
