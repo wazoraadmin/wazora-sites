@@ -456,13 +456,16 @@ nav #a0 .btn,nav #a1 .btn{border-radius:14px!important}
 @media(max-width:560px){.wz98btn{flex:1 1 140px}}
 </style>
 <script>
-/* v98 Visitor analytics + Auto backup (original Wazora code).
-   Visitors: a public ?site=slug visit records ONE row per browser per
-   site per day through the existing comments submit path (published
-   sites only, unapproved, hidden from Messages). No name, no IP; only
-   date + referring site host. Honest limit: anyone could fake a visit
-   row, so counts are a guide, not proof; a proper visits table/RPC
-   needs owner-approved SQL later (analytics.sql prepared, not run).
+/* v98 Visitor analytics + Auto backup, v118 backend wiring
+   (original Wazora code). Visitors: a public ?site=slug visit records
+   ONE row per browser per site per day. v118: analytics.sql has been
+   run (owner-approved), so visits go to the dedicated site_visits
+   table via wz_track_visit (published sites only, raw rows not
+   readable by the public, owner reads aggregates via wz_my_visits).
+   If the RPC fails, the old comments path / local copy is the
+   fallback, and counts fall back the same way. No name, no IP; only
+   date + referring site host. Honest limit: anyone could fake a
+   visit, so counts are a guide, not proof.
    Auto backup: daily/weekly snapshot in this browser (secrets stripped,
    same as manual Backup), downloadable + one-click restore. It is a
    browser copy, not a server backup. Guarded: never crashes the app,
@@ -473,19 +476,36 @@ function esc(v){return txt(v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','
 function today(){return new Date().toISOString().slice(0,10)}
 function refHost(){try{if(!document.referrer)return 'direct';var h=new URL(document.referrer).hostname;return h&&h!==location.hostname?h:'direct'}catch(e){return 'direct'}}
 /* ---- record a public visit ---- */
+function rpcHeaders(){var h={apikey:qq,'Content-Type':'application/json'};
+ try{h.Authorization='Bearer '+((typeof ss!=='undefined'&&ss&&ss.tk)||qq)}catch(e){h.Authorization='Bearer '+qq}
+ return h}
 window.wzTrackVisit=function(slug,siteId){
  try{
   slug=txt(slug); if(!slug)return;
   var key='wzVisitDay:'+slug;
   try{if(localStorage.getItem(key)===today())return;localStorage.setItem(key,today())}catch(e){}
-  var body='[Visit] '+slug+' | '+today()+' | '+refHost();
-  if(siteId&&typeof bv==='function'&&!/^demo-/.test(String(siteId))){
-    bv(siteId,'Wazora Analytics',body).catch(function(){});
-  }else{
-    var r=[];try{r=JSON.parse(localStorage.getItem('wzVisitsLocal')||'[]')}catch(e){}
-    r.push({slug:slug,date:today(),ref:refHost()});
-    try{localStorage.setItem('wzVisitsLocal',JSON.stringify(r.slice(-500)))}catch(e){}
+  var ref=refHost();
+  function fallback(){
+   try{
+    var body='[Visit] '+slug+' | '+today()+' | '+ref;
+    if(siteId&&typeof bv==='function'&&!/^demo-/.test(String(siteId))){
+      bv(siteId,'Wazora Analytics',body).catch(function(){});
+    }else{
+      var r=[];try{r=JSON.parse(localStorage.getItem('wzVisitsLocal')||'[]')}catch(e){}
+      r.push({slug:slug,date:today(),ref:ref});
+      try{localStorage.setItem('wzVisitsLocal',JSON.stringify(r.slice(-500)))}catch(e){}
+    }
+   }catch(e){}
   }
+  /* v118: dedicated backend first; RPC itself refuses unpublished
+     slugs (returns false), then old path keeps the count. */
+  if(typeof M!=='undefined'&&typeof qq!=='undefined'&&window.fetch){
+    fetch(M+'/rest/v1/rpc/wz_track_visit',{method:'POST',headers:rpcHeaders(),
+      body:JSON.stringify({p_slug:slug,p_referrer_host:ref})})
+     .then(function(r){return r.ok?r.json():null})
+     .then(function(ok){if(ok!==true)fallback()})
+     .catch(function(){fallback()});
+  }else fallback();
  }catch(e){}
 };
 /* public page: ?site=slug -> resolve site id, then track once */
@@ -497,7 +517,7 @@ try{
      if(id)wzTrackVisit(slug,id);
      else if(typeof F==='function'&&typeof CN!=='undefined'){
        F(CN,'select=id&slug=eq.'+encodeURIComponent(slug)+'&published=eq.true')
-        .then(function(a){if(a&&a[0])wzTrackVisit(slug,a[0].id)}).catch(function(){wzTrackVisit(slug,'')});
+        .then(function(a){if(a&&a[0])wzTrackVisit(slug,a[0].id)}).catch(function(){wzTrackVisit(slug,'')}); /* no row = unpublished/unknown slug: no count */
      }else wzTrackVisit(slug,'');
    }catch(e){}},1200);
  }
@@ -528,22 +548,63 @@ window.wzVisitStats=function(){
   top:Object.keys(refs).sort(function(a,b){return refs[b]-refs[a]}).slice(0,3)
         .map(function(k){return k+' ('+refs[k]+')'})};
 };
+/* v118: owner-only backend aggregates; null on any failure so the
+   caller keeps the old comments/local counts. Cached per site. */
+var _wzBkCache={};
+window.wzVisitStatsBackend=function(cb){
+ try{
+  var site=null;try{site=he()}catch(e){}
+  if(!site||!site.id||/^demo-/.test(String(site.id))||
+     typeof M==='undefined'||typeof qq==='undefined'||
+     typeof ss==='undefined'||!ss||!ss.tk||!window.fetch){cb(null);return}
+  if(_wzBkCache[site.id]){cb(_wzBkCache[site.id]);return}
+  fetch(M+'/rest/v1/rpc/wz_my_visits',{method:'POST',headers:rpcHeaders(),
+    body:JSON.stringify({p_site_id:site.id})})
+   .then(function(r){return r.ok?r.json():null})
+   .then(function(d){
+     if(!d||typeof d!=='object'){cb(null);return}
+     var top=(d.top_referrers||[]).map(function(x){
+       return txt(x&&x.host)+' ('+(+x.n||0)+')'}).filter(function(x){return x.charAt(0)!==' '});
+     var out={total:+d.total||0,today:+d.today||0,week:+d.week||0,top:top,backend:true};
+     _wzBkCache[site.id]=out;cb(out);
+   })
+   .catch(function(){cb(null)});
+ }catch(e){cb(null)}
+};
+function visitorsCardHTML(s,src){
+ return '<h3>\u{1F440} Visitors</h3>'
+  +'<p class="wz98m">Aap ki website par aane walon ki ginti. Ek visitor ek din mein ek dafa gina jata hai.'+(src?' '+esc(src):'')+'</p>'
+  +'<div class="wz98grid">'
+  +'<div class="wz98stat"><b>'+s.today+'</b><span>Aaj</span></div>'
+  +'<div class="wz98stat"><b>'+s.week+'</b><span>Last 7 din</span></div>'
+  +'<div class="wz98stat"><b>'+s.total+'</b><span>Total</span></div></div>'
+  +(s.top.length?'<p class="wz98m">Kahan se aaye: '+esc(s.top.join(' \u00b7 '))+'</p>'
+                :'<p class="wz98m">Abhi koi visit nahi. Site publish kar ke link share karein, ginti yahan ayegi.</p>');
+}
 function renderVisitors(){
  try{
   if(typeof lv!=='function'||!lv())return;
   var d=document.getElementById('dV');
-  if(!d||d.hidden||document.getElementById('wzVisitors'))return;
-  var s=wzVisitStats(),card=document.createElement('div');
-  card.id='wzVisitors';card.className='c wz98';
-  card.innerHTML='<h3>\u{1F440} Visitors</h3>'
-   +'<p class="wz98m">Aap ki website par aane walon ki ginti. Ek visitor ek din mein ek dafa gina jata hai.</p>'
-   +'<div class="wz98grid">'
-   +'<div class="wz98stat"><b>'+s.today+'</b><span>Aaj</span></div>'
-   +'<div class="wz98stat"><b>'+s.week+'</b><span>Last 7 din</span></div>'
-   +'<div class="wz98stat"><b>'+s.total+'</b><span>Total</span></div></div>'
-   +(s.top.length?'<p class="wz98m">Kahan se aaye: '+esc(s.top.join(' · '))+'</p>'
-                 :'<p class="wz98m">Abhi koi visit nahi. Site publish kar ke link share karein, ginti yahan ayegi.</p>');
+  if(!d||d.hidden)return;
+  var site=null;try{site=he()}catch(e){}
+  var sid=site?String(site.id||''):''; 
+  var old=document.getElementById('wzVisitors');
+  if(old&&old.getAttribute('data-site')===sid)return;
+  if(old)old.remove();
+  var card=document.createElement('div');
+  card.id='wzVisitors';card.className='c wz98';card.setAttribute('data-site',sid);
+  card.innerHTML=visitorsCardHTML(wzVisitStats(),'');
   d.appendChild(card);
+  /* v118: backend counts replace the fallback when they arrive;
+     on failure the old comments/local counts stay on screen. */
+  wzVisitStatsBackend(function(bs){
+    try{
+      if(!bs)return;
+      var c=document.getElementById('wzVisitors');
+      if(c&&c.getAttribute('data-site')===sid)
+        c.innerHTML=visitorsCardHTML(bs,'(Pakki ginti: server se)');
+    }catch(e){}
+  });
  }catch(e){}
 }
 /* ---- auto backup (browser snapshot) ---- */
@@ -551,7 +612,7 @@ function snap(){
  var site=null;try{site=he()}catch(e){} if(!site)return null;
  var st={};try{st=JSON.parse(JSON.stringify(O()||{}))}catch(e){}
  delete st.ai;delete st.paypal;
- return {app:'wazora-sites',version:117,autoBackupAt:new Date().toISOString(),
+ return {app:'wazora-sites',version:118,autoBackupAt:new Date().toISOString(),
   aa:site,pa:(E.pa||[]).filter(function(x){return x.aa===site.id}),
   po:(E.po||[]).filter(function(x){return x.aa===site.id}),
   menus:(E.menus||[]).filter(function(x){return x.aa===site.id}),
@@ -619,7 +680,31 @@ function renderTools(force){
   d.appendChild(card);
  }catch(e){}
 }
-function renderAll(){renderVisitors();renderTools(false)}
+function renderToolsVisitors(){
+ try{
+  if(typeof lv!=='function'||!lv())return;
+  var d=document.getElementById('oV');
+  if(!d||d.hidden)return;
+  var site=null;try{site=he()}catch(e){}
+  var sid=site?String(site.id||''):'';
+  var old=document.getElementById('wzVisitorsTools');
+  if(old&&old.getAttribute('data-site')===sid)return;
+  if(old)old.remove();
+  var card=document.createElement('div');
+  card.id='wzVisitorsTools';card.className='c wz98';card.setAttribute('data-site',sid);
+  card.innerHTML=visitorsCardHTML(wzVisitStats(),'');
+  d.appendChild(card);
+  wzVisitStatsBackend(function(bs){
+    try{
+      if(!bs)return;
+      var c=document.getElementById('wzVisitorsTools');
+      if(c&&c.getAttribute('data-site')===sid)
+        c.innerHTML=visitorsCardHTML(bs,'(Pakki ginti: server se)');
+    }catch(e){}
+  });
+ }catch(e){}
+}
+function renderAll(){renderVisitors();renderTools(false);renderToolsVisitors()}
 try{
  ['dV','oV'].forEach(function(id){
   var el=document.getElementById(id);
