@@ -10672,4 +10672,74 @@ try{var el=document.getElementById('oV');
 render();setTimeout(render,600);setTimeout(render,2000);
 }catch(e){}})();
 </script>
+
+<style>
+.wzAcctChk{background:linear-gradient(135deg,#eff6ff,#dbeafe)!important;color:#1e3a8a!important;border:2px solid #2563eb!important;overflow-wrap:anywhere}
+.wzAcctChk h3{color:#1d4ed8!important;margin-top:0}
+.wzAcctChk .wzSm{color:#1e3a8a!important}
+.wzAcctChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #bfdbfe}
+.wzAcctChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#1e3a8a!important}
+.wzAcctChk .wzSwarn{color:#1d4ed8!important;font-weight:700;font-size:13px}
+.wzAcctChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzAcctChk .wzSbtn{background:#2563eb!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v259 Accountant checker (original Wazora code): read-only check
+   of the current site's LIVE pages/posts - accountant / tax-VAT ka offer without rabta, qeemat ya service detail loses gahaks.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:accountant|accounting|bookkeeping|tax return|vat filing|audit|hisab kitab)\b/i.test(text)
+   ||/(?:محاسب|حساب کتاب|ٹیکس)/.test(text);
+ var rabta=/\b(?:whatsapp|call|phone|rabta)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var qeemat=/\b(?:qeemat|price|rate|charges|aed|dirham|rupee|rs|discount|offer|per month)\b/i.test(text)
+   ||/(?:قیمت|روپے|درہم)/.test(text);
+ var detail=/\b(?:monthly|yearly|company|business|deadline|timing|time|vat filing|tax return)\b/i.test(text)
+   ||/(?:کمپنی|کاروبار|وقت)/.test(text);
+ if(claim&&!rabta)
+  add('Accountant ka likha hai lekin rabta nahi - WhatsApp/call number saaf likh dein');
+ if(claim&&!qeemat)
+  add('Accountant ka likha hai lekin qeemat nahi - monthly/yearly fees ya qeemat saaf likh dein');
+ if(claim&&!detail)
+  add('Accountant ka likha hai lekin service detail nahi - VAT/tax filing, bookkeeping ya audit mein se kya karte hain, company/business ke liye hai ya nahi, aur timing/deadline saaf likh dein');
+ return out}
+window.wzAcctGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzAcctChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzAcctChk';card.className='c wzAcctChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>🧾 Accountant checker (rabta, qeemat, service detail?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Accountant ka likha ho lekin rabta, qeemat ya service detail na ho to gahak doosre accountant ke paas chala jata hai. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">⚠ '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzAcctGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">✅ Sab theek hai - live page/post mein accountant ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
 </body></html>
