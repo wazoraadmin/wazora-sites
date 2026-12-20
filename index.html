@@ -11582,4 +11582,74 @@ try{var el=document.getElementById('oV');
 render();setTimeout(render,600);setTimeout(render,2000);
 }catch(e){}})();
 </script>
+
+<style>
+.wzBikeChk{background:linear-gradient(135deg,#ecfeff,#cffafe)!important;color:#164e63!important;border:2px solid #0e7490!important;overflow-wrap:anywhere}
+.wzBikeChk h3{color:#155e75!important;margin-top:0}
+.wzBikeChk .wzSm{color:#164e63!important}
+.wzBikeChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #a5f3fc}
+.wzBikeChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#164e63!important}
+.wzBikeChk .wzSwarn{color:#155e75!important;font-weight:700;font-size:13px}
+.wzBikeChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzBikeChk .wzSbtn{background:#0e7490!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v272 Motorcycle checker (original Wazora code): read-only check
+   of the current site's LIVE pages/posts - motorcycle repair ka offer without rabta, fees ya kaam ki detail loses customers.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:motorcycle repair|motorbike repair|bike repair|motorcycle workshop|bike workshop|motorcycle mechanic)\b/i.test(text)
+   ||/(?:موٹر سائیکل|بائیک ریپیئر)/.test(text);
+ var rabta=/\b(?:whatsapp|call|phone|rabta)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var fees=/\b(?:qeemat|price|rate|fees|fee|aed|dirham|rupee|rs|discount|offer)\b/i.test(text)
+   ||/(?:قیمت|فیس|روپے|درہم)/.test(text);
+ var detail=/\b(?:engine|tyre|tire|battery|brake|chain|spare parts|parts|oil change|puncture|home service|pickup)\b/i.test(text)
+   ||/(?:انجن|ٹائر|بیٹری)/.test(text);
+ if(claim&&!rabta)
+  add('Motorcycle repair ka likha hai lekin rabta nahi - WhatsApp/call number saaf likh dein');
+ if(claim&&!fees)
+  add('Motorcycle repair ka likha hai lekin fees nahi - har kaam ki fees/qeemat saaf likh dein');
+ if(claim&&!detail)
+  add('Motorcycle repair ka likha hai lekin kaam ki detail nahi - engine, tyre, battery, brake, spare parts detail saaf likh dein');
+ return out}
+window.wzBikeGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzBikeChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzBikeChk';card.className='c wzBikeChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>🏍️ Motorcycle Repair checker (rabta, fees, kaam?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Motorcycle repair ka likha ho lekin rabta, fees ya kaam ki detail na ho to customer doosri jagah chala jata hai. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">⚠ '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzBikeGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">✅ Sab theek hai - live page/post mein motorcycle repair ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
 </body></html>
