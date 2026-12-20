@@ -8186,4 +8186,222 @@ try{var el=document.getElementById('oV');
 render();setTimeout(render,600);setTimeout(render,2000);
 }catch(e){}})();
 </script>
+
+<style>
+.wzAcChk{background:linear-gradient(135deg,#f0f9ff,#e0f2fe)!important;color:#0c4a6e!important;border:2px solid #0284c7!important;overflow-wrap:anywhere}
+.wzAcChk h3{color:#0369a1!important;margin-top:0}
+.wzAcChk .wzSm{color:#0369a1!important}
+.wzAcChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #bae6fd}
+.wzAcChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#0c4a6e!important}
+.wzAcChk .wzSwarn{color:#b45309!important;font-weight:700;font-size:13px}
+.wzAcChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzAcChk .wzSbtn{background:#0284c7!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v223 AC Repair checker (original Wazora code): read-only check of the
+   current site's LIVE pages/posts - AC repair/service without rabta,
+   rate ya area/visit detail loses booking calls.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:ac repair|ac service|ac technician|air ?condition(?:er|ing)? (?:repair|service)|gas refill|ac installation)\b/i.test(text)
+   ||/(?:اے سی مرمت|اے سی سروس|گیس ریفل)/.test(text);
+ var rabta=/\b(?:whatsapp|call|phone|rabta|booking|quote lein)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ|بکنگ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var rate=/\b(?:rate|qeemat|fees?|price|charges?|package|rupee|rs|aed|dirham)\b/i.test(text)
+   ||/(?:قیمت|ریٹ|چارج|روپے|درہم)/.test(text)
+   ||/(?:rs|aed|dirham|rupee)\s*\d+/i.test(text);
+ var detail=/\b(?:area|ilaka|visit|same day|ghar|office|villa|flat|warranty|guarantee)\b/i.test(text)
+   ||/(?:علاقہ|گھر|دفتر|گارنٹی|وارنٹی)/.test(text);
+ if(claim&&!rabta)
+  add('AC repair/service ka likha hai lekin rabta nahi - WhatsApp/call number saaf likh dein');
+ if(claim&&!rate)
+  add('AC repair/service ka likha hai lekin rate nahi - service/gas refill ka rate saaf likh dein');
+ if(claim&&!detail)
+  add('AC repair/service ka likha hai lekin area/visit detail nahi - kis area mein aate hain aur visit kab hoti hai, saaf likh dein');
+ return out}
+window.wzAcGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzAcChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzAcChk';card.className='c wzAcChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>❄️ AC Repair checker (rabta, rate, area?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">AC repair/service ka likha ho lekin rabta, rate ya area/visit detail na ho to customer booking nahi karta. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">⚠ '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzAcGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">✅ Sab theek hai - live page/post mein AC repair ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
+
+<style>
+.wzCarWashChk{background:linear-gradient(135deg,#ecfeff,#cffafe)!important;color:#164e63!important;border:2px solid #0891b2!important;overflow-wrap:anywhere}
+.wzCarWashChk h3{color:#0e7490!important;margin-top:0}
+.wzCarWashChk .wzSm{color:#0e7490!important}
+.wzCarWashChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #a5f3fc}
+.wzCarWashChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#164e63!important}
+.wzCarWashChk .wzSwarn{color:#b45309!important;font-weight:700;font-size:13px}
+.wzCarWashChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzCarWashChk .wzSbtn{background:#0891b2!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v224 Car Wash checker (original Wazora code): read-only check of the
+   current site's LIVE pages/posts - car wash service without rabta,
+   rate ya timing/pickup detail loses booking calls.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:car wash|car detailing|auto detailing|gari dhulai|car polish|interior cleaning)\b/i.test(text)
+   ||/(?:کار واش|گاڑی دھلائی|کار پالش)/.test(text);
+ var rabta=/\b(?:whatsapp|call|phone|rabta|booking|quote lein)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ|بکنگ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var rate=/\b(?:rate|qeemat|fees?|price|charges?|package|rupee|rs|aed|dirham)\b/i.test(text)
+   ||/(?:قیمت|ریٹ|چارج|روپے|درہم)/.test(text)
+   ||/(?:rs|aed|dirham|rupee)\s*\d+/i.test(text);
+ var detail=/\b(?:timing|time|khula|band|pickup|drop|home service|appointment|booking)\b/i.test(text)
+   ||/(?:وقت|ٹائمنگ|پک اپ|کھلا)/.test(text)
+   ||/\d{1,2}\s*(?:am|pm|baje)/i.test(text);
+ if(claim&&!rabta)
+  add('Car wash ka likha hai lekin rabta nahi - WhatsApp/call number saaf likh dein');
+ if(claim&&!rate)
+  add('Car wash ka likha hai lekin rate nahi - wash/detailing ka rate saaf likh dein');
+ if(claim&&!detail)
+  add('Car wash ka likha hai lekin timing/pickup detail nahi - khulne ka waqt aur pickup/drop ka tareeqa saaf likh dein');
+ return out}
+window.wzCarWashGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzCarWashChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzCarWashChk';card.className='c wzCarWashChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>🚗 Car Wash checker (rabta, rate, timing?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Car wash ka likha ho lekin rabta, rate ya timing/pickup detail na ho to customer booking nahi karta. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">⚠ '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzCarWashGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">✅ Sab theek hai - live page/post mein car wash ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
+
+<style>
+.wzTravelChk{background:linear-gradient(135deg,#f5f3ff,#ede9fe)!important;color:#4c1d95!important;border:2px solid #7c3aed!important;overflow-wrap:anywhere}
+.wzTravelChk h3{color:#6d28d9!important;margin-top:0}
+.wzTravelChk .wzSm{color:#6d28d9!important}
+.wzTravelChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #ddd6fe}
+.wzTravelChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#4c1d95!important}
+.wzTravelChk .wzSwarn{color:#b45309!important;font-weight:700;font-size:13px}
+.wzTravelChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzTravelChk .wzSbtn{background:#7c3aed!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v225 Travel Agency checker (original Wazora code): read-only check of the
+   current site's LIVE pages/posts - travel/umrah package without rabta,
+   rate ya date/destination detail loses booking calls.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:travel agency|umrah package|hajj package|tour package|holiday package|travel package)\b/i.test(text)
+   ||/(?:ٹریول ایجنسی|عمرہ پیکیج|حج پیکیج|ٹور پیکیج)/.test(text);
+ var rabta=/\b(?:whatsapp|call|phone|rabta|booking|quote lein)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ|بکنگ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var rate=/\b(?:rate|qeemat|fees?|price|charges?|rupee|rs|aed|dirham)\b/i.test(text)
+   ||/(?:قیمت|ریٹ|چارج|روپے|درہم)/.test(text)
+   ||/(?:rs|aed|dirham|rupee)\s*\d+/i.test(text);
+ var detail=/\b(?:date|dates|destination|hotel|visa|flight|departure|nights|days)\b/i.test(text)
+   ||/(?:تاریخ|ہوٹل|ویزا|فلائٹ|راتیں)/.test(text)
+   ||/\d{1,2}\s*(?:am|pm|baje)/i.test(text);
+ if(claim&&!rabta)
+  add('Travel package ka likha hai lekin rabta nahi - WhatsApp/call number saaf likh dein');
+ if(claim&&!rate)
+  add('Travel package ka likha hai lekin rate nahi - package ka rate saaf likh dein');
+ if(claim&&!detail)
+  add('Travel package ka likha hai lekin date/destination detail nahi - safar ki tareekh, jagah aur hotel/visa detail saaf likh dein');
+ return out}
+window.wzTravelGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzTravelChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzTravelChk';card.className='c wzTravelChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>✈️ Travel Agency checker (rabta, rate, date?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Travel/umrah package ka likha ho lekin rabta, rate ya date/destination detail na ho to customer booking nahi karta. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">⚠ '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzTravelGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">✅ Sab theek hai - live page/post mein travel package ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
 </body></html>
