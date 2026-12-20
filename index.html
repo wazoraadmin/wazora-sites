@@ -8830,4 +8830,75 @@ try{var el=document.getElementById('oV');
 render();setTimeout(render,600);setTimeout(render,2000);
 }catch(e){}})();
 </script>
+
+<style>
+.wzParcelChk{background:linear-gradient(135deg,#fffbeb,#fef3c7)!important;color:#451a03!important;border:2px solid #d97706!important;overflow-wrap:anywhere}
+.wzParcelChk h3{color:#92400e!important;margin-top:0}
+.wzParcelChk .wzSm{color:#92400e!important}
+.wzParcelChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #fcd34d}
+.wzParcelChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#451a03!important}
+.wzParcelChk .wzSwarn{color:#b45309!important;font-weight:700;font-size:13px}
+.wzParcelChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzParcelChk .wzSbtn{background:#d97706!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v232 Courier/Parcel checker (original Wazora code): read-only check
+   of the current site's LIVE pages/posts - courier/parcel offer
+   without rabta, rate ya area/tracking detail loses customers.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:courier|parcel|shipment|cargo service|parcel delivery)\b/i.test(text)
+   ||/(?:کورئیر|پارسل)/.test(text);
+ var rabta=/\b(?:whatsapp|call|phone|rabta|book|booking)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var rate=/\b(?:rate|qeemat|price|charges|aed|dirham|rupee|rs|package|estimate)\b/i.test(text)
+   ||/(?:قیمت|ریٹ|روپے|درہم)/.test(text);
+ var detail=/\b(?:area|city|shehar|tracking|track|cod|same day|next day|din|days|weight|kg)\b/i.test(text)
+   ||/(?:شہر|علاقہ|ٹریکنگ)/.test(text);
+ if(claim&&!rabta)
+  add('Courier/parcel ka likha hai lekin rabta nahi - booking ke liye WhatsApp/call number saaf likh dein');
+ if(claim&&!rate)
+  add('Courier/parcel ka likha hai lekin rate nahi - qeemat ya package rate saaf likh dein');
+ if(claim&&!detail)
+  add('Courier/parcel ka likha hai lekin area/tracking detail nahi - kis shehar/area tak, kitne din mein aur tracking hai ya nahi saaf likh dein');
+ return out}
+window.wzParcelGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzParcelChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzParcelChk';card.className='c wzParcelChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>📦 Courier/Parcel checker (rabta, rate, area/tracking?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Courier/parcel ka likha ho lekin rabta, rate ya area/tracking detail na ho to customer booking nahi karta. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">⚠ '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzParcelGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">✅ Sab theek hai - live page/post mein courier/parcel ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
 </body></html>
