@@ -7679,4 +7679,77 @@ if(window.MutationObserver)new MutationObserver(fix).observe(document.body,{chil
 fix();setTimeout(fix,600);setTimeout(fix,2000);
 }catch(e){}})();
 </script>
+
+<style>
+.wzDawaiChk{background:linear-gradient(135deg,#fdf2f8,#fff7ed)!important;color:#3b0764!important;border:2px solid #a21caf!important;overflow-wrap:anywhere}
+.wzDawaiChk h3{color:#86198f!important;margin-top:0}
+.wzDawaiChk .wzSm{color:#581c87!important}
+.wzDawaiChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #f0abfc}
+.wzDawaiChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#3b0764!important}
+.wzDawaiChk .wzSwarn{color:#b45309!important;font-weight:700;font-size:13px}
+.wzDawaiChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzDawaiChk .wzSbtn{background:#a21caf!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v216 Pharmacy/Dawai checker (original Wazora code): read-only check of
+   the current site's LIVE pages/posts - a pharmacy/medicine page without
+   opening time, delivery/contact or a prescription note leaves the
+   customer unsure. Drafts and other sites excluded; nothing is changed.
+   No medical advice is given, only missing business details are flagged. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:pharmacy|chemist|dawai|medicine|medical store|dawa khana)\b/i.test(text)
+   ||/(?:فارمیسی|دوائی|دوا خانہ|میڈیکل اسٹور)/.test(text);
+ var time=/\b(?:24 ?ghante|24\/7|khula|timing|waqt|subah|raat|am|pm)\b/i.test(text)
+   ||/(?:۲۴ گھنٹے|کھلا|وقت|صبح|رات)/.test(text)
+   ||/\d{1,2}\s*(?::\d{2})?\s*(?:am|pm|baje)/i.test(text);
+ var book=/\b(?:whatsapp|call|phone|rabta|delivery|ghar par|address|pata)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ|ڈیلیوری|پتہ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var parchi=/\b(?:prescription|parchi|doctor ki parchi|nuskha)\b/i.test(text)
+   ||/(?:نسخہ|پرچی|ڈاکٹر)/.test(text);
+ if(claim&&!time)
+  add('Pharmacy/dawai ka likha hai lekin khulne ka waqt nahi - timing ya 24 ghante saaf likh dein');
+ if(claim&&!book)
+  add('Pharmacy/dawai ka likha hai lekin delivery/rabta nahi - WhatsApp/call aur pata saaf likh dein');
+ if(claim&&!parchi)
+  add('Pharmacy/dawai ka likha hai lekin doctor ki parchi (prescription) ka note nahi - parchi wali dawai ka note saaf likh dein');
+ return out}
+window.wzDawaiGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzDawaiChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzDawaiChk';card.className='c wzDawaiChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>\uD83D\uDC8A Pharmacy/Dawai checker (waqt, delivery, parchi?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Pharmacy/dawai ka likha ho lekin khulne ka waqt, delivery/rabta ya doctor ki parchi ka note na ho to gahak pareshan hota hai. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">\u26A0 '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzDawaiGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">\u2705 Sab theek hai - live page/post mein pharmacy/dawai ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
 </body></html>
