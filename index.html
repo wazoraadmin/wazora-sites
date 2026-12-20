@@ -7337,6 +7337,36 @@ if(window.MutationObserver)new MutationObserver(add).observe(document.body,{chil
 add();
 }catch(e){}})();
 </script>
+<script>
+/* v212 trial card saaf (original Wazora code): har plan card ki alag
+   pehchan, aaj shuru ho to pehli katauti ki misaal tareekh, aur cancel
+   ke saaf steps. Button band hi rahega jab tak asal PayPal plan ID aur
+   server/webhook tayyar na ho. */
+(function(){try{
+function fmt(d){try{return d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d.toDateString()}}
+function fix(){try{
+ var cards=document.querySelectorAll(".wzTrialCard");
+ for(var i=0;i<cards.length;i++){var c=cards[i];
+  if(c.getAttribute("data-wz212"))continue;
+  var box=c.parentNode,h=box?box.querySelector("h2"):null;
+  var m=h?/Wazora (Pro|Business)/.exec(h.textContent||""):null;
+  var plan=m?m[1]:"Pro";
+  c.id="wzTrialCard"+plan;
+  c.setAttribute("data-wz212","1");
+  c.setAttribute("aria-label",plan+" 7-day free trial");
+  var end=new Date(Date.now()+7*86400000);
+  var extra=document.createElement("div");
+  extra.innerHTML="<p><b>Misaal:</b> agar trial aaj shuru ho to pehli katauti <b>"+fmt(end)+"</b> ko hogi. Us se pehle cancel kar dein to koi paisa nahi katega.</p>"
+   +"<details><summary><b>Cancel kaise karein?</b></summary>"
+   +"<p>PayPal app ya website kholein, Settings mein Payments / Automatic payments mein Wazora chunein, phir Cancel dabayein. Cancel ke baad trial ke baqi din plan chalta rahega, phir khud band ho jayega aur paisa nahi katega.</p></details>";
+  var btn=c.querySelector("button");
+  if(btn)c.insertBefore(extra,btn);else c.appendChild(extra);
+ }
+}catch(e){}}
+if(window.MutationObserver)new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});
+fix();
+}catch(e){}})();
+</script>
 <script>try{window.$=$;window.Z=Z;window.LS=LS;window.lv=lv;window.du=du;Object.defineProperty(window,"E",{get:function(){return E}})}catch(e){}</script><style>/* v127: launch countdown styles — gate page only, before access code */
 .wzLaunch{box-sizing:border-box;background:linear-gradient(135deg,#0b3556,#0b6fc0 55%,#12b5d6);color:#fff;border-radius:1.4em;padding:26px 22px;margin:0 0 20px;text-align:center;box-shadow:0 14px 34px #0b355640;overflow-wrap:anywhere}
 .wzLaunch h2{margin:0 0 6px;font-size:clamp(24px,4.5vw,36px);color:#fff}
