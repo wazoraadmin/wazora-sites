@@ -251,11 +251,12 @@ async function callProxy(prompt,attempt){
   try{
     var r=await fetch('https://wwqoqvbgckytryfgdvzv.supabase.co/functions/v1/ai-proxy',{
       method:'POST',signal:ctl?ctl.signal:undefined,mode:'cors',credentials:'omit',
-      headers:{'Content-Type':'application/json','Authorization':'Bearer '+sessionToken(),'apikey':'sb_publishable_P9EOHdzszf9cWFCOPPP71Q_HI_SqJpD','x-client-info':'wazora-sites-v299'},
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+sessionToken(),'apikey':'sb_publishable_P9EOHdzszf9cWFCOPPP71Q_HI_SqJpD','x-client-info':'wazora-sites-v300'},
       body:JSON.stringify({prompt:ask(prompt)})});
     var j=await r.json().catch(function(){return{}});
     if(r.status===429) throw new Error('Your daily Real AI limit is finished for today. Upgrade your plan for more, or use the smart builder below.');
-    if(r.status===503) throw new Error('Real AI is not switched on yet. Using the smart builder instead.');
+    if(r.status===503&&!j.busy) throw new Error('Real AI is not switched on yet. Using the smart builder instead.');
+    if(j.busy) throw new Error('AI provider is busy right now (high demand'+(j.providerStatus?', error '+j.providerStatus:'')+'). Please try again in a few minutes.');
     if(!r.ok) throw new Error(j.error||('Real AI server error '+r.status));
     var m=String(j.text||'').match(/\{[\s\S]*\}/);
     if(!m) throw new Error('Real AI returned no website data');
