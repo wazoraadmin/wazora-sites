@@ -8404,4 +8404,146 @@ try{var el=document.getElementById('oV');
 render();setTimeout(render,600);setTimeout(render,2000);
 }catch(e){}})();
 </script>
+
+<style>
+.wzPropertyChk{background:linear-gradient(135deg,#ecfeff,#cffafe)!important;color:#164e63!important;border:2px solid #0891b2!important;overflow-wrap:anywhere}
+.wzPropertyChk h3{color:#0e7490!important;margin-top:0}
+.wzPropertyChk .wzSm{color:#0e7490!important}
+.wzPropertyChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #a5f3fc}
+.wzPropertyChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#164e63!important}
+.wzPropertyChk .wzSwarn{color:#b45309!important;font-weight:700;font-size:13px}
+.wzPropertyChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzPropertyChk .wzSbtn{background:#0891b2!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v226 Real Estate/Property checker (original Wazora code): read-only check
+   of the current site's LIVE pages/posts - property/flat/plot ki offer
+   without rabta, rate ya area/location detail loses serious buyers.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:real estate|property for sale|property for rent|flat for rent|flat for sale|house for sale|house for rent|plot for sale|apartment for rent|villa for sale)\b/i.test(text)
+   ||/(?:پراپرٹی|فلیٹ کرایہ|پلاٹ برائے فروخت|مکان برائے فروخت)/.test(text);
+ var rabta=/\b(?:whatsapp|call|phone|rabta|visit|viewing)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var rate=/\b(?:rate|qeemat|price|rent is|kiraya|aed|dirham|rupee|rs|lakh|crore)\b/i.test(text)
+   ||/(?:قیمت|ریٹ|کرایہ|روپے|درہم|لاکھ)/.test(text);
+ var detail=/\b(?:area|location|address|marla|sqft|sq ft|bedroom|bedrooms|floor|near)\b/i.test(text)
+   ||/(?:علاقہ|پتہ|مرلہ|قریب)/.test(text);
+ if(claim&&!rabta)
+  add('Property ka likha hai lekin rabta nahi - WhatsApp/call number saaf likh dein');
+ if(claim&&!rate)
+  add('Property ka likha hai lekin rate nahi - qeemat ya kiraya saaf likh dein');
+ if(claim&&!detail)
+  add('Property ka likha hai lekin area/location detail nahi - jagah, size aur kamron ki detail saaf likh dein');
+ return out}
+window.wzPropertyGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzPropertyChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzPropertyChk';card.className='c wzPropertyChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>🏠 Real Estate/Property checker (rabta, rate, area?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Property/flat/plot ka likha ho lekin rabta, rate ya area detail na ho to kharidar rabta nahi karta. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">⚠ '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzPropertyGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">✅ Sab theek hai - live page/post mein property ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
+
+<style>
+.wzInteriorChk{background:linear-gradient(135deg,#fdf2f8,#fce7f3)!important;color:#831843!important;border:2px solid #db2777!important;overflow-wrap:anywhere}
+.wzInteriorChk h3{color:#be185d!important;margin-top:0}
+.wzInteriorChk .wzSm{color:#be185d!important}
+.wzInteriorChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #fbcfe8}
+.wzInteriorChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#831843!important}
+.wzInteriorChk .wzSwarn{color:#b45309!important;font-weight:700;font-size:13px}
+.wzInteriorChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzInteriorChk .wzSbtn{background:#db2777!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v227 Interior/Furniture checker (original Wazora code): read-only check
+   of the current site's LIVE pages/posts - interior/furniture offer
+   without rabta, rate ya area/visit detail loses customers.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:interior design|interior designer|furniture|sofa set|wardrobe|kitchen cabinets|home decor)\b/i.test(text)
+   ||/(?:انٹیریئر|فرنیچر|صوفہ)/.test(text);
+ var rabta=/\b(?:whatsapp|call|phone|rabta|visit|showroom)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var rate=/\b(?:rate|qeemat|price|charges|aed|dirham|rupee|rs|estimate|quotation)\b/i.test(text)
+   ||/(?:قیمت|ریٹ|روپے|درہم)/.test(text);
+ var detail=/\b(?:area|location|address|delivery|installation|warranty|material|wood)\b/i.test(text)
+   ||/(?:علاقہ|پتہ|ڈیلیوری)/.test(text);
+ if(claim&&!rabta)
+  add('Interior/furniture ka likha hai lekin rabta nahi - WhatsApp/call number saaf likh dein');
+ if(claim&&!rate)
+  add('Interior/furniture ka likha hai lekin rate nahi - qeemat ya estimate ka tareeqa saaf likh dein');
+ if(claim&&!detail)
+  add('Interior/furniture ka likha hai lekin area/delivery detail nahi - showroom area, delivery aur material ki detail saaf likh dein');
+ return out}
+window.wzInteriorGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzInteriorChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzInteriorChk';card.className='c wzInteriorChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>🛋️ Interior/Furniture checker (rabta, rate, area?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Interior/furniture ka likha ho lekin rabta, rate ya area detail na ho to customer order nahi karta. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">⚠ '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzInteriorGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">✅ Sab theek hai - live page/post mein interior ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
 </body></html>
