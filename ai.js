@@ -223,9 +223,9 @@ window.wzCodePreview=function(){
    that browser session (sessionStorage); it is never written to
    Supabase site_settings, backup, local or public sync. It is never rendered for normal users or included in a site.
    If no key, or the API fails, the local smart builder is used.
-   NOTE: for AI for ALL users the key must move to a backend proxy
-   (e.g. Supabase Edge Function secret); a browser key can only serve
-   the owner who saved it. */
+   v295: signed-in users go through the ai-proxy Edge Function
+   (key only as a server secret, daily plan limits on the server);
+   the owner browser key below is only a fallback. */
 (function(){
 function cfg(){
   var c=null;
@@ -233,7 +233,35 @@ function cfg(){
   if(!c||!c.key) return null;
   return {provider:(c.provider||'gemini').toLowerCase(),model:c.model||'',key:String(c.key).trim(),base:(c.base||'').replace(/\/+$/,'')};
 }
-window.wzAiOn=function(){ return !!cfg(); };
+function sessionToken(){
+  try{
+    var raw=localStorage.getItem('wazoraSitesSession')||sessionStorage.getItem('wazoraSitesSession');
+    var s=raw?JSON.parse(raw):null;
+    return (s&&s.access_token)?String(s.access_token):'';
+  }catch(e){ return ''; }
+}
+window.wzAiOn=function(){ return !!cfg()||!!sessionToken(); };
+/* v295: Real AI for ALL signed-in users through the server proxy.
+   The Gemini key lives only as a Supabase Edge Function secret;
+   the browser sends only the user's own login token. Daily limits
+   (Free 5 / Pro 50 / Business 200) are enforced on the server. */
+async function callProxy(prompt){
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort()},45000):null;
+  try{
+    var r=await fetch('https://wwqoqvbgckytryfgdvzv.supabase.co/functions/v1/ai-proxy',{
+      method:'POST',signal:ctl?ctl.signal:undefined,
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+sessionToken()},
+      body:JSON.stringify({prompt:ask(prompt)})});
+    var j=await r.json().catch(function(){return{}});
+    if(r.status===429) throw new Error('Your daily Real AI limit is finished for today. Upgrade your plan for more, or use the smart builder below.');
+    if(r.status===503) throw new Error('Real AI is not switched on yet. Using the smart builder instead.');
+    if(!r.ok) throw new Error(j.error||('Real AI server error '+r.status));
+    var m=String(j.text||'').match(/\{[\s\S]*\}/);
+    if(!m) throw new Error('Real AI returned no website data');
+    return JSON.parse(m[0]);
+  }finally{ if(timer)clearTimeout(timer); }
+}
 function clip(s,n){ return String(s==null?'':s).replace(/<[^>]*>/g,'').replace(/[<>]/g,'').trim().slice(0,n); }
 function clipBody(s,n){ return String(s==null?'':s).replace(/<\/?(script|style|iframe|object|embed|form|input|button|a|img|div|span|p|h[1-6])\b[^>]*>/gi,'').slice(0,n); }
 function slug(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'my-site'; }
@@ -307,6 +335,14 @@ function merge(local,ai,prompt){
   return p;
 }
 window.wzAiReal=async function(prompt){
+  if(sessionToken()){
+    try{ return merge(wzGen(prompt),await callProxy(prompt),prompt); }
+    catch(e){
+      if(/daily Real AI limit/.test(e.message||'')) throw e;
+      if(!cfg()) throw e;
+      /* server not ready yet: fall through to the owner key below */
+    }
+  }
   var c=cfg(); if(!c) return null;
   return merge(wzGen(prompt),await callAI(c,prompt),prompt);
 };
@@ -315,7 +351,7 @@ window.wzAiPreview=async function(u){
   u=u||'wzAi1';
   var el=document.getElementById(u+'Prompt');
   var prompt=el?el.value:'';
-  if(!prompt.trim()||!cfg()) return localPreview(u);
+  if(!prompt.trim()||(!cfg()&&!sessionToken())) return localPreview(u);
   var out=document.getElementById(u+'Out');
   if(out) out.innerHTML='<div class="cd" style="margin:16px 0;background:#fff"><h3 style="margin-top:0">✨ Real AI is building your website…</h3><p class="m">This can take a few seconds.</p></div>';
   try{
