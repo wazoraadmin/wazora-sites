@@ -245,13 +245,13 @@ window.wzAiOn=function(){ return !!cfg()||!!sessionToken(); };
    The Gemini key lives only as a Supabase Edge Function secret;
    the browser sends only the user's own login token. Daily limits
    (Free 5 / Pro 50 / Business 200) are enforced on the server. */
-async function callProxy(prompt){
+async function callProxy(prompt,attempt){
   var ctl=('AbortController' in window)?new AbortController():null;
-  var timer=ctl?setTimeout(function(){ctl.abort()},45000):null;
+  var timer=ctl?setTimeout(function(){ctl.abort()},60000):null;
   try{
     var r=await fetch('https://wwqoqvbgckytryfgdvzv.supabase.co/functions/v1/ai-proxy',{
-      method:'POST',signal:ctl?ctl.signal:undefined,
-      headers:{'Content-Type':'application/json','Authorization':'Bearer '+sessionToken(),'apikey':'sb_publishable_P9EOHdzszf9cWFCOPPP71Q_HI_SqJpD'},
+      method:'POST',signal:ctl?ctl.signal:undefined,mode:'cors',credentials:'omit',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+sessionToken(),'apikey':'sb_publishable_P9EOHdzszf9cWFCOPPP71Q_HI_SqJpD','x-client-info':'wazora-sites-v299'},
       body:JSON.stringify({prompt:ask(prompt)})});
     var j=await r.json().catch(function(){return{}});
     if(r.status===429) throw new Error('Your daily Real AI limit is finished for today. Upgrade your plan for more, or use the smart builder below.');
@@ -260,6 +260,13 @@ async function callProxy(prompt){
     var m=String(j.text||'').match(/\{[\s\S]*\}/);
     if(!m) throw new Error('Real AI returned no website data');
     return JSON.parse(m[0]);
+  }catch(e){
+    try{console.error('[Wazora AI] proxy attempt '+(attempt||1)+' failed:',e&&e.name,e&&e.message)}catch(_){}
+    var net=(e&&(e.name==='TypeError'||e.name==='AbortError'));
+    if(net&&!attempt){ await new Promise(function(res){setTimeout(res,1200)}); return callProxy(prompt,1); }
+    if(e&&e.name==='AbortError') throw new Error('Real AI timed out after 60 seconds (network too slow or server busy)');
+    if(e&&e.name==='TypeError') throw new Error('Real AI could not reach the server (browser blocked the request or no internet): '+(e.message||''));
+    throw e;
   }finally{ if(timer)clearTimeout(timer); }
 }
 function clip(s,n){ return String(s==null?'':s).replace(/<[^>]*>/g,'').replace(/[<>]/g,'').trim().slice(0,n); }
@@ -372,7 +379,7 @@ window.wzAiPreview=async function(u){
       +'</div>';
     out.scrollIntoView({behavior:'smooth',block:'nearest'});
   }catch(e){
-    try{ve('Real AI failed, using smart builder')}catch(_){}
+    try{ve('Real AI failed: '+String(e.message||e).slice(0,140)+' - using smart builder')}catch(_){}
     if(out) out.innerHTML='<p class="m">Real AI could not answer ('+q(e.message||e)+'). Using the smart builder instead…</p>';
     return localPreview(u);
   }
