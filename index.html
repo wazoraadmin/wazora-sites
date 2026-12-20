@@ -7584,7 +7584,7 @@ function record(plan,subId){
     Note mein sirf plan + subscription ID hai, koi secret nahi. */
  try{
   var note="[Upgrade] PayPal trial "+plan+" subscription "+subId
-   +" (7 days free, then "+price(plan)+"/month) - manual activation pending";
+   +" (7 days free, then "+price(plan)+"/month) - auto activation via webhook";
   var site=null;try{site=he()}catch(e){}
   var who="Owner";try{who=(ss&&ss.cs&&(ss.cs.email||ss.cs.id))||"Owner"}catch(e){}
   if(typeof lv==="function"&&lv()&&site&&site.pb&&typeof bv==="function"){
@@ -7606,9 +7606,10 @@ function wire(card,plan){
  var msg=document.createElement("p");msg.className="wzTrialMsg";
  msg.id="wzTrialMsg"+plan;msg.setAttribute("role","status");
  var pend=document.createElement("p");pend.className="wzTrialPend";
- pend.innerHTML="<b>Note:</b> after starting the trial, the plan does not turn on automatically right away. "
-  +"Our team will check the subscription in PayPal and turn the plan on (manual activation), "
-  +"this will happen automatically when the server webhook arrives. <b>Cancel anytime:</b> through PayPal at any "
+ pend.innerHTML="<b>Note:</b> after starting the trial, your plan turns on automatically "
+   +"as soon as PayPal confirms your subscription — usually within a few minutes. "
+   +"This page checks by itself and will tell you when the plan is ON. "
+   +"If it does not turn on, keep your subscription ID and email us. <b>Cancel anytime:</b> through PayPal at any "
   +"time; if you cancel during the trial, no money will be charged.";
  if(oldBtn&&oldBtn.parentNode===card){
   card.insertBefore(btns,oldBtn);card.insertBefore(msg,oldBtn);
@@ -7651,7 +7652,8 @@ function wire(card,plan){
     btns.innerHTML="";
     msg.textContent="The trial has started. Subscription ID: "+subId
      +". First 7 days $0, then "+price(plan)+"/month will be charged until you cancel. "
-     +"The plan will turn on after a manual check; please wait a little.";
+      +"Your plan will turn on automatically after PayPal confirms — checking now, please keep this page open a little.";
+     try{if(window.wzTrialPoll)window.wzTrialPoll(plan,msg)}catch(e){}
    },
    onCancel:function(){
     msg.textContent="PayPal was cancelled. No money was charged, and the trial did not start.";
@@ -12828,6 +12830,40 @@ function render(){try{
 try{var el=document.getElementById('oV');
  if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
 render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
+<script> /* v296 Trial auto-activation check (original Wazora code):
+   PayPal webhook (server) turns the plan on; this page only READS the
+   server plan (wz_my_plan) every 15s for up to ~3 minutes after a
+   trial starts and tells the user when it is ON. It never sets a plan
+   by itself. Guarded; logged-out users are never affected. */
+(function(){try{
+ window.wzTrialPoll=function(plan,msg){
+  try{
+   var want=String(plan||"").toLowerCase(), tries=0;
+   if(["pro","business"].indexOf(want)<0)return;
+   function check(){
+    tries++;
+    try{
+     if(typeof ss==="undefined"||!ss||!ss.tk||typeof M==="undefined")return;
+     fetch(M+"/rest/v1/rpc/wz_my_plan",{method:"POST",
+       headers:{apikey:qq,"Content-Type":"application/json",Authorization:"Bearer "+ss.tk},
+       body:"{}"})
+     .then(function(r){return r.ok?r.json():null})
+     .then(function(p){
+       if(p===want){
+         try{if(typeof O==="function"&&O())O().plan=p}catch(e){}
+         if(msg)msg.textContent="Your "+plan+" plan is now ON \u2713 — the 7-day free trial has started. No money will be charged for the first 7 days.";
+         return;
+       }
+       if(tries<12)setTimeout(check,15000);
+       else if(msg)msg.textContent+=" If the plan still does not show ON, refresh this page after a few minutes or email us with your subscription ID.";
+     }).catch(function(){ if(tries<12)setTimeout(check,15000); });
+    }catch(e){ if(tries<12)setTimeout(check,15000); }
+   }
+   setTimeout(check,8000);
+  }catch(e){}
+ };
 }catch(e){}})();
 </script>
 </body></html>
