@@ -7385,4 +7385,76 @@ fix();
 #b0 .or{display:flex!important;align-items:center;gap:12px;color:#33566e!important;font-weight:800!important}
 #b0 .or::before,#b0 .or::after{content:"";flex:1 1 auto;border-top:1px solid #9fc0d8}
 @media(max-width:560px){#b0 #wzShowBtn{flex-basis:76px!important;width:76px!important;min-width:76px!important;max-width:76px!important}}
-</style></body></html>
+</style>
+<style>
+.wzBakeryChk{background:linear-gradient(135deg,#fff7ed,#fdf2f8)!important;color:#431407!important;border:2px solid #ea580c!important;overflow-wrap:anywhere}
+.wzBakeryChk h3{color:#9a3412!important;margin-top:0}
+.wzBakeryChk .wzSm{color:#7c2d12!important}
+.wzBakeryChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #fed7aa}
+.wzBakeryChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#431407!important}
+.wzBakeryChk .wzSwarn{color:#b45309!important;font-weight:700;font-size:13px}
+.wzBakeryChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzBakeryChk .wzSbtn{background:#ea580c!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v213 Bakery/Cake checker (original Wazora code): read-only check of
+   the current site's LIVE pages/posts - a cake/bakery offer without
+   price, advance order time or order contact/delivery loses orders.
+   Drafts and other sites are excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:bakery|cake|birthday cake|wedding cake|pastry|cupcake|mithaas)\b/i.test(text)
+   ||/(?:بیکری|کیک|پیسٹری)/.test(text);
+ var price=/\b(?:qeemat|price|rate|per kg|per pound|aed|dirham|rs|rupee|charges)\b/i.test(text)
+   ||/(?:قیمت|ریٹ|درہم|روپے)/.test(text)
+   ||/\d{2,}/.test(text);
+ var adv=/\b(?:advance|pehle order|order time|kitne ghante|hours before|same day|tayyar|ready)\b/i.test(text)
+   ||/(?:پہلے آرڈر|کتنے گھنٹے|تیار)/.test(text);
+ var book=/\b(?:whatsapp|call|phone|rabta|delivery|pickup|address|pata)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ|ڈیلیوری|پتہ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ if(claim&&!price)
+  add('Cake/bakery ka likha hai lekin qeemat nahi - cake ki qeemat (per kg/pound) saaf likh dein');
+ if(claim&&!adv)
+  add('Cake/bakery ka likha hai lekin order ka waqt nahi - kitne ghante/din pehle order karein, saaf likh dein');
+ if(claim&&!book)
+  add('Cake/bakery ka likha hai lekin order rabta/delivery nahi - WhatsApp/call aur delivery ya pickup saaf likh dein');
+ return out}
+window.wzBakeryGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzBakeryChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzBakeryChk';card.className='c wzBakeryChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>\uD83C\uDF82 Bakery/Cake checker (qeemat, order waqt, delivery?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Cake/bakery ka likha ho lekin qeemat, order ka waqt ya rabta/delivery na ho to order nahi aata. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">\u26A0 '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzBakeryGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">\u2705 Sab theek hai - live page/post mein cake/bakery ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
+</body></html>
