@@ -9528,13 +9528,84 @@ function render(){try{
  card.id='wzTailorChk';card.className='c wzTailorChk';card.setAttribute('data-sig',sig);
  card.innerHTML='<h3>🧵 Tailor checker (rabta, rate, area/naap?)</h3>'
   +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
-   :'<p class="wzSm">Barber ka likha ho lekin rabta, rate ya area/timing detail na ho to customer doosri dukaan chala jata hai. Yeh sirf batata hai, kuch badalta nahi.</p>'
+   :'<p class="wzSm">Tailor ka likha ho lekin rabta, rate ya area/naap detail na ho to customer doosri dukaan chala jata hai. Yeh sirf batata hai, kuch badalta nahi.</p>'
     +(items.length
       ?items.map(function(i){
         return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
          +'<span class="wzSwarn">⚠ '+esc(i.warn)+'</span>'
          +'<button type="button" class="wzSbtn" onclick="wzTailorGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
       :'<p class="wzSok">✅ Sab theek hai - live page/post mein tailor ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
+
+<style>
+.wzFloristChk{background:linear-gradient(135deg,#fdf2f8,#fce7f3)!important;color:#500724!important;border:2px solid #be185d!important;overflow-wrap:anywhere}
+.wzFloristChk h3{color:#9d174d!important;margin-top:0}
+.wzFloristChk .wzSm{color:#831843!important}
+.wzFloristChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #f9a8d4}
+.wzFloristChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#500724!important}
+.wzFloristChk .wzSwarn{color:#b91c1c!important;font-weight:700;font-size:13px}
+.wzFloristChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzFloristChk .wzSbtn{background:#be185d!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v243 Florist checker (original Wazora code): read-only check
+   of the current site's LIVE pages/posts - phool/bouquet offer
+   without rabta, rate ya delivery/area detail loses customers.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:florist|flowers?|phool|bouquet|guldasta|gajra)\b/i.test(text)
+   ||/(?:پھول|گلدستہ)/.test(text);
+ var rabta=/\b(?:whatsapp|call|phone|rabta)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var rate=/\b(?:rate|qeemat|price|charges|aed|dirham|rupee|rs)\b/i.test(text)
+   ||/(?:قیمت|ریٹ|روپے|درہم)/.test(text);
+ var detail=/\b(?:delivery|area|same day|timing|hours|open|shop|dukaan|order|shaadi|wedding|birthday|occasion)\b/i.test(text)
+   ||/(?:ڈیلیوری|علاقہ|دکان|وقت|شادی)/.test(text);
+ if(claim&&!rabta)
+  add('Phool/bouquet ka likha hai lekin rabta nahi - WhatsApp/call number saaf likh dein');
+ if(claim&&!rate)
+  add('Phool/bouquet ka likha hai lekin rate nahi - bouquet/guldasta ka rate saaf likh dein');
+ if(claim&&!detail)
+  add('Phool/bouquet ka likha hai lekin delivery/area detail nahi - kahan delivery hogi, kitni dair mein, kis mauqe ke liye, saaf likh dein');
+ return out}
+window.wzFloristGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzFloristChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzFloristChk';card.className='c wzFloristChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>💐 Florist checker (rabta, rate, delivery/area?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Phool/bouquet ka likha ho lekin rabta, rate ya delivery/area detail na ho to customer doosri dukaan chala jata hai. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">⚠ '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzFloristGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">✅ Sab theek hai - live page/post mein phool/bouquet ka masla nahi mila.</p>'));
  d.appendChild(card)}catch(e){}}
 try{var el=document.getElementById('oV');
  if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
