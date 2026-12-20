@@ -12953,4 +12953,82 @@ render();setTimeout(render,600);setTimeout(render,2000);
  if(window.MutationObserver)new MutationObserver(schedule).observe(document.body,{childList:true,subtree:false});
  schedule();setTimeout(schedule,1200);setTimeout(schedule,3000);
 }catch(e){}})();</script>
+<script>/* v302: lazy-load photos/embeds (first 2 images eager, PayPal frames untouched) */
+(function(){try{
+ if(window.__wzLazy)return; window.__wzLazy=1;
+ var seen=0;
+ function fixImg(im){
+  try{
+   if(im.getAttribute('data-wzlz'))return;
+   im.setAttribute('data-wzlz','1'); seen++;
+   if(!im.getAttribute('decoding'))im.setAttribute('decoding','async');
+   if(seen>2 && !im.getAttribute('loading'))im.setAttribute('loading','lazy');
+  }catch(e){}
+ }
+ function fixFrame(fr){
+  try{
+   if(fr.getAttribute('loading'))return;
+   var src=(fr.getAttribute('src')||'').toLowerCase();
+   if(src.indexOf('paypal')>-1)return;
+   fr.setAttribute('loading','lazy');
+  }catch(e){}
+ }
+ function scan(root){
+  try{
+   if(!root||root.nodeType!==1)return;
+   if(root.tagName==='IMG')fixImg(root);
+   else if(root.tagName==='IFRAME')fixFrame(root);
+   if(root.querySelectorAll){
+    var ims=root.querySelectorAll('img'); for(var i=0;i<ims.length;i++)fixImg(ims[i]);
+    var frs=root.querySelectorAll('iframe'); for(var j=0;j<frs.length;j++)fixFrame(frs[j]);
+   }
+  }catch(e){}
+ }
+ function start(){
+  scan(document.body);
+  if(window.MutationObserver&&document.body){
+   new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+     var added=muts[i].addedNodes;
+     for(var k=0;k<added.length;k++)scan(added[k]);
+    }
+   }).observe(document.body,{childList:true,subtree:true});
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
+}catch(e){}})();</script>
+<script>/* v303: offline / back-online banner (read-only notice) */
+(function(){try{
+ if(window.__wzOffline)return; window.__wzOffline=1;
+ var bar=null,timer=null;
+ function ensure(){
+  if(bar)return bar;
+  bar=document.createElement('div');
+  bar.id='wzOfflineBar';
+  bar.setAttribute('role','status');
+  bar.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;'
+   +'background:#7a2e0e;color:#fff;padding:12px 16px;border-radius:12px;'
+   +'font:600 15px/1.4 system-ui,sans-serif;text-align:center;'
+   +'box-shadow:0 6px 24px rgba(0,0,0,.35);display:none;pointer-events:none';
+  document.body.appendChild(bar);
+  return bar;
+ }
+ function show(msg,bg,hideAfter){
+  var b=ensure(); b.textContent=msg; b.style.background=bg; b.style.display='block';
+  if(timer){clearTimeout(timer);timer=null;}
+  if(hideAfter)timer=setTimeout(function(){b.style.display='none';},hideAfter);
+ }
+ function offline(){
+  show('You are offline. Your work on this screen is safe \u2014 please reconnect to the internet, then continue.','#7a2e0e',0);
+ }
+ function online(){
+  show('Back online. You can continue.','#146c2e',3000);
+ }
+ window.addEventListener('offline',offline);
+ window.addEventListener('online',online);
+ function start(){ if(navigator&&navigator.onLine===false)offline(); }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
+}catch(e){}})();</script>
 </body></html>

@@ -251,7 +251,7 @@ async function callProxy(prompt,attempt){
   try{
     var r=await fetch('https://wwqoqvbgckytryfgdvzv.supabase.co/functions/v1/ai-proxy',{
       method:'POST',signal:ctl?ctl.signal:undefined,mode:'cors',credentials:'omit',
-      headers:{'Content-Type':'application/json','Authorization':'Bearer '+sessionToken(),'apikey':'sb_publishable_P9EOHdzszf9cWFCOPPP71Q_HI_SqJpD','x-client-info':'wazora-sites-v301'},
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+sessionToken(),'apikey':'sb_publishable_P9EOHdzszf9cWFCOPPP71Q_HI_SqJpD','x-client-info':'wazora-sites-v303'},
       body:JSON.stringify({prompt:ask(prompt)})});
     var j=await r.json().catch(function(){return{}});
     if(r.status===429) throw new Error('Your daily Real AI limit is finished for today. Upgrade your plan for more, or use the smart builder below.');
