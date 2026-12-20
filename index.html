@@ -7457,4 +7457,226 @@ try{var el=document.getElementById('oV');
 render();setTimeout(render,600);setTimeout(render,2000);
 }catch(e){}})();
 </script>
+
+<style>
+.wzPlotChk{background:linear-gradient(135deg,#f0fdfa,#ecfdf5)!important;color:#042f2e!important;border:2px solid #0f766e!important;overflow-wrap:anywhere}
+.wzPlotChk h3{color:#115e59!important;margin-top:0}
+.wzPlotChk .wzSm{color:#134e4a!important}
+.wzPlotChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #99f6e4}
+.wzPlotChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#042f2e!important}
+.wzPlotChk .wzSwarn{color:#b45309!important;font-weight:700;font-size:13px}
+.wzPlotChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzPlotChk .wzSbtn{background:#0f766e!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v214 Property/Plot checker (original Wazora code): read-only check of
+   the current site's LIVE pages/posts - a plot/flat/property for sale
+   without price, size or location/contact gets no serious buyer.
+   Drafts and other sites are excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:plot|property|flat for sale|house for sale|zameen|jaidad|real estate)\b/i.test(text)
+   ||/(?:پلاٹ|زمین|جائیداد|فلیٹ برائے فروخت)/.test(text);
+ var price=/\b(?:qeemat|price|rate|demand|aed|dirham|rs|rupee|lakh|crore|charges)\b/i.test(text)
+   ||/(?:قیمت|ریٹ|ڈیمانڈ|درہم|روپے|لاکھ|کروڑ)/.test(text)
+   ||/\d{2,}/.test(text);
+ var size=/\b(?:marla|kanal|sq ?ft|square|bedroom|kamre|size|guz)\b/i.test(text)
+   ||/(?:مرلہ|کنال|کمرے|سائز|گز)/.test(text);
+ var book=/\b(?:whatsapp|call|phone|rabta|location|address|pata|area|block)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ|لوکیشن|پتہ|علاقہ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ if(claim&&!price)
+  add('Plot/property ka likha hai lekin qeemat nahi - demand/qeemat saaf likh dein');
+ if(claim&&!size)
+  add('Plot/property ka likha hai lekin size nahi - marla/kanal ya sq ft aur kamre saaf likh dein');
+ if(claim&&!book)
+  add('Plot/property ka likha hai lekin location/rabta nahi - area/block aur WhatsApp/call saaf likh dein');
+ return out}
+window.wzPlotGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzPlotChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzPlotChk';card.className='c wzPlotChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>\uD83C\uDFE0 Property/Plot checker (qeemat, size, location?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Plot/flat/property ka likha ho lekin qeemat, size ya location/rabta na ho to kharidar rabta nahi karta. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">\u26A0 '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzPlotGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">\u2705 Sab theek hai - live page/post mein property/plot ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
+
+<style>
+.wzTrialCard .wzTrialBtns{min-height:52px;margin:12px 0 6px;max-width:420px}
+.wzTrialCard .wzTrialBtns iframe{max-width:100%}
+.wzTrialCard .wzTrialMsg{font-weight:700;color:#0a5c36!important}
+.wzTrialCard .wzTrialPend{background:#fff7e6;border:1px solid #e6a817;border-radius:.7em;padding:10px 12px;color:#6b4e00!important}
+</style>
+<script>
+/* v215 PayPal 7-day free trial ON (original Wazora code).
+   Real subscription Plan IDs (public): Pro $0 7 din phir $6/month,
+   Business $0 7 din phir $19/month. PayPal Buttons createSubscription.
+   onApprove par SIRF subscription ID record hota hai (local + owner ke
+   liye [Upgrade] note). Plan yahan client-side ON NAHI hota: activation
+   manual hai (owner PayPal mein subscription check karke owner panel se
+   plan on karega) jab tak server webhook tayyar na ho. Yeh baat user ko
+   card par saaf likhi hai. Cancel anytime PayPal se. */
+(function(){try{
+window.wzTrialPlanIds={Pro:"P-2VL64594JH116863FNMTUEWQ",Business:"P-80R1586965762554ANMTUFGA"};
+var sdkPromise=null;
+function clientId(){try{var b=j().ba||{};return b.clientId||""}catch(e){return ""}}
+function loadSdk(){
+ if(window.paypalTrial&&window.paypalTrial.Buttons)return Promise.resolve(window.paypalTrial);
+ if(sdkPromise)return sdkPromise;
+ var cid=clientId();
+ if(!cid)return Promise.reject(new Error("no-client-id"));
+ sdkPromise=new Promise(function(resolve,reject){
+  var sc=document.createElement("script");
+  sc.src="https://www.paypal.com/sdk/js?client-id="+encodeURIComponent(cid)
+   +"&currency=USD&vault=true&intent=subscription&components=buttons";
+  sc.setAttribute("data-namespace","paypalTrial");
+  sc.onload=function(){
+   if(window.paypalTrial&&window.paypalTrial.Buttons)resolve(window.paypalTrial);
+   else reject(new Error("sdk-no-buttons"))};
+  sc.onerror=function(){reject(new Error("sdk-blocked"))};
+  document.head.appendChild(sc);
+  setTimeout(function(){
+   if(!(window.paypalTrial&&window.paypalTrial.Buttons))reject(new Error("sdk-timeout"))},15000);
+ });
+ return sdkPromise;
+}
+function price(plan){return plan==="Business"?"$19":"$6"}
+function recorded(){
+ try{return JSON.parse(localStorage.getItem("wzTrialSub")||"null")}catch(e){return null}}
+function record(plan,subId){
+ var rec={plan:plan,subscriptionID:subId,at:new Date().toISOString()};
+ try{localStorage.setItem("wzTrialSub",JSON.stringify(rec))}catch(e){}
+ /* Owner ke liye note: wahi [Upgrade] rasta jo normal PayPal par hai.
+    Note mein sirf plan + subscription ID hai, koi secret nahi. */
+ try{
+  var note="[Upgrade] PayPal trial "+plan+" subscription "+subId
+   +" (7 din free, phir "+price(plan)+"/month) - manual activation pending";
+  var site=null;try{site=he()}catch(e){}
+  var who="Owner";try{who=(ss&&ss.cs&&(ss.cs.email||ss.cs.id))||"Owner"}catch(e){}
+  if(typeof lv==="function"&&lv()&&site&&site.pb&&typeof bv==="function"){
+   var sid=site.id;try{sid=hd()}catch(e){}
+   Promise.resolve(bv(sid,who,note)).catch(function(){
+    try{wzQ(sid,who,note)}catch(e){}});
+  }else if(site&&typeof wzQ==="function"){
+   wzQ(site.id,who,note);
+  }
+ }catch(e){}
+ return rec;
+}
+function wire(card,plan){
+ if(card.getAttribute("data-wz215"))return;
+ card.setAttribute("data-wz215","1");
+ var oldBtn=card.querySelector("button[disabled]");
+ var btns=document.createElement("div");btns.className="wzTrialBtns";
+ btns.id="wzTrialBtns"+plan;
+ var msg=document.createElement("p");msg.className="wzTrialMsg";
+ msg.id="wzTrialMsg"+plan;msg.setAttribute("role","status");
+ var pend=document.createElement("p");pend.className="wzTrialPend";
+ pend.innerHTML="<b>Note:</b> trial shuru karne ke baad plan foran auto-on nahi hota. "
+  +"Hamari team PayPal mein subscription check karke plan on karegi (manual activation), "
+  +"server webhook aane par yeh khud ho jayega. <b>Cancel anytime:</b> PayPal se kisi bhi "
+  +"waqt band kar sakte hain, trial mein band kar dein to paisa nahi katega.";
+ if(oldBtn&&oldBtn.parentNode===card){
+  card.insertBefore(btns,oldBtn);card.insertBefore(msg,oldBtn);
+  card.insertBefore(pend,oldBtn);oldBtn.remove();
+ }else{card.appendChild(btns);card.appendChild(msg);card.appendChild(pend)}
+ /* purani "jald aa raha hai" wali line hata dein */
+ var ps=card.querySelectorAll("p");
+ for(var i=0;i<ps.length;i++){
+  if(/Trial abhi tayyar ho raha hai/.test(ps[i].textContent||""))ps[i].remove();}
+ var rec=recorded();
+ if(rec&&rec.plan===plan&&rec.subscriptionID){
+  msg.textContent="Aap ka "+plan+" trial pehle se record hai. Subscription ID: "
+   +rec.subscriptionID+" - plan on honay ka intezar karein, dobara trial na lein.";
+  return;
+ }
+ if(typeof lv!=="function"||!lv()){
+  msg.textContent="Trial shuru karne ke liye pehle login karein.";
+  return;
+ }
+ if(!clientId()){
+  msg.textContent="PayPal abhi set nahi hai, thodi dair baad try karein.";
+  return;
+ }
+ msg.textContent="PayPal trial button load ho raha hai...";
+ loadSdk().then(function(pp){
+  var btn=pp.Buttons({
+   style:{layout:"vertical",shape:"pill",label:"subscribe"},
+   createSubscription:function(data,actions){
+    var opts={plan_id:window.wzTrialPlanIds[plan]};
+    try{if(ss&&ss.cs&&ss.cs.id)opts.custom_id=String(ss.cs.id)}catch(e){}
+    return actions.subscription.create(opts);
+   },
+   onApprove:function(data){
+    var subId=(data&&data.subscriptionID)||"";
+    if(!subId){
+     msg.textContent="PayPal se subscription ID nahi mili. Paisa nahi kata, dobara try karein ya receipt bhej dein.";
+     return;
+    }
+    record(plan,subId);
+    btns.innerHTML="";
+    msg.textContent="Trial shuru ho gaya hai. Subscription ID: "+subId
+     +". Pehle 7 din $0, phir "+price(plan)+"/month katega jab tak cancel na karein. "
+     +"Plan manual check ke baad on hoga, thoda intezar karein.";
+   },
+   onCancel:function(){
+    msg.textContent="PayPal cancel ho gaya. Koi paisa nahi kata, trial shuru nahi hua.";
+   },
+   onError:function(){
+    msg.textContent="PayPal mein masla aaya. Koi paisa nahi kata, dobara try karein.";
+   }
+  });
+  if(btn.isEligible&&!btn.isEligible()){
+   msg.textContent="PayPal subscription is account/country ke liye available nahi hai.";
+   return;
+  }
+  return btn.render(btns).then(function(){
+   msg.textContent="Upar PayPal button se 7-day free trial shuru karein. "
+    +"Pehle 7 din $0, phir "+price(plan)+"/month. Cancel anytime.";
+  });
+ }).catch(function(){
+  msg.textContent="PayPal button load nahi hua. Internet check karein, ad-blocker/VPN band karke dobara kholein.";
+ });
+}
+function fix(){try{
+ var cards=document.querySelectorAll(".wzTrialCard");
+ for(var i=0;i<cards.length;i++){var c=cards[i];
+  var box=c.parentNode,h=box?box.querySelector("h2"):null;
+  var m=h?/Wazora (Pro|Business)/.exec(h.textContent||""):null;
+  wire(c,m?m[1]:"Pro");
+ }
+}catch(e){}}
+if(window.MutationObserver)new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});
+fix();setTimeout(fix,600);setTimeout(fix,2000);
+}catch(e){}})();
+</script>
 </body></html>
