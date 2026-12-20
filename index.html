@@ -613,8 +613,8 @@ function visitorsCardHTML(s,src){
  return '<h3>\u{1F440} Visitors</h3>'
   +'<p class="wz98m">The count of visitors to your website. One visitor is counted once in a day.'+(src?' '+esc(src):'')+'</p>'
   +'<div class="wz98grid">'
-  +'<div class="wz98stat"><b>'+s.today+'</b><span>Aaj</span></div>'
-  +'<div class="wz98stat"><b>'+s.week+'</b><span>Last 7 din</span></div>'
+  +'<div class="wz98stat"><b>'+s.today+'</b><span>Today</span></div>'
+  +'<div class="wz98stat"><b>'+s.week+'</b><span>Last 7 days</span></div>'
   +'<div class="wz98stat"><b>'+s.total+'</b><span>Total</span></div></div>'
   +(s.top.length?'<p class="wz98m">Where they came from: '+esc(s.top.join(' \u00b7 '))+'</p>'
                 :'<p class="wz98m">No visits yet. Publish your site and share the link; the count will appear here.</p>');
@@ -1161,7 +1161,7 @@ function render(){try{
    if(!target)warn.push('the target is empty; the link will go nowhere');
    else{
     var key=target.toLowerCase();
-    if(!(key in pages))warn.push('this page was not found: '+target+' - link khaali jagah jayega');
+    if(!(key in pages))warn.push('this page was not found: '+target+' - the link will go to an empty place');
     else if(!pages[key])warn.push('this page is still a draft: '+target+' - visitors will not see it');
     if(seen[key]>1)warn.push('this target also exists elsewhere in the menu');
    }
@@ -1830,7 +1830,7 @@ function render(force){try{
       +(i.cur?'<span class="wzAok">\u2713 Filled in</span>'
              :'<span class="wzAwarn">Empty — can be filled automatically</span>')+'</div>'}).join('')
   +(missing.length
-     ?'<p class="wzAm"><button type="button" onclick="wzAutoFix(this)">Auto fix ('+missing.length+' khaali)</button></p>'
+     ?'<p class="wzAm"><button type="button" onclick="wzAutoFix(this)">Auto fix ('+missing.length+' empty)</button></p>'
      :'<p class="wzAm wzAok">\u2713 All good, nothing is empty.</p>');
  d.insertBefore(card,d.firstChild);
 }catch(e){}}
@@ -1894,7 +1894,7 @@ function render(){try{
  if(old)old.remove();
  var card=document.createElement('div');
  card.id='wzA11yChk';card.className='c wzA11yChk';card.setAttribute('data-sig',sig);
- card.innerHTML='<h3>\u267F Accessibility checker (sab ke liye asaan)</h3>'
+ card.innerHTML='<h3>\u267F Accessibility checker (easy for everyone)</h3>'
   +(!site?'<p class="wzXm">First create or select a site, then this checking will appear here.</p>'
    :items.length?'<p class="wzXm"><b>'+total+'</b> accessibility issues found. This only reports them; it changes nothing.</p>'
     +items.slice(0,12).map(function(i){
@@ -2088,7 +2088,7 @@ function render(){try{
  if(old)old.remove();
  var card=document.createElement('div');
  card.id='wzFreshChk';card.className='c wzFreshChk';card.setAttribute('data-sig',sig);
- card.innerHTML='<h3>\u{1F331} Freshness checker (purana content)</h3>'
+ card.innerHTML='<h3>\u{1F331} Freshness checker (old content)</h3>'
   +(!site?'<p class="wzFm">First create or select a site, then this checking will happen here.</p>'
    :'<p class="wzFm">Outdated information reduces visitor trust. This only reports which live page/post is outdated or has a wrong date; it does not change anything.</p>'
     +(items.length
@@ -2150,7 +2150,7 @@ function render(){try{
  if(old)old.remove();
  var card=document.createElement('div');
  card.id='wzLinkChk';card.className='c wzLinkChk';card.setAttribute('data-sig',sig);
- card.innerHTML='<h3>\u{1F517} Link checker (khaali / ghalat links)</h3>'
+ card.innerHTML='<h3>\u{1F517} Link checker (empty / wrong links)</h3>'
   +(!site?'<p class="wzLm">First create or select a site, then this checking will appear here.</p>'
    :'<p class="wzLm">A link that goes nowhere stops the visitor right there. This only reports which live page/post link is empty or wrong; it does not change anything.</p>'
     +(items.length
@@ -2212,7 +2212,7 @@ function render(){try{
  if(old)old.remove();
  var card=document.createElement('div');
  card.id='wzSpeedChk';card.className='c wzSpeedChk';card.setAttribute('data-sig',sig);
- card.innerHTML='<h3>\u26A1 Speed checker (page jaldi khule)</h3>'
+ card.innerHTML='<h3>\u26A1 Speed checker (does the page open fast?)</h3>'
   +(!site?'<p class="wzSm">First create or select a site, then this checking will appear here.</p>'
    :'<p class="wzSm">Visitors do not wait for a page that opens slowly. This only shows which live page/post is heavy; it changes nothing. Always add photos from Media — Wazora shrinks them itself so the server does not fill up either.</p>'
     +(items.length
@@ -2398,7 +2398,7 @@ function render(){try{
  if(old)old.remove();
  var card=document.createElement('div');
  card.id='wzDateChk';card.className='c wzDateChk';card.setAttribute('data-sig',sig);
- card.innerHTML='<h3>\uD83D\uDCC5 Date checker (purani / adhoori date)</h3>'
+ card.innerHTML='<h3>\uD83D\uDCC5 Date checker (old / incomplete date)</h3>'
   +(!site?'<p class="wzDm">First create or select a site, then this checking will happen here.</p>'
    :'<p class="wzDm">Seeing an old date or "coming soon" makes visitors think the site is closed or outdated. This only reports the issue; it does not change anything.</p>'
     +(items.length
@@ -2526,7 +2526,7 @@ function render(){try{
  if(old)old.remove();
  var card=document.createElement('div');
  card.id='wzMapChk';card.className='c wzMapChk';card.setAttribute('data-sig',sig);
- card.innerHTML='<h3>\uD83D\uDDFA Map checker (pata / rasta)</h3>'
+ card.innerHTML='<h3>\uD83D\uDDFA Map checker (address / directions)</h3>'
   +(!site?'<p class="wzSm">First create or select a site, then this checking will appear here.</p>'
    :'<p class="wzSm">An incomplete map link or an address without a map does not bring the visitor to you. This only reports it; it changes nothing.</p>'
     +(items.length
@@ -2589,7 +2589,7 @@ function render(){try{
  if(old)old.remove();
  var card=document.createElement('div');
  card.id='wzHoursChk';card.className='c wzHoursChk';card.setAttribute('data-sig',sig);
- card.innerHTML='<h3>\uD83D\uDD52 Hours checker (khulne of waqt)</h3>'
+ card.innerHTML='<h3>\uD83D\uDD52 Hours checker (opening hours)</h3>'
   +(!site?'<p class="wzSm">First create or select a site, then this checking will appear here.</p>'
    :'<p class="wzSm">If a time is written incompletely, visitors may arrive at the wrong time. This only reports it; it does not change anything.</p>'
     +(items.length
@@ -2953,7 +2953,7 @@ function render(){try{
  if(old)old.remove();
  var card=document.createElement('div');
  card.id='wzOfferChk';card.className='c wzOfferChk';card.setAttribute('data-sig',sig);
- card.innerHTML='<h3>\u2b50 Offer checker (offer ki tareekh and shart)</h3>'
+ card.innerHTML='<h3>\u2b50 Offer checker (offer date and conditions)</h3>'
   +(!site?'<p class="wzSm">First create or select a site, then this checking will appear here.</p>'
    :'<p class="wzSm">If the last date of an offer and terms are clear, visitors trust it. This only reports the issue; it does not change anything.</p>'
     +(items.length
@@ -5182,7 +5182,7 @@ function render(){try{
  if(old)old.remove();
  var card=document.createElement('div');
  card.id='wzCertChk';card.className='c wzCertChk';card.setAttribute('data-sig',sig);
- card.innerHTML='<h3>\u{1F393} Certificate checker (certificate milega?)</h3>'
+ card.innerHTML='<h3>\u{1F393} Certificate checker (will a certificate be given?)</h3>'
   +(!site?'<p class="wzSm">First create or select a site, then this checking will appear here.</p>'
    :'<p class="wzSm">If it is not clear whether a certificate will be given after the course, and on what condition, people will keep asking. This only reports it; it does not change anything.</p>'
     +(items.length
@@ -5591,7 +5591,7 @@ function render(){try{
  if(old)old.remove();
  var card=document.createElement('div');
  card.id='wzRefundChk';card.className='c wzRefundChk';card.setAttribute('data-sig',sig);
- card.innerHTML='<h3>\u{1F4B8} Refund/Wapsi checker (din, shart, contact?)</h3>'
+ card.innerHTML='<h3>\u{1F4B8} Refund checker (days, conditions, contact?)</h3>'
   +(!site?'<p class="wzSm">First create or select a site, then this checking will appear here.</p>'
    :'<p class="wzSm">If a refund or money back is mentioned but there is no duration, condition, or way to contact, people will not trust it. This only reports the issue; it does not change anything.</p>'
     +(items.length
@@ -5940,7 +5940,7 @@ function render(){try{
  if(old)old.remove();
  var card=document.createElement('div');
  card.id='wzApptChk';card.className='c wzApptChk';card.setAttribute('data-sig',sig);
- card.innerHTML='<h3>\u{1F4C5} Appointment checker (din, time, booking?)</h3>'
+ card.innerHTML='<h3>\u{1F4C5} Appointment checker (day, time, booking?)</h3>'
   +(!site?'<p class="wzSm">First create or select a site, then this checking will appear here.</p>'
    :'<p class="wzSm">If an appointment or booking is mentioned but there is no day, time, or way to book, people stop there. This only reports it; it changes nothing.</p>'
     +(items.length
@@ -6221,7 +6221,7 @@ function render(){try{
  if(old)old.remove();
  var card=document.createElement('div');
  card.id='wzEventChk';card.className='c wzEventChk';card.setAttribute('data-sig',sig);
- card.innerHTML='<h3>\u{1F389} Taqreeb checker (tareekh, waqt, jagah?)</h3>'
+ card.innerHTML='<h3>\u{1F389} Event checker (date, time, place?)</h3>'
   +(!site?'<p class="wzSm">First create or select a site, then this checking will appear here.</p>'
    :'<p class="wzSm">If an event is mentioned but there is no date, time, or place, people cannot come. This only reports the issue; it does not change anything.</p>'
     +(items.length
@@ -7748,7 +7748,7 @@ function render(){try{
  if(old)old.remove();
  var card=document.createElement('div');
  card.id='wzDawaiChk';card.className='c wzDawaiChk';card.setAttribute('data-sig',sig);
- card.innerHTML='<h3>\uD83D\uDC8A Pharmacy/Dawai checker (waqt, delivery, parchi?)</h3>'
+ card.innerHTML='<h3>\uD83D\uDC8A Pharmacy checker (hours, delivery, prescription?)</h3>'
   +(!site?'<p class="wzSm">First create or select a site, then this checking will appear here.</p>'
    :'<p class="wzSm">If a pharmacy/medicine is mentioned but there are no opening hours, delivery/contact details or a note about a prescription from a doctor, customers will be left worried. This only reports it; it does not change anything.</p>'
     +(items.length
@@ -7821,7 +7821,7 @@ function render(){try{
  if(old)old.remove();
  var card=document.createElement('div');
  card.id='wzLaundryChk';card.className='c wzLaundryChk';card.setAttribute('data-sig',sig);
- card.innerHTML='<h3>\uD83E\uDDE6 Laundry/Dhulai checker (pickup, waqt, rate?)</h3>'
+ card.innerHTML='<h3>\uD83E\uDDE6 Laundry checker (pickup, hours, price?)</h3>'
   +(!site?'<p class="wzSm">First create or select a site, then this checking will appear here.</p>'
    :'<p class="wzSm">If laundry/washing is mentioned but there is no pickup/delivery, ready time, or rate, the customer is left worried. This only reports it; it changes nothing.</p>'
     +(items.length
