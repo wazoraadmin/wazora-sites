@@ -7970,4 +7970,148 @@ try{var el=document.getElementById('oV');
 render();setTimeout(render,600);setTimeout(render,2000);
 }catch(e){}})();
 </script>
+
+<style>
+.wzMoversChk{background:linear-gradient(135deg,#fff7ed,#ffedd5)!important;color:#7c2d12!important;border:2px solid #ea580c!important;overflow-wrap:anywhere}
+.wzMoversChk h3{color:#c2410c!important;margin-top:0}
+.wzMoversChk .wzSm{color:#c2410c!important}
+.wzMoversChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #fed7aa}
+.wzMoversChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#7c2d12!important}
+.wzMoversChk .wzSwarn{color:#b45309!important;font-weight:700;font-size:13px}
+.wzMoversChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzMoversChk .wzSbtn{background:#ea580c!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v220 Movers/Packers checker (original Wazora code): read-only check of the
+   current site's LIVE pages/posts - movers/packers/ghar shifting without rabta,
+   rate/quote or area/packing detail loses booking calls.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:movers|packers|moving company|ghar shifting|shifting service|furniture moving|relocation)\b/i.test(text)
+   ||/(?:موورز|پیکرز|گھر شفٹنگ|شفٹنگ)/.test(text);
+ var rabta=/\b(?:whatsapp|call|phone|rabta|booking|quote lein)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ|بکنگ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var rate=/\b(?:rate|price|qeemat|charges?|quote|rupee|rs|aed|dirham)\b/i.test(text)
+   ||/(?:قیمت|ریٹ|چارج|روپے|درہم)/.test(text)
+   ||/(?:rs|aed|dirham|rupee)\s*\d+/i.test(text);
+ var detail=/\b(?:area|ilaka|city|sheher|packing|unpacking|truck|pickup|same day|aaj hi)\b/i.test(text)
+   ||/(?:علاقہ|شہر|پیکنگ|ٹرک)/.test(text);
+ if(claim&&!rabta)
+  add('Movers/packers ka likha hai lekin rabta nahi - WhatsApp/call number saaf likh dein');
+ if(claim&&!rate)
+  add('Movers/packers ka likha hai lekin rate/quote nahi - rate ya muft quote ka tareeqa saaf likh dein');
+ if(claim&&!detail)
+  add('Movers/packers ka likha hai lekin area/packing detail nahi - kis area mein service hai aur packing/truck shamil hai ya nahi, saaf likh dein');
+ return out}
+window.wzMoversGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzMoversChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzMoversChk';card.className='c wzMoversChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>\uD83D\uDE9A Movers/Packers checker (rabta, rate, area?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Movers/packers ka likha ho lekin rabta, rate/quote ya area/packing detail na ho to customer booking nahi karta. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">\u26A0 '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzMoversGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">\u2705 Sab theek hai - live page/post mein movers/packers ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
+
+<style>
+.wzDriveChk{background:linear-gradient(135deg,#ecfeff,#cffafe)!important;color:#164e63!important;border:2px solid #0891b2!important;overflow-wrap:anywhere}
+.wzDriveChk h3{color:#0e7490!important;margin-top:0}
+.wzDriveChk .wzSm{color:#0e7490!important}
+.wzDriveChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #a5f3fc}
+.wzDriveChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#164e63!important}
+.wzDriveChk .wzSwarn{color:#b45309!important;font-weight:700;font-size:13px}
+.wzDriveChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzDriveChk .wzSbtn{background:#0891b2!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v221 Driving School checker (original Wazora code): read-only check of the
+   current site's LIVE pages/posts - driving school / driving seekhna without rabta,
+   fees ya timing/license detail loses admission calls.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:driving school|driving institute|learn driving|driving seekh|driving course|driving lessons?|driving test)\b/i.test(text)
+   ||/(?:ڈرائیونگ اسکول|ڈرائیونگ سیکھ|ڈرائیونگ کورس)/.test(text);
+ var rabta=/\b(?:whatsapp|call|phone|rabta|booking|quote lein)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ|بکنگ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var rate=/\b(?:fees?|rate|price|qeemat|charges?|package|rupee|rs|aed|dirham)\b/i.test(text)
+   ||/(?:قیمت|ریٹ|چارج|روپے|درہم)/.test(text)
+   ||/(?:rs|aed|dirham|rupee)\s*\d+/i.test(text);
+ var detail=/\b(?:timing|time|subah|shaam|license|licence|manual|automatic|car|bike|area|ilaka)\b/i.test(text)
+   ||/(?:وقت|لائسنس|مینول|آٹومیٹک|علاقہ)/.test(text);
+ if(claim&&!rabta)
+  add('Driving school ka likha hai lekin rabta nahi - WhatsApp/call number saaf likh dein');
+ if(claim&&!rate)
+  add('Driving school ka likha hai lekin fees nahi - course ki fees/package saaf likh dein');
+ if(claim&&!detail)
+  add('Driving school ka likha hai lekin timing/license detail nahi - class ka waqt aur manual/automatic ya license ki qisam saaf likh dein');
+ return out}
+window.wzDriveGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzDriveChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzDriveChk';card.className='c wzDriveChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>\uD83D\uDE97 Driving School checker (rabta, fees, timing?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Driving school ka likha ho lekin rabta, fees ya timing/license detail na ho to student admission nahi leta. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">\u26A0 '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzDriveGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">\u2705 Sab theek hai - live page/post mein driving school ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
 </body></html>
