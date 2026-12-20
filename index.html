@@ -12688,4 +12688,146 @@ document.addEventListener('keydown',function(ev){
 .g2 summary{cursor:pointer;padding:6px 0}
 .g2 p{margin:8px 0}
 </style>
+
+<style>
+.wzHaleemChk{background:linear-gradient(135deg,#fefce8,#fef9c3)!important;color:#713f12!important;border:2px solid #ca8a04!important;overflow-wrap:anywhere}
+.wzHaleemChk h3{color:#854d0e!important;margin-top:0}
+.wzHaleemChk .wzSm{color:#713f12!important}
+.wzHaleemChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #fde68a}
+.wzHaleemChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#713f12!important}
+.wzHaleemChk .wzSwarn{color:#b45309!important;font-weight:700;font-size:13px}
+.wzHaleemChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzHaleemChk .wzSbtn{background:#ca8a04!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v293 Haleem checker (original Wazora code): read-only check
+   of the current site's LIVE pages/posts - a haleem delivery offer
+   without contact, price or serving/topping details loses customers.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:haleem delivery|chicken haleem|beef haleem|mutton haleem|haleem deg|haleem order)\b/i.test(text)
+   ||/(?:حلیم)/.test(text);
+ var contact=/\b(?:whatsapp|call|phone|rabta)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var fees=/\b(?:qeemat|price|rate|fees|fee|aed|dirham|rupee|rs|discount|offer)\b/i.test(text)
+   ||/(?:قیمت|فیس|روپے|درہم)/.test(text);
+ var detail=/\b(?:lemon|ginger|adrak|fried onion|green chilli|hari mirch|mint|naan|roti|serving|persons|plate|bowl|size|delivery time|delivery area|deal|spicy)\b/i.test(text)
+   ||/(?:نان|روٹی|ادرک|ہری مرچ|لیموں)/.test(text);
+ if(claim&&!contact)
+  add('Haleem delivery is mentioned but there is no contact - write the WhatsApp/call number clearly');
+ if(claim&&!fees)
+  add('Haleem delivery is mentioned but there is no price - write the haleem price/rate clearly');
+ if(claim&&!detail)
+  add('Haleem delivery is mentioned but there are no details - chicken/beef/mutton, lemon, ginger, fried onion, green chilli, naan/roti, serving size, delivery time or area');
+ return out}
+window.wzHaleemGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(no title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzHaleemChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzHaleemChk';card.className='c wzHaleemChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>🍲 Haleem Delivery checker (contact, price, details?)</h3>'
+  +(!site?'<p class="wzSm">First create or select a site, then this checking will appear here.</p>'
+   :'<p class="wzSm">If haleem delivery is mentioned but there are no contact details, price, or details of chicken/beef/mutton, lemon/ginger/fried onion, naan/roti, or serving, the customer goes elsewhere. This only reports it; it changes nothing.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">⚠ '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzHaleemGo(\''+i.view+'\')">View</button></div>'}).join('')
+      :'<p class="wzSok">✅ All good - no haleem delivery issue was found on the live page/post.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
+
+<style>
+.wzPulaoChk{background:linear-gradient(135deg,#f0fdf4,#dcfce7)!important;color:#14532d!important;border:2px solid #15803d!important;overflow-wrap:anywhere}
+.wzPulaoChk h3{color:#166534!important;margin-top:0}
+.wzPulaoChk .wzSm{color:#14532d!important}
+.wzPulaoChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #bbf7d0}
+.wzPulaoChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#14532d!important}
+.wzPulaoChk .wzSwarn{color:#b45309!important;font-weight:700;font-size:13px}
+.wzPulaoChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzPulaoChk .wzSbtn{background:#15803d!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v294 Pulao checker (original Wazora code): read-only check
+   of the current site's LIVE pages/posts - a pulao delivery offer
+   without contact, price or serving/topping details loses customers.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:pulao delivery|chicken pulao|beef pulao|mutton pulao|kabuli pulao|yakhni pulao|pulao deg|pulao order)\b/i.test(text)
+   ||/(?:پلاؤ)/.test(text);
+ var contact=/\b(?:whatsapp|call|phone|rabta)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var fees=/\b(?:qeemat|price|rate|fees|fee|aed|dirham|rupee|rs|discount|offer)\b/i.test(text)
+   ||/(?:قیمت|فیس|روپے|درہم)/.test(text);
+ var detail=/\b(?:raita|salad|zarda|shami|kebab|serving|persons|plate|deg|size|delivery time|delivery area|deal|spicy)\b/i.test(text)
+   ||/(?:رائتہ|سلاد|زردہ)/.test(text);
+ if(claim&&!contact)
+  add('Pulao delivery is mentioned but there is no contact - write the WhatsApp/call number clearly');
+ if(claim&&!fees)
+  add('Pulao delivery is mentioned but there is no price - write the pulao price/rate clearly');
+ if(claim&&!detail)
+  add('Pulao delivery is mentioned but there are no details - chicken/beef/mutton/kabuli, raita, salad, zarda, serving/deg size, delivery time or area');
+ return out}
+window.wzPulaoGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(no title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzPulaoChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzPulaoChk';card.className='c wzPulaoChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>🍲 Pulao Delivery checker (contact, price, details?)</h3>'
+  +(!site?'<p class="wzSm">First create or select a site, then this checking will appear here.</p>'
+   :'<p class="wzSm">If pulao delivery is mentioned but there are no contact details, price, or details of chicken/beef/mutton/kabuli, raita/salad/zarda, or serving/deg size, the customer goes elsewhere. This only reports it; it changes nothing.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">⚠ '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzPulaoGo(\''+i.view+'\')">View</button></div>'}).join('')
+      :'<p class="wzSok">✅ All good - no pulao delivery issue was found on the live page/post.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
 </body></html>
