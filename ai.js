@@ -218,9 +218,9 @@ window.wzCodePreview=function(){
 })();
 
 /* Real AI integration v78. Owner-only API key (Gemini / OpenAI-compatible).
-   Key is entered only in the separate owner panel and lives in owner site settings (settings.ai, stripped from backup/local/public sync,
-   demo, backup and public sync) and is mirrored only in the owner's own
-   browser. It is never rendered for normal users or included in a site.
+   Key is entered only in the separate owner panel and lives only in
+   that browser session (sessionStorage); it is never written to
+   Supabase site_settings, backup, local or public sync. It is never rendered for normal users or included in a site.
    If no key, or the API fails, the local smart builder is used.
    NOTE: for AI for ALL users the key must move to a backend proxy
    (e.g. Supabase Edge Function secret); a browser key can only serve
@@ -228,8 +228,7 @@ window.wzCodePreview=function(){
 (function(){
 function cfg(){
   var c=null;
-  try{ c=(O()&&O().ai)||null; }catch(e){}
-  if(!c||!c.key){ try{ c=JSON.parse(localStorage.getItem('wzAiCfg')||'null'); }catch(e){} }
+  try{ localStorage.removeItem('wzAiCfg'); c=JSON.parse(sessionStorage.getItem('wzAiCfg')||'null'); }catch(e){}
   if(!c||!c.key) return null;
   return {provider:(c.provider||'gemini').toLowerCase(),model:c.model||'',key:String(c.key).trim(),base:(c.base||'').replace(/\/+$/,'')};
 }
