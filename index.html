@@ -11512,4 +11512,74 @@ try{var el=document.getElementById('oV');
 render();setTimeout(render,600);setTimeout(render,2000);
 }catch(e){}})();
 </script>
+
+<style>
+.wzTypingChk{background:linear-gradient(135deg,#fdf4ff,#fae8ff)!important;color:#4a044e!important;border:2px solid #a21caf!important;overflow-wrap:anywhere}
+.wzTypingChk h3{color:#86198f!important;margin-top:0}
+.wzTypingChk .wzSm{color:#4a044e!important}
+.wzTypingChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #f0abfc}
+.wzTypingChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#4a044e!important}
+.wzTypingChk .wzSwarn{color:#86198f!important;font-weight:700;font-size:13px}
+.wzTypingChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzTypingChk .wzSbtn{background:#a21caf!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v271 Typing checker (original Wazora code): read-only check
+   of the current site's LIVE pages/posts - typing center ka offer without rabta, fees ya kaam ki detail loses customers.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:typing center|typing centre|typing services|translation services|document attestation|pro services)\b/i.test(text)
+   ||/(?:ٹائپنگ سینٹر|ترجمہ)/.test(text);
+ var rabta=/\b(?:whatsapp|call|phone|rabta)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var fees=/\b(?:qeemat|price|rate|fees|fee|aed|dirham|rupee|rs|discount|offer)\b/i.test(text)
+   ||/(?:قیمت|فیس|روپے|درہم)/.test(text);
+ var detail=/\b(?:visa|emirates id|labour|labor|immigration|translation|attestation|passport|medical|ejari|trade license|document)\b/i.test(text)
+   ||/(?:ویزا|دستاویز)/.test(text);
+ if(claim&&!rabta)
+  add('Typing center ka likha hai lekin rabta nahi - WhatsApp/call number saaf likh dein');
+ if(claim&&!fees)
+  add('Typing center ka likha hai lekin fees nahi - har kaam ki fees/qeemat saaf likh dein');
+ if(claim&&!detail)
+  add('Typing center ka likha hai lekin kaam ki detail nahi - visa, Emirates ID, labour, translation/attestation detail saaf likh dein');
+ return out}
+window.wzTypingGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzTypingChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzTypingChk';card.className='c wzTypingChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>⌨️ Typing Center checker (rabta, fees, kaam?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Typing center ka likha ho lekin rabta, fees ya kaam ki detail na ho to customer doosri jagah chala jata hai. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">⚠ '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzTypingGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">✅ Sab theek hai - live page/post mein typing center ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
 </body></html>
