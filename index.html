@@ -10742,4 +10742,74 @@ try{var el=document.getElementById('oV');
 render();setTimeout(render,600);setTimeout(render,2000);
 }catch(e){}})();
 </script>
+
+<style>
+.wzLawyerChk{background:linear-gradient(135deg,#f5f3ff,#ede9fe)!important;color:#4c1d95!important;border:2px solid #7c3aed!important;overflow-wrap:anywhere}
+.wzLawyerChk h3{color:#6d28d9!important;margin-top:0}
+.wzLawyerChk .wzSm{color:#4c1d95!important}
+.wzLawyerChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #ddd6fe}
+.wzLawyerChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#4c1d95!important}
+.wzLawyerChk .wzSwarn{color:#6d28d9!important;font-weight:700;font-size:13px}
+.wzLawyerChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzLawyerChk .wzSbtn{background:#7c3aed!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v260 Lawyer checker (original Wazora code): read-only check
+   of the current site's LIVE pages/posts - lawyer / wakeel ka offer without rabta, qeemat ya service detail loses gahaks.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:lawyer|advocate|legal advice|legal service|wakeel|qanooni mashwara)\b/i.test(text)
+   ||/(?:وکیل|قانونی مشورہ)/.test(text);
+ var rabta=/\b(?:whatsapp|call|phone|rabta)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var qeemat=/\b(?:qeemat|price|rate|charges|fees|consultation fee|aed|dirham|rupee|rs|discount|offer)\b/i.test(text)
+   ||/(?:قیمت|روپے|درہم)/.test(text);
+ var detail=/\b(?:court|case|family|criminal|civil|company|business|consultation|timing|time)\b/i.test(text)
+   ||/(?:عدالت|کیس|کمپنی|وقت)/.test(text);
+ if(claim&&!rabta)
+  add('Lawyer ka likha hai lekin rabta nahi - WhatsApp/call number saaf likh dein');
+ if(claim&&!qeemat)
+  add('Lawyer ka likha hai lekin qeemat nahi - consultation fees ya qeemat saaf likh dein');
+ if(claim&&!detail)
+  add('Lawyer ka likha hai lekin case detail nahi - family, criminal, civil ya company case mein se kya karte hain, court/consultation aur timing saaf likh dein');
+ return out}
+window.wzLawyerGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzLawyerChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzLawyerChk';card.className='c wzLawyerChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>⚖️ Lawyer checker (rabta, fees, case detail?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Lawyer ka likha ho lekin rabta, fees ya case detail na ho to gahak doosre wakeel ke paas chala jata hai. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">⚠ '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzLawyerGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">✅ Sab theek hai - live page/post mein lawyer ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
 </body></html>
