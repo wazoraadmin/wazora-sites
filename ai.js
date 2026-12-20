@@ -251,7 +251,7 @@ async function callProxy(prompt){
   try{
     var r=await fetch('https://wwqoqvbgckytryfgdvzv.supabase.co/functions/v1/ai-proxy',{
       method:'POST',signal:ctl?ctl.signal:undefined,
-      headers:{'Content-Type':'application/json','Authorization':'Bearer '+sessionToken()},
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+sessionToken(),'apikey':'sb_publishable_P9EOHdzszf9cWFCOPPP71Q_HI_SqJpD'},
       body:JSON.stringify({prompt:ask(prompt)})});
     var j=await r.json().catch(function(){return{}});
     if(r.status===429) throw new Error('Your daily Real AI limit is finished for today. Upgrade your plan for more, or use the smart builder below.');
@@ -284,7 +284,7 @@ async function callAI(c,prompt){
   try{
     var r,j,txt='';
     if(c.provider==='gemini'){
-      var model=c.model||'gemini-2.0-flash';
+      var model=c.model||'gemini-3.6-flash';
       r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
         method:'POST',signal:ctl?ctl.signal:undefined,
         headers:{'Content-Type':'application/json','x-goog-api-key':c.key},
