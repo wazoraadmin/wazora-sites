@@ -8114,4 +8114,76 @@ try{var el=document.getElementById('oV');
 render();setTimeout(render,600);setTimeout(render,2000);
 }catch(e){}})();
 </script>
+
+<style>
+.wzPestChk{background:linear-gradient(135deg,#f7fee7,#ecfccb)!important;color:#365314!important;border:2px solid #65a30d!important;overflow-wrap:anywhere}
+.wzPestChk h3{color:#4d7c0f!important;margin-top:0}
+.wzPestChk .wzSm{color:#4d7c0f!important}
+.wzPestChk .wzSrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #d9f99d}
+.wzPestChk .wzSlab{flex:1 1 180px;min-width:0;font-weight:600;color:#365314!important}
+.wzPestChk .wzSwarn{color:#b45309!important;font-weight:700;font-size:13px}
+.wzPestChk .wzSok{color:#0a7a42!important;font-weight:700;font-size:13px}
+.wzPestChk .wzSbtn{background:#65a30d!important;color:#fff!important;border:0;border-radius:.7em;padding:8px 14px;min-height:38px;font:inherit;font-weight:700;cursor:pointer;width:auto;max-width:100%}
+</style>
+<script>
+/* v222 Pest Control checker (original Wazora code): read-only check of the
+   current site's LIVE pages/posts - pest control / keeron ki dawa without rabta,
+   rate ya area/guarantee detail loses booking calls.
+   Drafts and other sites excluded; nothing is changed. */
+(function(){try{
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function warnsFor(x){
+ var raw=String(x.bo||x.body||x.content||'');
+ var text=raw.replace(/<[^>]*>/g,' ');
+ var out=[],seen={};
+ function add(w){if(w&&!seen[w]){seen[w]=1;out.push(w)}}
+ var claim=/\b(?:pest control|keeron ki dawa|deemak|termite|bed ?bug|cockroach control|makkhi machhar)\b/i.test(text)
+   ||/(?:کیڑے مار|دیمک|کھٹمل)/.test(text);
+ var rabta=/\b(?:whatsapp|call|phone|rabta|booking|quote lein)\b/i.test(text)
+   ||/(?:واٹس ایپ|کال|رابطہ|بکنگ)/.test(text)
+   ||/\d{7,}/.test(text.replace(/[\s-]/g,''));
+ var rate=/\b(?:rate|qeemat|fees?|price|qeemat|charges?|package|rupee|rs|aed|dirham)\b/i.test(text)
+   ||/(?:قیمت|ریٹ|چارج|روپے|درہم)/.test(text)
+   ||/(?:rs|aed|dirham|rupee)\s*\d+/i.test(text);
+ var detail=/\b(?:area|ilaka|guarantee|warranty|ghar|office|villa|flat|same day|visit)\b/i.test(text)
+   ||/(?:علاقہ|گارنٹی|وارنٹی|گھر|دفتر)/.test(text);
+ if(claim&&!rabta)
+  add('Pest control ka likha hai lekin rabta nahi - WhatsApp/call number saaf likh dein');
+ if(claim&&!rate)
+  add('Pest control ka likha hai lekin rate nahi - service ka rate/package saaf likh dein');
+ if(claim&&!detail)
+  add('Pest control ka likha hai lekin area/guarantee detail nahi - kis area mein aate hain aur guarantee kitne din ki hai, saaf likh dein');
+ return out}
+window.wzPestGo=function(v){try{Me(v)}catch(e){}};
+function render(){try{
+ if(typeof lv!=='function'||!lv())return;
+ var d=document.getElementById('oV');if(!d||d.hidden)return;
+ var site=null;try{site=he()}catch(e){}
+ var items=[];
+ if(site){
+  [['Page','aV',(typeof E!=='undefined'&&E.pa)||[]],['Post','pV',(typeof E!=='undefined'&&E.po)||[]]].forEach(function(k){
+   k[2].filter(function(x){return x&&x.aa==site.id&&x.pb}).forEach(function(x){
+    warnsFor(x).forEach(function(warn){
+     items.push({kind:k[0],view:k[1],title:String(x.ti||x.title||'(bina title)'),warn:warn})})})})}
+ var sig=site?site.id+'|'+items.map(function(i){return i.title+':'+i.warn.length}).join(','):'none';
+ var old=document.getElementById('wzPestChk');
+ if(old&&old.getAttribute('data-sig')===sig)return;
+ if(old)old.remove();
+ var card=document.createElement('div');
+ card.id='wzPestChk';card.className='c wzPestChk';card.setAttribute('data-sig',sig);
+ card.innerHTML='<h3>\uD83D\uDE97 Pest Control checker (rabta, rate, area?)</h3>'
+  +(!site?'<p class="wzSm">Pehle site banayein ya select karein, phir yeh checking yahan hogi.</p>'
+   :'<p class="wzSm">Pest control ka likha ho lekin rabta, rate ya area/guarantee detail na ho to customer booking nahi karta. Yeh sirf batata hai, kuch badalta nahi.</p>'
+    +(items.length
+      ?items.map(function(i){
+        return '<div class="wzSrow"><span class="wzSlab">'+esc(i.kind)+': '+esc(i.title)+'</span>'
+         +'<span class="wzSwarn">\u26A0 '+esc(i.warn)+'</span>'
+         +'<button type="button" class="wzSbtn" onclick="wzPestGo(\''+i.view+'\')">Dekhein</button></div>'}).join('')
+      :'<p class="wzSok">\u2705 Sab theek hai - live page/post mein pest control ka masla nahi mila.</p>'));
+ d.appendChild(card)}catch(e){}}
+try{var el=document.getElementById('oV');
+ if(el&&window.MutationObserver)new MutationObserver(render).observe(el,{childList:true})}catch(e){}
+render();setTimeout(render,600);setTimeout(render,2000);
+}catch(e){}})();
+</script>
 </body></html>
